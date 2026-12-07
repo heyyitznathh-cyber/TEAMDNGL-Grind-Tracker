@@ -156,6 +156,8 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .shot{margin-top:10px;aspect-ratio:16/9;background:#0b0908;border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
 .shot img{width:100%;height:100%;object-fit:contain;display:block}
+.ovprev{margin-top:10px;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#2a2622 0% 25%,#1e1b18 0% 50%) 0 0/20px 20px}
+.ovprev iframe{display:block;width:100%;height:260px;border:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
@@ -193,8 +195,14 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
     <p class="muted">Click <b>Pop-out overlay</b>, then add that window to your stream with a window capture. It updates on its own while this tab is open.</p>
     <div class="row">
       <label class="row">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
+      <label class="row">Style <select id="ovStyle"><option value="card">Card</option><option value="bar">Slim bar</option><option value="tiles">Tiles</option><option value="min">Minimal</option></select></label>
       <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">This grind</option><option value="all">All time</option></select></label>
     </div>
+    <div class="row" style="margin-top:8px">
+      <label class="row">Size <input type="range" id="ovSize" min="60" max="200" step="5" style="min-height:0;padding:0;width:140px"> <span id="ovSizeV" class="muted"></span></label>
+      <label class="row"><input type="checkbox" id="ovHead" style="min-height:0;width:20px;height:20px"> Show #TEAMDNGL title</label>
+    </div>
+    <div class="ovprev"><iframe id="ovPrev" title="Overlay preview" src="?overlay"></iframe></div>
     <h2 style="margin-top:16px">Your data</h2>
     <p class="muted">Counts save in this browser. Back them up now and then.</p>
     <div class="row">
@@ -211,12 +219,34 @@ body.ovmode{background:transparent}
 body.ovmode>*:not(#ovRoot){display:none!important}
 #ovRoot{display:none}
 body.ovmode #ovRoot{display:block;padding:14px}
-.ovc{display:inline-block;min-width:300px;background:rgba(15,13,11,.88);border:2px solid var(--or);border-radius:14px;padding:12px 16px;font-family:"Barlow Condensed",Impact,sans-serif}
-.ovc .hd{color:var(--or);font-size:22px;font-weight:800;line-height:1.1}
-.ovc .sp{font-size:18px;color:var(--ink);margin-bottom:8px}
-.ovc .g{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-size:22px}
-.ovc .g b{text-align:right;font-weight:800}
-.flash{margin-top:10px;font-size:34px;font-weight:800;text-align:center;border-radius:10px;padding:6px 10px;background:var(--or);color:#1a0d00;animation:pop .5s ease-out}
+.ov{font-family:"Barlow Condensed",Impact,sans-serif;color:#fff;display:inline-block;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.ov .tag{color:var(--or);font-weight:800;letter-spacing:.02em;line-height:1}
+.ov .sub{color:#e9e2d8;font-weight:600;opacity:.9;line-height:1.1}
+.ov b{font-weight:800;font-variant-numeric:tabular-nums}
+.ov .c-k{color:#fff}.ov .c-r{color:var(--rare)}.ov .c-s{color:var(--or2)}.ov .c-d{color:var(--dia)}.ov .c-g{color:var(--gold)}
+.ov .bump{animation:bump .6s ease-out}
+@keyframes bump{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+/* card */
+.ov.card{min-width:15em;background:linear-gradient(180deg,rgba(24,20,16,.94),rgba(12,10,8,.94));border:.12em solid var(--or);border-radius:.8em;padding:.75em 1em .8em;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
+.ov.card .tag{font-size:1.45em}.ov.card .sub{font-size:1.05em;margin:.15em 0 .5em}
+.ov.card .row2{display:flex;justify-content:space-between;align-items:baseline;gap:1.4em;font-size:1.4em;line-height:1.3;border-top:.05em solid rgba(255,255,255,.08)}
+.ov.card .row2 span{font-weight:600}.ov.card .row2 b{display:inline-block;font-size:1.1em}
+/* bar */
+.ov.strip{display:inline-flex;align-items:stretch;background:rgba(12,10,8,.92);border:.1em solid var(--or);border-radius:.6em;overflow:hidden;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
+.ov.strip .tag{background:var(--or);color:#160a00;font-size:1.25em;padding:.45em .7em;display:flex;align-items:center}
+.ov.strip .it{display:flex;align-items:baseline;gap:.35em;padding:.45em .9em;font-size:1.25em;border-left:.06em solid rgba(255,255,255,.1)}
+.ov.strip .it span{font-weight:600;color:#d8d0c4;font-size:.85em}.ov.strip .it b{font-size:1.25em;display:inline-block}
+/* tiles */
+.ov.tiles .head{margin-bottom:.4em;text-shadow:0 .08em .3em rgba(0,0,0,.8)}.ov.tiles .tag{font-size:1.4em}.ov.tiles .sub{font-size:1em}
+.ov.tiles .grid{display:grid;grid-template-columns:repeat(5,6em);gap:.45em}
+.ov.tiles .tl{background:rgba(12,10,8,.92);border-radius:.55em;border-top:.25em solid currentColor;padding:.45em .3em .5em;text-align:center;box-shadow:0 .25em .8em rgba(0,0,0,.45)}
+.ov.tiles .tl b{display:block;font-size:2.4em;line-height:1}.ov.tiles .tl span{display:block;white-space:nowrap;color:#e9e2d8;font-size:.85em;font-weight:600;margin-top:.15em}
+/* minimal */
+.ov.min{text-shadow:0 .06em .08em #000,0 0 .35em rgba(0,0,0,.9)}
+.ov.min .tag{font-size:1.3em}.ov.min .sub{font-size:1em;margin-bottom:.2em}
+.ov.min .row2{font-size:1.55em;line-height:1.2}.ov.min .row2 b{display:inline-block;min-width:1.6em}.ov.min .row2 span{font-weight:700}
+/* pop-up */
+.flash{margin-top:.5em;font-family:"Barlow Condensed",Impact,sans-serif;font-size:2.3em;font-weight:800;text-align:center;border-radius:.3em;padding:.12em .5em;background:var(--or);color:#1a0d00;animation:pop .5s ease-out;box-shadow:0 .2em .8em rgba(0,0,0,.5)}
 .flash.go{background:var(--gold)}.flash.diamond{background:var(--dia)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
@@ -244,7 +274,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 
 <script>
 {
-const VER='2026-12-07-2230';
+const VER='2026-12-07-2240';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -358,13 +388,24 @@ function stats(ev){
 /* ---------- overlay mode ---------- */
 const OVMODE=new URLSearchParams(location.search).has('overlay');
 let lastSeen=null;
+let ovPrev={};
 function renderOverlay(){
   load();
   document.documentElement.style.background=S.ov.bg;document.body.style.background=S.ov.bg;
-  const sc=S.ov.scope, st=stats(filt(sc));
-  if(!$('ovCard'))$('ovRoot').innerHTML='<div class="ovc"><div id="ovCard"></div><div id="ovFlash"></div></div>';
-  $('ovCard').innerHTML=`<div class="hd">#TEAMDNGL GRIND</div><div class="sp">${esc(sc==='species'&&curGrind()?curGrind().name:S.species+' · '+S.map)}</div>
-  <div class="g"><span>Kills</span><b>${st.h}</b><span>Diamonds</span><b style="color:var(--dia)">${st.d}</b><span>Great Ones</span><b style="color:var(--gold)">${st.g}</b><span>Rares</span><b style="color:var(--rare)">${st.r}</b><span>Super rares</span><b style="color:var(--or2)">${st.sr}</b><span>Since last GO</span><b>${st.sinceG}</b></div>`;
+  const sc=S.ov.scope,st=stats(filt(sc)),style=S.ov.style||'card';
+  $('ovRoot').style.fontSize=(16*(S.ov.size||100)/100)+'px';
+  const items=[['Kills',st.h,'k'],['Rares',st.r,'r'],['Super rares',st.sr,'s'],['Diamonds',st.d,'d'],['Great Ones',st.g,'g']];
+  const sub=esc(sc==='species'&&curGrind()?curGrind().name:sc==='all'?'All time':S.species+' · '+S.map);
+  const head=S.ov.head!==false;
+  const num=(v,c)=>`<b class="c-${c}${ovPrev[c]!==undefined&&v>ovPrev[c]?' bump':''}">${v}</b>`;
+  let h='';
+  if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
+  else if(style==='tiles')h=`<div class="ov tiles">${head?`<div class="head"><div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div></div>`:''}<div class="grid">${items.map(([l,v,c])=>`<div class="tl c-${c}">${num(v,c)}<span>${l}</span></div>`).join('')}</div></div>`;
+  else if(style==='min')h=`<div class="ov min">${head?`<div class="tag">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}${items.map(([l,v,c])=>`<div class="row2">${num(v,c)} <span>${l}</span></div>`).join('')}</div>`;
+  else h=`<div class="ov card">${head?`<div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}${items.map(([l,v,c])=>`<div class="row2"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
+  if(!$('ovMain'))$('ovRoot').innerHTML='<div id="ovMain"></div><div id="ovFlash"></div>';
+  if(renderOverlay.lastH!==h){$('ovMain').innerHTML=h;renderOverlay.lastH=h;}
+  ovPrev=Object.fromEntries(items.map(([l,v,c])=>[c,v]));
   const last=S.events[S.events.length-1];
   if(last&&last.id!==lastSeen){
     lastSeen=last.id;
@@ -443,8 +484,11 @@ $('log').onclick=e=>{const id=e.target.dataset.del;if(!id)return;S.events=S.even
 $('autoChk').onchange=e=>{S.auto=e.target.checked;save();};
 $('bgSel').onchange=e=>{S.ov.bg=e.target.value;save();};
 $('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
+$('ovStyle').value=S.ov.style||'card';$('ovStyle').onchange=e=>{S.ov.style=e.target.value;save();};
+$('ovSize').value=S.ov.size||100;$('ovSizeV').textContent=(S.ov.size||100)+'%';$('ovSize').oninput=e=>{S.ov.size=+e.target.value;$('ovSizeV').textContent=S.ov.size+'%';save();};
+$('ovHead').checked=S.ov.head!==false;$('ovHead').onchange=e=>{S.ov.head=e.target.checked;save();};
 $('newSess').onclick=()=>{if(confirm('Start a new session? Session counts go back to 0. Your all-time counts are kept.')){S.session=uid();save();render();}};
-$('popBtn').onclick=()=>{const w=window.open(location.pathname+'?overlay','dngl-overlay','width=380,height=340');if(!w)alert('Your browser blocked the pop-up. Allow pop-ups for this site and try again.');};
+$('popBtn').onclick=()=>{const st=S.ov.style||'card',sz=(S.ov.size||100)/100,dims={card:[360,380],bar:[900,140],tiles:[620,260],min:[320,330]}[st]||[380,360];const w=window.open(location.pathname+'?overlay','dngl-overlay',`width=${Math.round(dims[0]*sz)},height=${Math.round(dims[1]*sz)}`);if(!w)alert('Your browser blocked the pop-up. Allow pop-ups for this site and try again.');};
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
 $('clearTpl').onclick=()=>{if(confirm('Clear all four saved boxes?')){S.tpl={};save();drawOv();renderMeters();}};
