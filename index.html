@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0120';
+const VER='2026-12-08-0200';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -998,7 +998,7 @@ async function wikiInfo(sp){
 }
 let anSeq=0,anState={sp:'',P:{},w:null};
 function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
-  $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
+  $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
 /* ---------- fur pictures from the COTW wiki's file library ---------- */
 const WFKEY='dngl-wikifur4';try{['dngl-wikifur','dngl-wikifur2','dngl-wikifur3'].forEach(k=>localStorage.removeItem(k));}catch(e){}
 const cmp=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
@@ -1074,6 +1074,14 @@ async function wikiGOFind(sp){
     C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);return out;
   }catch(e){return [];}
 }
+/* load the first picture that works from a list; wiki pictures are fetched without a referrer so the wiki's image server doesn't block them */
+function tileImg(el,urls,alt,onOk,onFail){urls=[...new Set(urls.filter(Boolean))];let k=0;
+  const next=()=>{if(k>=urls.length){onFail&&onFail();return;}const u=urls[k++],im=new Image();im.alt=alt;im.referrerPolicy='no-referrer';im.decoding='async';
+    im.onload=()=>{el.innerHTML='';el.appendChild(im);onOk&&onOk(u);};im.onerror=next;im.src=u;};next();}
+function tileDbg(sp,f,v){const t=(DBG[sp]&&DBG[sp].tiles)||{};t[f]=v;dbg(sp,'tiles',t);}
+function galAll(w,fur,go){if(!w||!w.gal)return [];const f=cmp(String(fur).replace(/^fabled\s+/i,''));
+  let c=w.gal.filter(g=>!!g.go===!!go&&cmp(String(g.fur).replace(/^fabled\s+/i,''))===f&&g.u);if(c.some(g=>g.sex!=='F'))c=c.filter(g=>g.sex!=='F');
+  const score=g=>(g.side==='right'?2:0)+(g.v===1?1:0);c.sort((a,b)=>score(b)-score(a));return [...new Set(c.map(g=>g.u))];}
 function galPick(w,fur,go){if(!w||!w.gal)return '';const f=cmp(String(fur).replace(/^fabled\s+/i,''));
   const c=w.gal.filter(g=>g.go===!!go&&cmp(g.fur.replace(/^fabled\s+/i,''))===f);if(!c.length)return '';
   const score=g=>(g.sex==='F'?0:4)+(g.side==='right'?2:0)+(g.v===1?1:0);c.sort((a,b)=>score(b)-score(a));galPick.fem=c[0].sex==='F';return c[0].u;}
@@ -1085,7 +1093,10 @@ function renderGOGrid(sp,seq){
   const known0=GO_FURS[nSp(sp)];if(known0){line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(known0.map(f=>'Fabled '+f).join(', '))}`;line.hidden=false;}
   const known=GO_FURS[nSp(sp)];
   const tile=(lab,i)=>`<button type="button" class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></button>`;
-  const put=(i,src)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;if(!src){el.textContent='No wiki picture yet';return;}el.innerHTML='';const im=new Image();im.alt=`Great One ${sp}`;im.loading='lazy';im.src=src;im.onerror=()=>{el.textContent='Picture unavailable';};el.appendChild(im);$('gs'+i).textContent='COTW Wiki';};
+  const put=(i,src,lab)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;
+    pickFile(sp,'Fabled '+lab,true).catch(()=>[]).then(lib=>{if(seq!==anSeq)return;const urls=[src,...lib].filter(Boolean);ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=urls;
+      if(!urls.length){el.textContent='No wiki picture yet';tileDbg(sp,'GO '+lab,'none found');return;}
+      tileImg(el,urls,`Great One ${sp}`,u=>{$('gs'+i).textContent='COTW Wiki';tileDbg(sp,'GO '+lab,u===src?'gallery':'library');},()=>{el.textContent='Picture would not load';tileDbg(sp,'GO '+lab,'load failed: '+urls[0].slice(0,90));});});};
   const head=`<h3><img src="logo.png" alt="">Great Ones</h3>`;
   box.innerHTML=`<div class="ggrid">${head}<p class="muted" style="margin:0" id="goNote">Loading Great Ones from the COTW wiki…</p><div class="rtiles" id="goTiles"></div></div>`;
   wikiInfoOnce(sp).then(async w=>{if(seq!==anSeq)return;let list=galGO(w);
@@ -1093,7 +1104,7 @@ function renderGOGrid(sp,seq){
     if(!list.length)list=await wikiGOFind(sp);
     if(seq!==anSeq)return;if(!list.length){$('goNote').textContent='No Great One pictures for this animal on the COTW wiki yet.';return;}
     line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(list.map(([lab])=>'Fabled '+lab).join(', '))}`;line.hidden=false;
-    $('goNote').remove();$('goTiles').innerHTML=list.map(([lab],i)=>tile('Fabled '+lab,i)).join('');list.forEach(([lab,u],i)=>{ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=[u];put(i,u);});});
+    $('goNote').remove();$('goTiles').innerHTML=list.map(([lab],i)=>tile('Fabled '+lab,i)).join('');list.forEach(([lab,u],i)=>put(i,u,lab));});
 
 }
 /* rare fur box: every rare fur for the animal, always with the COTW wiki's picture */
@@ -1101,8 +1112,11 @@ function renderRareGrid(sp,P,seq){
   const list=(RARE[nSp(sp)]||['Albino','Melanistic','Leucistic','Piebald']).map(title).filter((f,i,a)=>a.findIndex(x=>nFur(x)===nFur(f))===i);
   $('anRare').innerHTML=`<div class="rgrid"><h3>Rare furs for ${esc(sp)}</h3><div class="rtiles">${list.map((f,i)=>`<button class="rtile" data-rf="${esc(f)}" type="button"><span class="ph" id="rt${i}">Loading…</span><b>${esc(f)}</b><small id="rs${i}"></small></button>`).join('')}</div></div>`;
   list.forEach((f,i)=>{
-    const put=(src,tag)=>{const el=$('rt'+i);if(!el||seq!==anSeq)return;if(!src){el.textContent='No wiki picture yet';return;}el.innerHTML='';const im=new Image();im.alt=`${f} ${sp}`;im.loading='lazy';im.src=src;im.onerror=()=>{el.textContent='Picture unavailable';};el.appendChild(im);$('rs'+i).textContent=tag;};
-    wikiInfoOnce(sp).then(w=>{const g=galPick(w,f,false);if(g){ALTS[nSp(sp)+'|'+nFur(f)]=[g];put(g,galPick.fem?'COTW Wiki · female':'COTW Wiki');}else wikiFurPic(sp,f).then(u=>put(u,u?'COTW Wiki':''));});
+    wikiInfoOnce(sp).then(async w=>{const g=galAll(w,f,false);let lib=[];try{lib=await pickFile(sp,f,false);}catch(e){}
+      let urls=[...g,...lib];if(!urls.length){const u=await wikiFurPic(sp,f);if(u)urls=[u];}
+      const el=$('rt'+i);if(!el||seq!==anSeq)return;ALTS[nSp(sp)+'|'+nFur(f)]=urls;
+      if(!urls.length){el.textContent='No wiki picture yet';tileDbg(sp,f,'none found');return;}
+      tileImg(el,urls,`${f} ${sp}`,u=>{$('rs'+i).textContent='COTW Wiki';tileDbg(sp,f,g.includes(u)?'gallery':'library');},()=>{el.textContent='Picture would not load';tileDbg(sp,f,'load failed: '+urls[0].slice(0,90));});});
   });
 }
 async function renderAnimal(){
