@@ -368,7 +368,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2330';
+const VER='2026-12-07-2315b';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -776,9 +776,15 @@ function cropAnimal(c){const W=c.width,H=c.height,x=W*.30,y=H*.22,w=W*.40,h=H*.6
   const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,x,y,w,h,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.92);}
 async function savePic(sp,fur,rare,c){if(!c||!sp)return;const P=await idb.get(sp)||{},img=cropAnimal(c),t=Date.now();P.last={img,fur,t};
   if(fur){P.furs=P.furs||{};P.furs[fur]={img,t};}if(rare)P.rare={fur,img,t};await idb.set(sp,P);renderAnimal();}
+const FURWORDS=new Set(('ALBINO MELANISTIC LEUCISTIC PIEBALD DILUTE SPOTTED MOTTLED BROWN DARK LIGHT GREY GRAY BLACK WHITE TAN CHOCOLATE MOCHA BLONDE RED '+
+ 'CINNAMON BEIGE GOLD GOLDEN ORANGE OCHRE PALE SMOKE SAND BLUE GREEN CREAM HYBRID ECLIPSE MIXED PINK OLIVE WINTER PRISTINE EGGWHITE EGG MOSAIC '+
+ 'ACROMELANISTIC STRIPELESS PSEUDO MOLTING BICOLOR CRESTED SPIRIT YELLOW MAROON SILVER BRINDLE RUSSET COPPER CHESTNUT FAWN BUFF SPECKLED '+
+ 'STREAKED STRIPED HOODED BALD LG BLACKGOLD COMMON VARIANT MELANISTIC CC NORMAL GRIZZLED PEPPER SALT AGOUTI ROAN DUN SORREL STRAWBERRY CARAMEL HONEY').split(' '));
+/* a label counts as a fur only if every word is a fur/colour word, or it's a Great One "Fabled ..." fur */
+function isFurLabel(l){const w=nFur(l).split(' ').filter(Boolean);if(!w.length||w.length>3)return false;if(w[0]==='FABLED'&&w.length>=2)return true;return w.every(x=>FURWORDS.has(x));}
 const hiRes=u=>String(u||'').replace(/\/revision\/latest\/(scale-to-width-down|smart|thumbnail|zoom-crop|top-crop|fixed-aspect-ratio)[^?]*/,'/revision/latest').replace(/\/scale-to-width-down\/\d+/,'');
 async function wikiInfo(sp){
-  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===2&&Date.now()-W[sp].t<7*864e5)return W[sp];
+  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===3&&Date.now()-W[sp].t<7*864e5)return W[sp];
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json&redirects=1';
   try{
     let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
@@ -796,8 +802,8 @@ async function wikiInfo(sp){
       const cap=wrap?(wrap.querySelector('figcaption,.lightbox-caption,.gallerytext,.thumbcaption')||{}).textContent||'':'';
       let label=(cap||name).replace(/\s+/g,' ').trim();
       label=label.toUpperCase().replace(spU,'').replace(/\b(MALE|FEMALE|GREAT ONE|FUR|VARIANT|ICON|COTW|THEHUNTER)\b/g,'').replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim();
-      if(label&&label.length<=24&&label.split(' ').length<=3&&!furs[title(label)])furs[title(label)]=u;});
-    const out={v:2,t:Date.now(),title:r.parse.title,rows,img,furs};W[sp]=out;saveJ(WIKIKEY,W);return out;
+      if(label&&isFurLabel(label)&&!furs[title(label)])furs[title(label)]=u;});
+    const out={v:3,t:Date.now(),title:r.parse.title,rows,img,furs};W[sp]=out;saveJ(WIKIKEY,W);return out;
   }catch(e){return null;}
 }
 let anSeq=0,anState={sp:'',P:{},w:null};
@@ -810,7 +816,7 @@ function pickFur(){const f=$('anFur').value,P=anState.P,w=anState.w||{};
   showAnPic('',`${f}: no picture yet`);}
 function fillFurs(){const P=anState.P,w=anState.w||{},sp=anState.sp,sel=$('anFur'),keep=sel.value;
   const set=new Map();const add=n=>{n=title(String(n||'').trim());if(n&&!set.has(nFur(n)))set.set(nFur(n),n);};
-  Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).forEach(add);(RARE[nSp(sp)]||[]).forEach(add);
+  Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).filter(isFurLabel).forEach(add);(RARE[nSp(sp)]||[]).forEach(add);
   const opts=[...set.values()].sort((a,b)=>a.localeCompare(b));
   sel.innerHTML='<option value="">Latest picture</option>'+opts.map(n=>{const mine=P.furs&&P.furs[n];const r=isRare(n,sp);return `<option value="${esc(n)}">${esc(n)}${r?' (rare)':''}${mine?' ✓':''}</option>`}).join('');
   sel.value=opts.includes(keep)?keep:'';}
