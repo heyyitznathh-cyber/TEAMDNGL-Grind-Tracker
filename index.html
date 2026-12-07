@@ -194,6 +194,18 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
     <div class="logwrap"><table><thead><tr><th>Time</th><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th></tr></thead><tbody id="log"></tbody></table></div>
   </section>
+  <section class="panel" aria-label="Overlay and data" id="overlay">
+    <h2>Stream overlay</h2>
+    <p class="muted">Design your overlay and get your link for TikTok LIVE Studio.</p>
+    <button class="pri" id="ovSetup" type="button">Set up overlay</button>
+    <h2 style="margin-top:16px">Your data</h2>
+    <p class="muted">Counts save in this browser. Back them up now and then.</p>
+    <div class="row">
+      <button id="expBtn">Export backup</button>
+      <label class="row" style="cursor:pointer"><span class="row" style="border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600">Import backup</span><input type="file" id="impIn" accept=".json,application/json" hidden></label>
+      <button id="newSess">New session</button>
+    </div>
+  </section>
 </div>
 <div class="side">
   <section class="panel" aria-label="Map and species">
@@ -216,18 +228,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
   </section>
 
-  <section class="panel" aria-label="Overlay and data" id="overlay">
-    <h2>Stream overlay</h2>
-    <p class="muted">Design your overlay and get your link for TikTok LIVE Studio.</p>
-    <button class="pri" id="ovSetup" type="button">Set up overlay</button>
-    <h2 style="margin-top:16px">Your data</h2>
-    <p class="muted">Counts save in this browser. Back them up now and then.</p>
-    <div class="row">
-      <button id="expBtn">Export backup</button>
-      <label class="row" style="cursor:pointer"><span class="row" style="border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600">Import backup</span><input type="file" id="impIn" accept=".json,application/json" hidden></label>
-      <button id="newSess">New session</button>
-    </div>
-  </section>
 </div>
 </main>
 
@@ -387,7 +387,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0040';
+const VER='2026-12-08-0045';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -964,7 +964,7 @@ let anSeq=0,anState={sp:'',P:{},w:null};
 function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
   $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
 /* ---------- fur pictures from the COTW wiki's file library ---------- */
-const WFKEY='dngl-wikifur2';try{localStorage.removeItem('dngl-wikifur');}catch(e){}
+const WFKEY='dngl-wikifur3';try{localStorage.removeItem('dngl-wikifur');localStorage.removeItem('dngl-wikifur2');}catch(e){}
 const cmp=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
 /* every picture file the wiki has for an animal (file names can be "FallowDeerPiebald.png", "Fallow_Deer_Piebald.png", "Fallow deer piebald male.png"...) */
 const filesP={};
@@ -976,8 +976,8 @@ function wikiSpeciesFiles(sp){
     const prefixes=[...new Set([w.join('_'),w.join(''),w[0]+(w.length>1?'_'+w.slice(1).join('_').toLowerCase():''),w[0]+(w.length>1?w.slice(1).join('').toLowerCase():'')])];
     const out=[];let ok=false;
     for(const pre of prefixes){
-      try{const r=await fetch(`${api}&action=query&list=allimages&aiprop=url&ailimit=500&aiprefix=${encodeURIComponent(pre)}`).then(x=>x.json());ok=true;
-        for(const im of (r.query&&r.query.allimages||[])){const n=cmp(im.name.replace(/\.(png|jpe?g|webp|gif)$/i,''));if(n.startsWith(spc)&&!out.some(o=>o.n===n))out.push({n,u:im.url});}}catch(e){}
+      try{const r=await fetch(`${api}&action=query&list=allimages&aiprop=url|size&ailimit=500&aiprefix=${encodeURIComponent(pre)}`).then(x=>x.json());ok=true;
+        for(const im of (r.query&&r.query.allimages||[])){const n=cmp(im.name.replace(/\.(png|jpe?g|webp|gif)$/i,''));if(n.startsWith(spc)&&!out.some(o=>o.n===n))out.push({n,u:im.url,r:im.width&&im.height?im.width/im.height:1});}}catch(e){}
     }
     if(ok){C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);}else delete filesP[sp];
     return out;})();
@@ -987,12 +987,14 @@ async function pickFile(sp,fur,go){
   const files=await wikiSpeciesFiles(sp),fc=cmp(String(fur).replace(/^fabled\s+/i,'')),spc=cmp(sp);
   let c=files.filter(f=>{const rest=f.n.slice(spc.length);return !BADPIC.test(rest)&&rest.includes(fc);});
   if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test(f.n.slice(spc.length)));else c=c.filter(f=>!/GREATONE|FABLED/.test(f.n.slice(spc.length)));
-  c.sort((a,b)=>(/MALE/.test(b.n)&&!/FEMALE/.test(b.n))-(/MALE/.test(a.n)&&!/FEMALE/.test(a.n))||a.n.length-b.n.length);
-  return c[0]?c[0].u:'';
+  c.sort((a,b)=>(b.r||1)-(a.r||1)||a.n.length-b.n.length);
+  return c.map(x=>x.u);
 }
+const ALTS={};
+function altsFor(sp,fur,go){const key=nSp(sp)+'|'+nFur(fur)+(go?'|GO':'');return ALTS[key]||(loadJ(WFKEY)[key]||{}).alts||[];}
 async function wikiFurPic(sp,fur,go){
   const key=nSp(sp)+'|'+nFur(fur)+(go?'|GO':''),C=loadJ(WFKEY);if(C[key]&&C[key].u&&Date.now()-C[key].t<14*864e5)return C[key].u;
-  const lib=await pickFile(sp,fur,go);if(lib){const C2=loadJ(WFKEY);C2[key]={u:lib,t:Date.now()};saveJ(WFKEY,C2);return lib;}
+  const libs=await pickFile(sp,fur,go);if(libs.length){ALTS[key]=libs;const C2=loadJ(WFKEY);C2[key]={u:libs[0],alts:libs,t:Date.now()};saveJ(WFKEY,C2);return libs[0];}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json';
   const spW=nFur(sp).split(' ').filter(w=>w.length>2),fW=nFur(fur).split(' ').filter(w=>!(go&&w==='FABLED'));
   const good=t=>{const n=nFur(t.replace(/^File:/i,'').replace(/\.(png|jpe?g|webp|gif)$/i,''));const words=n.split(' ');
@@ -1109,8 +1111,11 @@ if(!OVMODE){
   try{const o=JSON.parse(localStorage.getItem(SHOTKEY)||'null');if(o&&o.img)showShot(o.img,o.cap);}catch(e){}
   $('shotSave').onclick=()=>{const src=shotFull||(shotCur||{}).src;if(!src)return;
     const a=document.createElement('a');a.href=src;a.download=`harvest-${($('shotCap').textContent.replace('Last harvest: ','').split(' · ')[0]||'animal').replace(/[^A-Za-z0-9]+/g,'-')}-${Date.now()}.jpg`;document.body.appendChild(a);a.click();a.remove();};
-  const tileTap=e=>{const t=e.target.closest('.rtile');if(!t)return;const im=t.querySelector('img');if(!im)return;
-    showAnPic(im.src,`${t.querySelector('b').textContent} · picture: theHunter: COTW Wiki`);$('anPic').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  let cyc=null;
+  const showCyc=()=>{const n=cyc.list.length;showAnPic(cyc.list[cyc.i],`${cyc.lab} · picture: theHunter: COTW Wiki${n>1?` · ${cyc.i+1} of ${n}, tap the picture for the next one`:''}`);};
+  const tileTap=e=>{const t=e.target.closest('.rtile');if(!t)return;const im=t.querySelector('img');if(!im)return;const lab=t.querySelector('b').textContent,go=t.classList.contains('gt');
+    const list=altsFor(anState.sp,lab,go);cyc={sp:anState.sp,lab,list:list.length?list:[im.src],i:Math.max(0,list.indexOf(im.src))};showCyc();$('anPic').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  $('anPic').addEventListener('click',()=>{if(cyc&&cyc.sp===anState.sp&&cyc.list.length>1){cyc.i=(cyc.i+1)%cyc.list.length;showCyc();}});
   $('anRare').onclick=tileTap;$('anGO').onclick=tileTap;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
