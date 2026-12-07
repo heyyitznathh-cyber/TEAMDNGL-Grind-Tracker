@@ -171,7 +171,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
 <div class="bot">
   <section class="panel" aria-label="Harvest log">
     <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
-    <div class="logwrap"><table><thead><tr><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
+    <div class="logwrap"><table><thead><tr><th>Time</th><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
   </section>
   <section class="panel" aria-label="Overlay and data">
     <h2>Stream overlay</h2>
@@ -341,7 +341,7 @@ function render(){
   const medalOf=e=>e.md?MED[e.md]:(e.k==='go'?'Great One':(e.k==='diamond'||e.k==='sr')?'Diamond':'');
   $('log').innerHTML=rows.length?rows.map(e=>{const m=medalOf(e),mc=e.md==='go'||e.k==='go'?'k-go':m==='Diamond'?'k-diamond':'';
     const rare=e.r||e.k==='rare'||e.k==='sr';
-    return `<tr><td>${esc(e.sp)}</td><td>${esc(e.lv||'')}</td><td>${esc(e.sc||'')}</td><td class="${mc}">${esc(m)}</td><td${rare?' class="k-rare"':''}>${esc(e.fur||(rare?'Rare':''))}</td><td><button data-del="${esc(e.id)}" aria-label="Delete this harvest" title="Delete">✕</button></td></tr>`}).join(''):'<tr><td colspan="6" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
+    return `<tr><td>${new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.sp)}</td><td>${esc(e.lv||'')}</td><td>${esc(e.sc||'')}</td><td class="${mc}">${esc(m)}</td><td${rare?' class="k-rare"':''}>${esc(e.fur||(rare?'Rare':''))}</td><td><button data-del="${esc(e.id)}" aria-label="Delete this harvest" title="Delete">✕</button></td></tr>`}).join(''):'<tr><td colspan="7" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
 }
