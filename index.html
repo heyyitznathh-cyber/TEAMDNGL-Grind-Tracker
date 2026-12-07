@@ -93,9 +93,9 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
   </div>
   <div id="autoBox">
-    <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup is needed with a capture card. If your picture shows more than the game, like the whole LIVE Studio window, drag a box around just the game picture and click <b>Set game area</b>.</p>
+    <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup is needed with a capture card. If you share a window like TikTok LIVE Studio, it finds the game picture inside it by itself on the first harvest screen.</p>
     <div class="row">
-      <button id="areaBtn">Set game area</button><button id="areaReset">Use full picture</button>
+      <button id="areaReset">Find the game again</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
@@ -143,12 +143,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     </div>
   </section>
 
-  <section class="panel" aria-label="Furs seen">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Fur collection</h2><span class="muted" id="furSp"></span></div>
-    <p class="muted" style="margin:6px 0 10px">Every fur the tracker reads is added here. Tap a fur to switch it between rare and not rare.</p>
-    <div class="furs" id="furList"></div>
-    <form id="furForm" class="row" style="margin-top:10px"><input id="furAdd" placeholder="Add a fur by hand" maxlength="40" style="flex:1 1 180px"><button type="submit">Add</button></form>
-  </section>
   <section class="panel" aria-label="Counters">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <h2 style="margin:0" id="scopeTitle">This session</h2>
@@ -470,7 +464,7 @@ function drawOv(){
   c.lineWidth=2;c.font='13px Barlow, sans-serif';
   for(const k in S.tpl){const b=S.tpl[k].r;c.strokeStyle=TPL[k].c;c.strokeRect(b.x*ov.width,b.y*ov.height,b.w*ov.width,b.h*ov.height);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n,b.x*ov.width,Math.max(12,b.y*ov.height-4));}
   if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
-  if(S.mode==='auto'&&stream){const A=S.area||{x:0,y:0,w:1,h:1};
+  if(false){const A=getArea();
     if(S.area){c.strokeStyle='#ff7a1a';c.strokeRect(A.x*ov.width,A.y*ov.height,A.w*ov.width,A.h*ov.height);}
 }
 }
@@ -479,9 +473,32 @@ function drawOv(){
 const RG={medal:[.105,.700,.275,.790],species:[.030,.072,.290,.128],reserve:[.030,.128,.290,.155],fur:[.085,.272,.275,.312]};
 const MAPKEYS={'Hirschfelden':['HIRSCH'],'Layton Lake District':['LAYTON'],'Medved-Taiga':['MEDVED','TAIGA'],'Vurhonga Savanna':['VURHONGA'],'Parque Fernando':['FERNANDO'],'Yukon Valley':['YUKON'],'Cuatro Colinas':['CUATRO','COLINAS'],'Silver Ridge Peaks':['SILVER RIDGE'],'Te Awaroa':['AWAROA'],'Rancho del Arroyo':['RANCHO','ARROYO'],'Mississippi Acres':['MISSISSIPPI'],'Revontuli Coast':['REVONTULI'],'New England Mountains':['NEW ENGLAND'],'Emerald Coast':['EMERALD'],'Sundarpatan':['SUNDARPATAN','NEPAL'],'Salzwiesen Park':['SALZWIESEN'],'Askiy Ridge':['ASKIY','ALBERTA'],'Tòrr nan Sìthean':['TORR','SITHEAN','SCOTLAND'],'Intisuyu (Peru)':['INTISUYU','PERU'],'Texas':['TEXAS','GOODNIGHT']};
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
-let ocr=null,ocrLoading=null,autoT=null,miss=0;
+let ocr=null,ocrLoading=null,autoT=null,miss=0,capSrc='screen',lastFind=0;
+const FULL={x:0,y:0,w:1,h:1};
+function getArea(){return capSrc==='screen'&&S.area?S.area:FULL;}
+window.__dngl={src:v=>{capSrc=v}};
+function wordsOf(d){if(d.words&&d.words.length)return d.words;const out=[];for(const b of d.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])out.push(w);return out;}
+/* find the game picture inside a shared window using the CLASS and TROPHY RATING labels (1920x1080 positions) */
+async function findArea(){
+  const w=await getOcr(),vw=vid.videoWidth,vh=vid.videoHeight,up=Math.min(2.5,2160/vh);
+  oc.width=Math.round(vw*up);oc.height=Math.round(vh*up);ox.drawImage(vid,0,0,oc.width,oc.height);
+  const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
+  ox.putImageData(im,0,0);
+  await w.setParameters({tessedit_pageseg_mode:'11'});
+  let r;try{r=await w.recognize(oc,{},{blocks:true,text:true});}finally{await w.setParameters({tessedit_pageseg_mode:'6'});}
+  const ws=wordsOf(r.data).map(x=>({t:String(x.text||'').toUpperCase().replace(/[^A-Z]/g,''),b:x.bbox}));
+  const cls=ws.filter(x=>x.t==='CLASS'),tro=ws.filter(x=>x.t==='TROPHY'&&ws.some(y=>y.t==='RATING'&&Math.abs(y.b.y0-x.b.y0)<x.b.y1-x.b.y0&&y.b.x0>x.b.x0&&y.b.x0-x.b.x1<(x.b.x1-x.b.x0)));
+  for(const c of cls)for(const t of tro){
+    const s=(t.b.y0-c.b.y0)/619;if(s<.15*up||s>3*up)continue;
+    if(Math.abs((t.b.x0-c.b.x0)/s-147)>40)continue;
+    const A={x:(c.b.x0-67*s)/oc.width,y:(c.b.y0-198*s)/oc.height,w:1920*s/oc.width,h:1080*s/oc.height};
+    if(A.x<-.05||A.y<-.05||A.x+A.w>1.05||A.y+A.h>1.05)continue;
+    A.x=Math.max(0,A.x);A.y=Math.max(0,A.y);A.w=Math.min(1-A.x,A.w);A.h=Math.min(1-A.y,A.h);return A;}
+  return null;
+}
 function cropFor(k){
-  const [a,b,c,d]=RG[k],A=S.area||{x:0,y:0,w:1,h:1},vw=vid.videoWidth,vh=vid.videoHeight;
+  const [a,b,c,d]=RG[k],A=getArea(),vw=vid.videoWidth,vh=vid.videoHeight;
   const sx=(A.x+a*A.w)*vw,sy=(A.y+b*A.h)*vh,sw=(c-a)*A.w*vw,sh=(d-b)*A.h*vh,sc=2160/(A.h*vh);
   oc.width=Math.max(8,Math.round(sw*sc));oc.height=Math.max(8,Math.round(sh*sc));
   ox.drawImage(vid,sx,sy,sw,sh,0,0,oc.width,oc.height);
@@ -525,8 +542,12 @@ async function autoLoop(){
   autoT=null;if(!stream||S.mode!=='auto')return;
   try{
     if(vid.videoWidth){
-      const t=await readRg('medal');
-      const on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
+      let t=await readRg('medal');
+      let on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
+      if(!on&&!inHarvest&&capSrc==='screen'&&Date.now()-lastFind>3000){
+        lastFind=Date.now();const A=await findArea();
+        if(A){S.area=A;save();$('readOut').textContent='Text reader: found the game picture';t=await readRg('medal');on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);}
+      }
       if(on){miss=0;if(!inHarvest){inHarvest=true;setStatus('hit','Harvest screen');if(S.auto)await readHarvest(t);else $('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
@@ -541,12 +562,9 @@ if(!OVMODE){
   buildMeters();
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
-  $('furList').onclick=e=>{const b=e.target.closest('[data-fur]');if(!b)return;const n=b.dataset.fur,f=S.furs[S.species][n];if(/fabled/i.test(n))return;f.rare=!isRare(n);save();renderFurs();};
-  $('furForm').onsubmit=e=>{e.preventDefault();const v=$('furAdd').value.trim();if(!v)return;const t=title(v);S.furs[S.species]=S.furs[S.species]||{};S.furs[S.species][t]=S.furs[S.species][t]||{n:0};$('furAdd').value='';save();renderFurs();};
-  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!pvTemp){pvTemp=true;applyPv();$('areaBtn').textContent='Save game area';alert('The picture is showing now. Drag a box around just the game picture, then click Save game area.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();pvTemp=false;$('areaBtn').textContent='Set game area';applyPv();};
-  $('areaReset').onclick=()=>{S.area=null;save();drawOv();};
-  let pvTemp=false;
-  const applyPv=()=>{$('stage').classList.toggle('nopv',!(pvTemp||S.mode==='manual'));drawOv();};
+
+  $('areaReset').onclick=()=>{S.area=null;save();lastFind=0;$('readOut').textContent='Text reader: will find the game picture on the next harvest screen';};
+  const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
   setMode(S.mode);applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
@@ -570,7 +588,7 @@ if(!OVMODE){
   function stopCap(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
   $('capBtn').onclick=async()=>{
     if(stream){stopCap();return;}
-    const src=$('srcSel').value;
+    const src=$('srcSel').value;capSrc=(src==='screen'||src==='find')?'screen':'device';
     try{
       if(src==='screen'||src==='find')stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});
       else stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});

@@ -11,9 +11,9 @@ Auto kill tracker for theHunter: Call of the Wild. It counts your harvests, diam
 ## Setup
 1. Pick your source next to **Start capture**: your capture card, or **Screen or window**.
 2. Click **Start capture**. That's it. **Auto-read** finds the harvest screen and reads the medal, trophy rating, species, reserve and fur type by itself.
-3. If you share a whole window (like TikTok LIVE Studio), drag a box around just the game picture and click **Set game area**.
+3. If you share a whole window (like TikTok LIVE Studio), it finds the game picture inside it by itself on the first harvest screen.
 
-The game needs to be in English. Tap a fur in the **Fur collection** to change whether it counts as rare. If auto-read ever struggles, switch to **Manual boxes** as a backup.
+The game needs to be in English. If auto-read ever struggles, switch to **Manual boxes** as a backup.
 
 ## Your grinds
 When you open the tracker, it asks which grind to continue, or you can start a new one (for example "Oryx Great One – Texas"). Each grind keeps its own kills, diamonds, Great Ones and "since last GO" count. Switch, rename or delete grinds in the **Grinding** panel.
