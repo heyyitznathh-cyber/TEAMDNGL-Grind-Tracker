@@ -123,11 +123,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .t small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
 .t.go .num{color:var(--gold)}.t.dia .num{color:var(--dia)}.t.rare .num{color:var(--rare)}.t.sr .num{color:var(--or2)}
 .add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.furs{display:flex;flex-wrap:wrap;gap:8px}
-.fur{min-height:36px;padding:0 12px;font-size:14px;border-radius:999px;font-weight:600}
-.fur small{color:var(--dim);font-weight:400;margin-left:6px}
-.fur.r{background:#2c1d38;border-color:var(--rare);color:var(--rare)}
-.fur.go{border-color:var(--gold);color:var(--gold)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
@@ -334,14 +329,7 @@ function fillSp(){
   $('spList').innerHTML=list.map(s=>`<option value="${esc(s)}">`).join('');
   $('spIn').value=S.species;
 }
-function renderFurs(){
-  if(!$('furList'))return;const fs=S.furs[S.species]||{},names=Object.keys(fs).sort((a,b)=>fs[b].n-fs[a].n);
-  $('furSp').textContent=S.species;
-  $('furList').innerHTML=names.length?names.map(n=>{const r=isRare(n),go=/fabled/i.test(n);
-    return `<button class="fur${r?' r':''}${go?' go':''}" data-fur="${esc(n)}" title="${go?'Great One fur':r?'Counts as rare. Tap to change':'Not rare. Tap to change'}">${esc(n)}${r?' · rare':''}<small>×${fs[n].n}</small></button>`}).join(''):'<span class="muted">No furs yet for this species. They appear as you harvest.</span>';
-}
 function render(){
-  renderFurs();
   if(OVMODE)return;
   const sc=S.scope, st=stats(filt(sc));
   $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
@@ -516,8 +504,7 @@ function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Ob
   return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
 function kwRare(fur){fur=String(fur||'').toUpperCase();if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
-function isRare(fur,sp){sp=sp||S.species;const f=(S.furs[sp]||{})[title(String(fur||''))];return f&&typeof f.rare==='boolean'?f.rare:kwRare(fur);}
-function noteFur(sp,fur){if(!fur)return;const t=title(fur);S.furs[sp]=S.furs[sp]||{};const f=S.furs[sp][t]=S.furs[sp][t]||{n:0};f.n++;}
+function isRare(fur){return kwRare(fur);}
 async function readHarvest(medalTxt){
   const medal=/GREAT\s*0?ONE|GREAT 0NE/.test(medalTxt)?'go':/DIAM/.test(medalTxt)?'diamond':/GOLD/.test(medalTxt)?'gold':/SILV/.test(medalTxt)?'silver':/BRONZ/.test(medalTxt)?'bronze':'';
   const sm=medalTxt.match(/RAT\S*\s*([0-9]{1,4}[.,][0-9]{1,3})/)||medalTxt.match(/([0-9]{1,4}\.[0-9]{2})/);const sc=sm?sm[1].replace(',','.'):'';
@@ -529,7 +516,7 @@ async function readHarvest(medalTxt){
   const furT=fur?title(fur):'';
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
-  noteFur(S.species,fur);const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
+  const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
   addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal});
   $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, rating ${sc||'?'}`;
 }
