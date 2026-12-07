@@ -88,7 +88,7 @@ header h1 span{color:var(--ink)}
   </section>
 </div>
 <style>
-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:16px max(4vw,16px);max-width:1500px;margin:0 auto}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;padding:16px max(4vw,16px);max-width:1500px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -120,6 +120,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 @media(max-width:600px){.meter{grid-template-columns:7em minmax(0,1fr) 3em}.meter .thr{grid-column:1/-1}}
 </style>
 <main>
+<div class="leftcol">
 <section class="panel" aria-label="Capture and setup">
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">Live feed</h2>
     <button id="shotSave" type="button" disabled title="Save the last harvest picture">Save image</button></div>
@@ -156,7 +157,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 </section>
 
 <style>
-.side{display:grid;gap:16px;align-content:start}
+.side,.leftcol{display:grid;gap:16px;align-content:start}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .pick label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
 @media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}}
@@ -177,18 +178,23 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .rtile{all:unset;cursor:pointer;display:grid;gap:4px;background:rgba(0,0,0,.35);border:1px solid rgba(209,155,255,.25);border-radius:8px;padding:5px;text-align:center}
 .rtile:hover,.rtile:focus-visible{border-color:var(--rare);outline:none}
-.rtile .ph{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#0b0908;display:grid;place-items:center;font-size:11px;color:var(--dim);padding:4px}
-.rtile img{width:100%;height:100%;object-fit:cover;display:block}
+.rtile .ph{aspect-ratio:4/3;padding:0;border-radius:6px;overflow:hidden;background:#0b0908;display:grid;place-items:center;font-size:11px;color:var(--dim);padding:4px}
+.rtile img{width:100%;height:100%;object-fit:contain;display:block;background:#0b0908}
 .rtile b{font-size:13px;color:#eadcff;font-weight:600}.rtile small{font-size:11px;color:var(--rare)}
 .ggrid{margin-top:12px;background:linear-gradient(180deg,rgba(255,110,20,.2),rgba(255,110,20,.06));border:1px solid rgba(255,122,26,.55);border-radius:10px;padding:10px;box-shadow:0 0 18px rgba(255,110,20,.15)}
 .ggrid h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-weight:400;font-size:22px;letter-spacing:.05em;color:#ff8a2a}
 .ggrid h3 img{width:24px;height:24px;border-radius:5px}
-.rtile.gt{cursor:default;border-color:rgba(255,122,26,.35)}.rtile.gt b{color:#ffd9b8}.rtile.gt small{color:var(--or2)}
+.rtile.gt{cursor:pointer;border-color:rgba(255,122,26,.35)}.rtile.gt b{color:#ffd9b8}.rtile.gt small{color:var(--or2)}
 .aninfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
 .aninfo dt{color:var(--dim)}.aninfo dd{margin:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
+  <section class="panel" aria-label="Harvest log">
+    <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
+    <div class="logwrap"><table><thead><tr><th>Time</th><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th></tr></thead><tbody id="log"></tbody></table></div>
+  </section>
+</div>
 <div class="side">
   <section class="panel" aria-label="Map and species">
     <h2>Grinding</h2>
@@ -201,7 +207,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   </section>
   <section class="panel" aria-label="Animal">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="anName">Animal</h2><span class="muted" id="anMap"></span></div>
-    <label style="display:grid;gap:4px;font-size:14px;color:var(--dim);margin-top:10px">Fur type<select id="anFur"><option value="">Latest picture</option></select></label>
     <figure class="anpic" id="anPic"><span class="muted">Loading…</span></figure>
     <p class="muted" id="anPicCap" style="margin:4px 0 0"></p>
     <div id="anRare"></div>
@@ -211,24 +216,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
   </section>
 
-</div>
-</main>
-
-<style>
-.bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
-@media(max-width:900px){.bot{grid-template-columns:minmax(0,1fr)}}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:600}
-td button{min-height:32px;padding:0 10px;font-size:13px}
-.logwrap{max-height:360px;overflow:auto}
-.k-go{color:var(--gold)}.k-diamond{color:var(--dia)}.k-sr{color:var(--or2)}.k-rare{color:var(--rare)}
-</style>
-<div class="bot">
-  <section class="panel" aria-label="Harvest log">
-    <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
-    <div class="logwrap"><table><thead><tr><th>Time</th><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
-  </section>
   <section class="panel" aria-label="Overlay and data" id="overlay">
     <h2>Stream overlay</h2>
     <p class="muted">Design your overlay and get your link for TikTok LIVE Studio.</p>
@@ -242,6 +229,20 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
     </div>
   </section>
 </div>
+</main>
+
+<style>
+.bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.bot{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+td button{min-height:32px;padding:0 10px;font-size:13px}
+.logwrap{max-height:360px;overflow:auto}
+.k-go{color:var(--gold)}
+tr.gorow td{color:#ff3b30!important;font-weight:700;background:rgba(255,40,30,.1)}
+tr.gorow td:first-child{box-shadow:inset 3px 0 0 #ff3b30}.k-diamond{color:var(--dia)}.k-sr{color:var(--or2)}.k-rare{color:var(--rare)}
+</style>
 
 <style>
 /* overlay mode */
@@ -386,7 +387,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0025';
+const VER='2026-12-08-0040';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -705,7 +706,7 @@ function render(){
   const medalOf=e=>e.md?MED[e.md]:(e.k==='go'?'Great One':(e.k==='diamond'||e.k==='sr')?'Diamond':'');
   $('log').innerHTML=rows.length?rows.map(e=>{const m=medalOf(e),mc=e.md==='go'||e.k==='go'?'k-go':m==='Diamond'?'k-diamond':'';
     const rare=e.r||e.k==='rare'||e.k==='sr';
-    return `<tr><td>${new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.sp)}</td><td>${esc(e.lv||'')}</td><td>${esc(e.sc||'')}</td><td class="${mc}">${esc(m)}</td><td${rare?' class="k-rare"':''}>${esc(e.fur||(rare?'Rare':''))}</td><td><button data-del="${esc(e.id)}" aria-label="Delete this harvest" title="Delete">✕</button></td></tr>`}).join(''):'<tr><td colspan="7" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
+    return `<tr${e.k==='go'?' class="gorow"':''}><td>${new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.sp)}</td><td>${esc(e.lv||'')}</td><td>${esc(e.sc||'')}</td><td class="${mc}">${esc(m)}</td><td${rare?' class="k-rare"':''}>${esc(e.fur||(rare?'Rare':''))}</td></tr>`}).join(''):'<tr><td colspan="6" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
 }
@@ -740,7 +741,6 @@ $('spIn').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=S.spe
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{S.scope=b.dataset.scope;save();render();});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addEvent(b.dataset.add,false,false));
 $('undoBtn').onclick=()=>{if(S.events.length){S.events.pop();save();render();}};
-$('log').onclick=e=>{const id=e.target.dataset.del;if(!id)return;S.events=S.events.filter(x=>x.id!==id);save();render();};
 $('autoChk').onchange=e=>{S.auto=e.target.checked;save();};
 $('bgSel').onchange=e=>{S.ov.bg=e.target.value;save();};
 $('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
@@ -1011,18 +1011,8 @@ async function wikiFurPic(sp,fur,go){
   }catch(e){return '';}
 }
 let mockSeq=0;
-function pickFur(){const f=$('anFur').value,P=anState.P,w=anState.w||{};
-  if(!f){if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');return;}
-  const mine=P.furs&&P.furs[f];if(mine){showAnPic(mine.img,`Your ${f} · ${new Date(mine.t).toLocaleDateString()}`);return;}
-  const wk=w.furs&&(w.furs[f]||Object.entries(w.furs).find(([k])=>nFur(k)===nFur(f))?.[1]);if(wk){showAnPic(wk,`${f} · picture: theHunter: COTW Wiki`);return;}
-  const seq=++mockSeq,sp=anState.sp;$('anPic').innerHTML='<span class="muted">Looking on the COTW wiki…</span>';$('anPicCap').textContent='';
-  wikiFurPic(sp,f).then(u=>{if(seq!==mockSeq)return;if(u)showAnPic(u,`${f} · picture: theHunter: COTW Wiki`);else showAnPic('',`The COTW wiki doesn't have a picture of a ${f} ${sp} yet. Harvest one and yours will show here.`);});}
-function fillFurs(){const P=anState.P,w=anState.w||{},sp=anState.sp,sel=$('anFur'),keep=sel.value;
-  const set=new Map();const add=n=>{n=title(String(n||'').trim());if(n&&!set.has(nFur(n)))set.set(nFur(n),n);};
-  (FURS[nSp(sp)]||[]).forEach(add);Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).filter(isFurLabel).forEach(add);(RARE[nSp(sp)]||(FURS[nSp(sp)]?[]:['Albino','Melanistic','Leucistic','Piebald'])).forEach(add);
-  const opts=[...set.values()].sort((a,b)=>(isRare(a,sp)-isRare(b,sp))||a.localeCompare(b));
-  sel.innerHTML='<option value="">Latest picture</option>'+opts.map(n=>{const mine=P.furs&&P.furs[n];const r=isRare(n,sp);return `<option value="${esc(n)}">${esc(n)}${r?' (rare)':''}${mine?' ✓':''}</option>`}).join('');
-  sel.value=opts.includes(keep)?keep:'';}
+function pickFur(){const P=anState.P,w=anState.w||{};
+  if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');}
 const GO_SPECIES=['Whitetail Deer','Red Deer','Black Bear','Moose','Fallow Deer','Himalayan Tahr','Tahr','Red Fox','Ring-Necked Pheasant','Pheasant','Mule Deer','Wild Boar','Roe Deer','Taruca','Scimitar Horned Oryx'].map(nSp);
 const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBEAR:['Chestnut','Glacier','Spirit','Spotted'],MOOSE:['Two Tone','Birch','Spruce','Ash','Oak','Speckled'],
   ROEDEER:['Kindledawn','Wildfire','Ghostveil','Moonmarked','Mistbound','Rustveil'],REDDEER:['Spotted']};
@@ -1046,7 +1036,7 @@ async function wikiGOFind(sp){
 function renderGOGrid(sp,seq){
   const box=$('anGO');if(!GO_SPECIES.includes(nSp(sp))){box.innerHTML='';return;}
   const known=GO_FURS[nSp(sp)];
-  const tile=(lab,i)=>`<div class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></div>`;
+  const tile=(lab,i)=>`<button type="button" class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></button>`;
   const put=(i,src)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;if(!src){el.textContent='No wiki picture yet';return;}el.innerHTML='';const im=new Image();im.alt=`Great One ${sp}`;im.loading='lazy';im.src=src;im.onerror=()=>{el.textContent='Picture unavailable';};el.appendChild(im);$('gs'+i).textContent='COTW Wiki';};
   const head=`<h3><img src="logo.png" alt="">Great Ones</h3>`;
   if(known){box.innerHTML=`<div class="ggrid">${head}<div class="rtiles">${known.map((f,i)=>tile('Fabled '+f,i)).join('')}</div></div>`;known.forEach((f,i)=>wikiFurPic(sp,'Fabled '+f,true).then(u=>put(i,u)));return;}
@@ -1066,12 +1056,12 @@ function renderRareGrid(sp,P,seq){
 async function renderAnimal(){
   if(!$('anName'))return;const sp=S.species,seq=++anSeq;$('anName').textContent=sp;$('anMap').textContent=S.map;
   const P=await idb.get(sp)||{};if(seq!==anSeq)return;
-  if(anState.sp!==sp)$('anFur').value='';anState={sp,P,w:anState.sp===sp?anState.w:null};
+  anState={sp,P,w:anState.sp===sp?anState.w:null};
   const rareL=RARE[nSp(sp)];$('anRareFurs').innerHTML=`<b style="color:var(--rare)">Rare furs:</b> ${esc(rareL?rareL.map(title).join(', '):'Albino, Melanistic, Leucistic, Piebald and other rare morphs')}`;
   renderRareGrid(sp,P,seq);renderGOGrid(sp,seq);
-  fillFurs();pickFur();
+  pickFur();
   $('anInfo').innerHTML='';$('anSrc').textContent='';
-  const w=await wikiInfo(sp);if(seq!==anSeq)return;anState.w=w;fillFurs();pickFur();
+  const w=await wikiInfo(sp);if(seq!==anSeq)return;anState.w=w;pickFur();
   if(!w){$('anSrc').textContent='Animal info could not be loaded from theHunter: COTW Wiki right now.';return;}
   $('anInfo').innerHTML=w.rows.map(([l,v])=>`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join('');
   const url='https://thehuntercotw.fandom.com/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'));
@@ -1119,9 +1109,9 @@ if(!OVMODE){
   try{const o=JSON.parse(localStorage.getItem(SHOTKEY)||'null');if(o&&o.img)showShot(o.img,o.cap);}catch(e){}
   $('shotSave').onclick=()=>{const src=shotFull||(shotCur||{}).src;if(!src)return;
     const a=document.createElement('a');a.href=src;a.download=`harvest-${($('shotCap').textContent.replace('Last harvest: ','').split(' · ')[0]||'animal').replace(/[^A-Za-z0-9]+/g,'-')}-${Date.now()}.jpg`;document.body.appendChild(a);a.click();a.remove();};
-  $('anFur').onchange=pickFur;
-  $('anRare').onclick=e=>{const b=e.target.closest('[data-rf]');if(!b)return;const f=b.dataset.rf,sel=$('anFur');
-    const opt=[...sel.options].find(o=>nFur(o.value)===nFur(f));if(opt){sel.value=opt.value;pickFur();$('anPic').scrollIntoView({behavior:'smooth',block:'nearest'});}};
+  const tileTap=e=>{const t=e.target.closest('.rtile');if(!t)return;const im=t.querySelector('img');if(!im)return;
+    showAnPic(im.src,`${t.querySelector('b').textContent} · picture: theHunter: COTW Wiki`);$('anPic').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  $('anRare').onclick=tileTap;$('anGO').onclick=tileTap;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
