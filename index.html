@@ -40,8 +40,19 @@ header h1 span{color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;background:#666}
 .pill.on .dot{background:#3ddc84}.pill.hit .dot{background:var(--or)}
 </style>
-<header>
-  <h1 class="brand"><img src="banner.jpg" alt="#TEAMDNGL Grind Tracker @NOTIINATE" width="1000" height="333"></h1>
+<section class="hero" id="top">
+  <picture class="hero-bg"><source media="(max-width:700px)" srcset="hero_m.jpg"><img src="hero.jpg" alt="" width="1900" height="828"></picture>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="#TEAMDNGL Grind Tracker home"><img class="mark" src="logo.png" alt="" width="128" height="128"><img class="word" src="wordmark.png" alt="#TEAMDNGL Grind Tracker"></a>
+    <div class="links"><a href="#tracker">Tracker</a><a href="#overlay">Overlay</a><a href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">TikTok</a></div>
+  </nav>
+  <div class="hero-copy">
+    <h1>Every kill. Every rare.<br><span>Every Great One.</span></h1>
+    <p>Plug in your capture card and the Grind Tracker reads every harvest screen for you. Medal, score, fur and level are counted live and sent straight to your stream overlay.</p>
+    <div class="row"><a class="btn pri" href="#tracker">Start tracking</a><a class="btn" href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">Follow @NOTIINATE</a></div>
+  </div>
+</section>
+<header id="tracker">
   <div class="row ctrls">
     <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
     <select id="srcSel" aria-label="Capture card"><option value="find">Find my capture card…</option></select>
@@ -208,7 +219,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
     <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
     <div class="logwrap"><table><thead><tr><th>Time</th><th>Animal</th><th>Level</th><th>Score</th><th>Medal</th><th>Fur</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
   </section>
-  <section class="panel" aria-label="Overlay and data">
+  <section class="panel" aria-label="Overlay and data" id="overlay">
     <h2>Stream overlay</h2>
     <p class="muted">Click <b>Overlay link</b> at the top to get your link for TikTok LIVE Studio. The preview below shows how it looks.</p>
     <div class="row">
@@ -313,11 +324,27 @@ body{background:
   radial-gradient(1100px 520px at 12% -8%,rgba(255,108,18,.42),transparent 62%),
   radial-gradient(900px 480px at 92% -4%,rgba(255,80,0,.16),transparent 60%),
   linear-gradient(#1c1009 0,#120c09 38%,#0b0807 100%) fixed;min-height:100vh;padding-bottom:120px}
-header{flex-direction:column;justify-content:center;gap:10px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0));border-bottom:0;padding:14px max(4vw,16px) 4px;position:relative}
-header::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);box-shadow:0 0 14px rgba(255,110,20,.6)}
-.brand{margin:0;line-height:0;width:min(860px,100%)}
-.brand img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,122,26,.25);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
-.ctrls{justify-content:center;padding-bottom:12px}
+.hero{position:relative;min-height:clamp(480px,74vh,720px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,5,3,.82) 0,rgba(8,5,3,.45) 45%,rgba(8,5,3,0) 70%),linear-gradient(180deg,rgba(8,5,3,.55) 0,rgba(8,5,3,0) 22%,rgba(8,5,3,0) 70%,#120c09 100%)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mark{width:60px;height:60px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,122,26,.35),0 6px 18px rgba(0,0,0,.6)}
+.logo .word{height:60px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:var(--ink);text-decoration:none;font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:21px;letter-spacing:.06em;padding:8px 14px;border-radius:8px}
+.links a:hover,.links a:focus-visible{color:#ff9a3c;background:rgba(0,0,0,.35)}
+.hero-copy{margin:auto 0;padding:24px max(4vw,16px) 64px;max-width:720px}
+.hero-copy h1{margin:0 0 14px;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:.02em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7);text-wrap:balance}
+.hero-copy h1 span{background:linear-gradient(180deg,#ffb14a,#ff6a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,110,20,.45))}
+.hero-copy p{font-size:18px;line-height:1.55;color:#eadfd2;max-width:56ch;margin:0 0 22px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:700;color:var(--ink);background:rgba(20,12,8,.7);border:1px solid rgba(255,122,26,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.btn.pri{background:linear-gradient(180deg,#ff9b3d,#ff6a00);border-color:#ff8a2a;color:#1a0b00;box-shadow:0 0 22px rgba(255,110,20,.5)}
+.btn:hover{filter:brightness(1.08)}
+header{position:sticky;top:0;z-index:30;flex-direction:row;justify-content:center;background:rgba(14,9,6,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,122,26,.25);padding:10px max(4vw,16px);scroll-margin-top:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.ctrls{justify-content:center}
+@media(max-width:700px){.hero{min-height:88vh}.hero-bg img{object-position:50% 100%}.hero::after{background:linear-gradient(180deg,rgba(8,5,3,.7) 0,rgba(8,5,3,.35) 40%,rgba(8,5,3,0) 60%,#120c09 100%)}.hero-copy{margin:8px 0 auto;padding-bottom:24px}.logo .word{height:40px}.logo .mark{width:40px;height:40px}.links a{font-size:18px;padding:6px 10px}header{position:static}}
 h2{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:27px;letter-spacing:.05em;color:#ff8a2a;text-shadow:0 0 14px rgba(255,110,20,.35)}
 .panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,170,90,.07);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .panel::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,122,26,.9),transparent);border-radius:2px}
@@ -340,7 +367,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2315';
+const VER='2026-12-07-2320';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
