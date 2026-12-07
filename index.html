@@ -98,7 +98,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <button id="areaBtn">Set game area</button><button id="areaReset">Use full picture</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
-    <label style="display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--dim)">Furs that count as rare (comma separated)<input id="rareIn"></label>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
   </div>
   <div id="manualBox" hidden>
@@ -542,7 +541,6 @@ if(!OVMODE){
   buildMeters();
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
-  $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();renderFurs();};
   $('furList').onclick=e=>{const b=e.target.closest('[data-fur]');if(!b)return;const n=b.dataset.fur,f=S.furs[S.species][n];if(/fabled/i.test(n))return;f.rare=!isRare(n);save();renderFurs();};
   $('furForm').onsubmit=e=>{e.preventDefault();const v=$('furAdd').value.trim();if(!v)return;const t=title(v);S.furs[S.species]=S.furs[S.species]||{};S.furs[S.species][t]=S.furs[S.species][t]||{n:0};$('furAdd').value='';save();renderFurs();};
   $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!pvTemp){pvTemp=true;applyPv();$('areaBtn').textContent='Save game area';alert('The picture is showing now. Drag a box around just the game picture, then click Save game area.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();pvTemp=false;$('areaBtn').textContent='Set game area';applyPv();};
