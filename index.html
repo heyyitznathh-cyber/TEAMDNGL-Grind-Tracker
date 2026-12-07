@@ -144,11 +144,10 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">What the reader saw last (for fixing problems)</summary><pre id="rawOut" class="muted" style="white-space:pre-wrap;font-size:13px;background:#141210;padding:10px;border-radius:8px;margin:6px 0 0">Nothing yet</pre></details>
   </div>
   <div id="manualBox" hidden>
-  <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the four markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>, then box the diamond badge, the Great One badge and the rare-fur label when each one shows.</p>
+  <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the three markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Box the medal badge <b>and the medal name next to it</b> (like "GREAT ONE" or "DIAMOND") as the <b>Badge marker</b>, and the rare-fur label when one shows.</p>
   <div class="row">
     <button data-save="marker">Save box: Harvest marker</button>
-    <button data-save="diamond">Save box: Diamond badge</button>
-    <button data-save="go">Save box: Great One badge</button>
+    <button data-save="badge">Save box: Badge marker</button>
     <button data-save="rare">Save box: Rare fur label</button>
   </div>
   <div class="meters" id="meters"></div>
@@ -368,7 +367,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2315b';
+const VER='2026-12-08-0005';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -394,13 +393,13 @@ const MAPS={
  'Emerald Coast':['Sambar Deer','Fallow Deer','Red Deer','Axis Deer','Eastern Grey Kangaroo','Feral Goat','Feral Pig','Red Fox','Banteng','Saltwater Crocodile'],
  'Sundarpatan':['Barasingha','Snow Leopard','Blackbuck','Nilgai','Himalayan Tahr','Water Buffalo','Axis Deer','Wild Boar'],
  'Salzwiesen Park':['Gadwall','Ferruginous Duck','Black Grouse','Ring-Necked Pheasant','Mallard','Eurasian Teal','Tufted Duck','Goldeneye','Eurasian Wigeon','Bean Goose','Greylag Goose'],
- 'Askiy Ridge':['Mule Deer','Manitoban Elk','North American Beaver'],
- 'Tòrr nan Sìthean':['Red Deer','Roe Deer'],
- 'Intisuyu (Peru)':['Taruca','Jaguar'],
+ 'Askiy Ridge':['Canada Goose','Dusky Grouse','Mallard','Northern Pintail','Ring-Necked Pheasant','Snow Goose','Wood Duck','North American Beaver','Pronghorn','Mountain Goat','Whitetail Deer','Bighorn Sheep','Mule Deer','Gray Wolf','Woodland Caribou','Black Bear','Manitoban Elk','Moose','Wood Bison'],
+ 'Tòrr nan Sìthean':['Red Deer','Roe Deer','Fallow Deer','Sika Deer','Wild Boar','Feral Goat','Red Fox','European Badger','Eurasian Pine Marten','American Mink','Mountain Hare','Eurasian Wigeon','Western Capercaillie','Eurasian Woodcock','Red Grouse','Black Grouse'],
+ 'Intisuyu (Peru)':['Taruca','Jaguar','Puma','Ocelot','Spectacled Bear','South American Tapir','Capybara','Collared Peccary','Whitetail Deer','Western Mountain Coati','Greater Grison','Cinnamon Teal','Black Caiman','Vicuna'],
  'Texas':['Scimitar Horned Oryx','Père David\'s Deer','Ankole-Watusi','Sambar Deer','Blackbuck','Nilgai','Rio Grande Turkey','Desert Bighorn Sheep','Plains Bison','Pronghorn','Rocky Mountain Elk','Whitetail Deer','Wild Hog','Axis Deer','Fallow Deer','Barasingha']
 };
 const ALL=[...new Set(Object.values(MAPS).flat())].sort();
-const TPL={marker:{n:'Harvest marker',c:'#ffffff'},diamond:{n:'Diamond badge',c:'#7fd8ff'},go:{n:'Great One badge',c:'#ffd34d'},rare:{n:'Rare fur label',c:'#d19bff'}};
+const TPL={marker:{n:'Harvest marker',c:'#ffffff'},badge:{n:'Badge marker',c:'#ffd34d',read:1},rare:{n:'Rare fur label',c:'#d19bff'}};
 const KIND={harvest:'Harvest',diamond:'Diamond',go:'Great One',rare:'Rare fur',sr:'Super rare'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -410,6 +409,44 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 /* Rare furs per species: furs under a 1% chance, from the fur-chance tables extracted from the game files
    (Nexus Mods articles by Ramalamadingdong7). Species not listed use the universal rare names. */
 const RARE_RAW={
+'Gemsbok':'Beige,Dark,Gold',
+'Blue Wildebeest|Wildebeest':'Crowned,Crested,Albino',
+'Cape Buffalo':'Albino,Melanistic',
+'Lion':'Blond,Blonde,Dark Brown,Albino',
+'Side-Striped Jackal':'Albino,Melanistic',
+'Scrub Hare':'Light Grey',
+'Springbok':'Albino',
+'Lesser Kudu':'Dusky,Red Brown,Melanistic,Albino',
+'Warthog':'Red,Albino',
+'Gadwall':'Eclipse,Leucistic,Melanistic,Albino',
+'Ferruginous Duck':'Albino,Leucistic',
+'Antelope Jackrabbit':'Melanistic,Albino',
+'Rio Grande Turkey':'Melanistic,Leucistic,Albino',
+'American Alligator':'Piebald,Melanistic,Albino',
+'Wild Hog':'Pink,Albino',
+'Mexican Bobcat':'Blue,Melanistic,Albino',
+'Dusky Grouse':'Albino,Leucistic,Melanistic',
+'Northern Pintail':'Piebald,Albino,Leucistic,Melanistic,Erythristic',
+'Snow Goose':'Blue Morph,Hybrid,Intermediate Morph,Albino,Melanistic',
+'Wood Duck':'Albino,Melanistic,Leucistic,Erythristic Golden,Dilute Silver,Piebald',
+'North American Beaver':'Piebald,Leucistic,Melanistic,Albino',
+'Woodland Caribou':'Piebald,Albino,Melanistic,Leucistic',
+'Manitoban Elk':'Piebald,Albino,Melanistic,Leucistic',
+'Wood Bison':'Dark Brown,Piebald,Albino,Melanistic,Leucistic',
+'Red Grouse':'Albino,Melanistic,Leucistic,Piebald',
+'Eurasian Woodcock':'Dark Brown,Leucistic,Albino,Melanistic',
+'American Mink':'Black,Albino,Leucistic,Melanistic,Piebald,Silver',
+'Eurasian Pine Marten|Pine Marten':'Melanistic,Tawny,Albino,Leucistic,Piebald',
+'European Badger':'Dilute,Erythristic Red,Albino,Leucistic,Melanistic,Piebald',
+'Western Mountain Coati':'Piebald,Albino,Melanistic,Leucistic',
+'Greater Grison':'Piebald,Melanistic,Albino,Leucistic,Erythristic Chocolate',
+'Ocelot':'Pseudo Melan,Piebald,Melanistic Char,Melanistic,Leucistic,Erythristic Red,Albino',
+'Taruca':'Piebald,Leucistic,Erythristic,Albino',
+'Capybara':'Piebald,Albino,Melanistic,Leucistic',
+'South American Tapir':'Piebald,Leucistic,Melanistic,Erythristic,Albino',
+'Spectacled Bear':'No Markings,Blond Faced,Piebald,Melanistic,Leucistic,Erythristic Red,Erythristic,Isabelline,Albino',
+'Jaguar':'Pseudo Melan,Piebald,Leucistic,Albino',
+'Black Caiman':'Piebald,Leucistic,Melanistic,Albino',
 'Jackrabbit':'Albino','Mallard':'Melanistic,Leucistic,Blonde','Wild Turkey|Eastern Wild Turkey':'Leucistic,Melanistic,Albino',
 'Coyote':'Piebald,Melanistic,Albino','Blacktail Deer|Black-tailed Deer':'Piebald,Melanistic,Albino','Whitetail Deer':'Piebald,Melanistic,Albino',
 'Roosevelt Elk':'Piebald,Melanistic,Albino','Moose':'Piebald,Mosaic,Melanistic,Albino,Acromelanistic','Black Bear':'Cinnamon,Brown,Blonde',
@@ -441,6 +478,90 @@ const RARE_RAW={
 const nSp=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
 const nFur=x=>String(x||'').toUpperCase().replace(/[_\-]/g,' ').replace(/[0-9]/g,'').replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
 const RARE={};for(const k in RARE_RAW)for(const sp of k.split('|'))RARE[nSp(sp)]=RARE_RAW[k].split(',').map(nFur);
+/* every fur per species (from the same game-file fur tables) */
+const FURS_RAW={
+'European Bison':'Brown,Light Brown,Dark Brown,Piebald,Melanistic,Albino',
+'Gemsbok':'Grey,Light Grey,Beige,Dark,Gold',
+'Blue Wildebeest|Wildebeest':'Grey,Dark Grey,Gold,Crowned,Crested,Albino',
+'Cape Buffalo':'Black,Grey,Brown,Albino,Melanistic',
+'Lion':'Tan,Light Brown,Blond,Blonde,Dark Brown,Albino',
+'Side-Striped Jackal':'Grey,Grey Brown,Light Brown,Albino,Melanistic',
+'Scrub Hare':'Brown,Chestnut,Grey,Light Grey',
+'Springbok':'Tan,Orange,Dark Brown,Black Brown,Albino',
+'Lesser Kudu':'Grey,Dark Brown,Dusky,Red Brown,Melanistic,Albino',
+'Warthog':'Grey,Dark,Red Brown,Red,Albino',
+'Gadwall':'Brown,Grey,Eclipse,Leucistic,Melanistic,Albino',
+'Ferruginous Duck':'Dark Brown,Red Brown,Albino,Leucistic',
+'Antelope Jackrabbit':'Brown,Grey,Dark Brown,Mottled,Melanistic,Albino',
+'Rio Grande Turkey':'Brown,Buff,Light Brown,Light Buff,Melanistic,Leucistic,Albino',
+'American Alligator':'Olive,Dark Brown,Piebald,Melanistic,Albino',
+'Wild Hog':'Brown,Black Spots,Dark Brown,Brown Hybrid,Blackgold,Black,Pink,Albino',
+'Mexican Bobcat':'Tan,Grey,Red,Brown,Blue,Melanistic,Albino',
+'Dusky Grouse':'Slate Grey,Brown,Molting,Grey Brown,Albino,Leucistic,Melanistic',
+'Northern Pintail':'Grey,Eclipse,Brown,Bright,Piebald,Albino,Leucistic,Melanistic,Erythristic',
+'Snow Goose':'White Morph,Blue Morph,Hybrid,Intermediate Morph,Albino,Melanistic',
+'Wood Duck':'Standard,Dark,Albino,Melanistic,Leucistic,Erythristic Golden,Dilute Silver,Piebald',
+'North American Beaver':'Light Brown,Dark Brown,Reddish Brown,Piebald,Leucistic,Melanistic,Albino',
+'Woodland Caribou':'Light Brown,Dark Brown,Piebald,Albino,Melanistic,Leucistic',
+'Manitoban Elk':'Brown Maned,Dark,Piebald,Albino,Melanistic,Leucistic',
+'Wood Bison':'Light Brown,Ginger,Ginger Split,Dark Brown,Piebald,Albino,Melanistic,Leucistic',
+'Red Grouse':'Dark Red,Red,Brown,Light Brown,Albino,Melanistic,Leucistic,Piebald',
+'Eurasian Woodcock':'Brown,Grey,Dark Brown,Leucistic,Albino,Melanistic',
+'American Mink':'Dark Brown,Chestnut,Black,Albino,Leucistic,Melanistic,Piebald,Silver',
+'Eurasian Pine Marten|Pine Marten':'Brown,Black,Light Brown,Melanistic,Tawny,Albino,Leucistic,Piebald',
+'European Badger':'Dark Grey,Grey,Brown,Dilute,Erythristic Red,Albino,Leucistic,Melanistic,Piebald',
+'Western Mountain Coati':'Dark Brown,Brown,Orange,Piebald,Albino,Melanistic,Leucistic',
+'Greater Grison':'Grey,Dark,Pale,Piebald,Melanistic,Albino,Leucistic,Erythristic Chocolate',
+'Ocelot':'Rosetted,Fine,Bold,Pseudo Melan,Piebald,Melanistic Char,Melanistic,Leucistic,Erythristic Red,Albino',
+'Taruca':'Grey,Brown,Dark,Melanistic,Piebald,Leucistic,Erythristic,Albino',
+'Capybara':'Light Brown,Dark Brown,Piebald,Albino,Melanistic,Leucistic',
+'South American Tapir':'Brown Grey,Brown,Piebald,Leucistic,Melanistic,Erythristic,Albino',
+'Spectacled Bear':'X Markings,Messy Markings,Glasses Markings,Minimalistic Markings,Abundant Markings,No Markings,Blond Faced,Piebald,Melanistic,Leucistic,Erythristic Red,Erythristic,Isabelline,Albino',
+'Jaguar':'Spotted,Rosetted,Melanistic Char,Melanistic,Pseudo Melan,Piebald,Leucistic,Albino',
+'Black Caiman':'Dark Green,Piebald,Leucistic,Melanistic,Albino',
+'Jackrabbit':'Light Brown,Grey,Beige,Brown,Albino','Mallard':'Black Brown,Piebald,Brown Hybrid,Melanistic,Leucistic,Blonde',
+'Wild Turkey':'Brown,Light Brown,Dark Brown,Leucistic,Melanistic,Albino','Eastern Wild Turkey':'Brown,Bronze,Light Brown,Light Bronze,Leucistic,Melanistic,Albino',
+'Coyote':'Orange,Gray Brown,Dark Grey,Light Grey,Piebald,Melanistic,Albino','Blacktail Deer|Black-tailed Deer':'Grey,Gray Brown,Dark Grey,Tan,Piebald,Melanistic,Albino',
+'Whitetail Deer':'Tan,Red Brown,Dark Brown,Brown,Piebald,Melanistic,Albino','Black Bear':'Dusky,Dark,Black,Cinnamon,Brown,Blonde',
+'Roosevelt Elk':'Tan,Orange,Brown,Piebald,Melanistic,Albino','Moose':'Tan,Light Brown,Dark Brown,Brown,Piebald,Mosaic,Melanistic,Albino,Acromelanistic',
+'European Hare':'Light Brown,Grey,Dark Brown,Brown,Melanistic,Albino','Ring-Necked Pheasant|Pheasant':'Common,White Brown,Brown,Molting,Grey,Melanistic,Leucistic,Albino',
+'Roe Deer':'Dark Grey,Dark Brown,Brown,Tan,Orange,Piebald,Melanistic,Albino','Iberian Mouflon':'Light Brown,Brown,Grey,Melanistic,Albino',
+'Ronda Ibex':'Grey,Gray Brown,Brown Hybrid,Brown,Light Brown,Buff,Melanistic,Albino','Beceite Ibex':'Orange,Grey,Gray Brown,Brown Hybrid,Light Brown,Buff,Melanistic,Albino',
+'Gredos Ibex':'Light Grey,Grey,Gray Brown,Brown Hybrid,Light Brown,Buff,Melanistic,Albino','Southeastern Spanish Ibex|Southeastern Ibex':'Orange,Light Grey,Gray Brown,Brown Hybrid,Light Brown,Buff,Melanistic,Albino',
+'Wild Boar':'Light Brown,Dark Brown,Brown,Blackgold,Melanistic,Albino','Iberian Wolf':'Gray Brown,Grey,Winter,Pristine,Olive,Melanistic,Albino',
+'Red Deer':'Light Brown,Dark Brown,Brown,Grey,Piebald,Melanistic,Albino','Western Capercaillie':'Dark,Brown,Ochre,Bright,Pale,Leucistic',
+'Siberian Musk Deer':'Gray Brown,Dark Brown,Orange,Piebald,Melanistic,Albino','Eurasian Lynx':'Light Brown,Grey,Piebald,Melanistic,Albino',
+'Gray Wolf|Grey Wolf':'Grey,Red Brown,Eggwhite,Dark Grey,Melanistic,Albino','Reindeer':'Light Brown,Dark Brown,Tan,Brown,Piebald,Leucistic,Melanistic,Albino',
+'Eurasian Brown Bear|Brown Bear':'Red Brown,Light Brown,Cinnamon,Grey,Gold,Dark Brown,Blonde,Spirit,Melanistic,Albino',
+'Cinnamon Teal':'Cinnamon,Red,Beige,Piebald,Melanistic','Blackbuck|Black Buck':'Dark,Black,Dark Brown,Brown,Beige,Piebald,Melanistic,Leucistic,Albino',
+'Axis Deer':'Spotted,Dark,Orange,Piebald,Melanistic,Albino','Collared Peccary':'Grey,Brown,Dark Grey,Dark Brown,Ochre,Leucistic,Melanistic,Albino',
+'Puma':'Light Brown,Grey,Dark Red,Melanistic,Albino','Mule Deer':'Brown,Blonde,Grey,Dilute,Piebald,Melanistic,Albino','Water Buffalo':'Grey,Black,Brown,Orange,Albino',
+'Canada Goose':'Gray Brown,Grey,Brown Hybrid,White Hybrid,Melanistic,Light Grey Leucistic,Bald Leucistic,Albino','Harlequin Duck':'Dark Grey,Dark Brown,Dark,Grey,Piebald,Melanistic,Albino',
+'Red Fox':'Red,Orange,Dark Red,Piebald,Melanistic,Albino','Caribou':'Light Brown,Dark Brown,Piebald,Melanistic,Leucistic,Albino','Grizzly Bear':'Gray Brown,Brown,Melanistic,Albino',
+'Plains Bison':'Light Grey,Light Brown,Dark,Brown,Melanistic,Leucistic,Albino','Pronghorn':'Tan,Brown,Dark,Piebald,Leucistic,Albino',
+'Mountain Goat':'White,Light Grey,Light Brown,Beige,Melanistic,Albino','Bighorn Sheep':'Brown,Gray Brown,Bronze,Black,Albino',
+'Rocky Mountain Elk':'Light Brown,Brown,Light Grey,Piebald,Albino','European Rabbit':'Tan,Dark Brown,Light Brown,Brown,Light Grey,Melanistic,Leucistic,Albino',
+'Chamois':'Gray Brown,Dark Brown,Honeytones,Brown,Leucistic,Melanistic,Albino','Feral Goat':'White,Dark Brown,Brown,Blonde,White Brown,Black White,Black Brown,Mixed,Black,Albino',
+'Sika Deer':'Brown,Black,Spotted Dark,Spotted,Spotted Red,Albino','Fallow Deer':'Dark Spotted,Spotted,Dark,White,Chocolate,Red Spotted,Piebald,Melanistic,Albino',
+'Feral Pig':'Black Spots,Dark Brown,Brown Hybrid,Black,Blackgold,Pink,Albino','Eurasian Wigeon':'Grey,Brown,Eclipse,Hybrid,Dark,Leucistic',
+'Tundra Bean Goose|Bean Goose':'Brown,Light Grey,Dark Grey,Leucistic','Eurasian Teal':'Light Green,Dark Green,Brown,Hybrid Green,Hybrid Blue,Leucistic',
+'Black Grouse':'Dark,Brown,Orange,Gold,Melanistic,Leucistic','Goldeneye':'Black,Grey,Dark,Eclipse,Hybrid,Leucistic','Hazel Grouse':'Brown,Grey,Dark,Light Brown,Ochre,Pale,Hybrid',
+'Tufted Duck':'Black,Brown,Cream,Eclipse,Leucistic,Albino','Rock Ptarmigan':'Molting,Bicolor,Mottled,White','Willow Ptarmigan':'Molting,Bicolor,Brown,White,Red',
+'Greylag Goose':'Brown,Grey,Hybrid,Leucistic','Mountain Hare':'Light Brown,Light Grey,Dark Grey,Dark Brown,Molting,White,Albino',
+'Raccoon Dog':'Light Brown,Grey,Black White,Orange,Dark Brown,Piebald,Albino','Northern Bobwhite Quail|Bobwhite Quail':'Red Brown,Grey,Brown,Albino',
+'Green-Winged Teal':'Light Green,Piebald,Albino','Eastern Cottontail Rabbit|Eastern Cottontail':'Grey,Brown,Light Grey,Light Brown,Leucistic,Melanistic,Albino',
+'Gray Fox|Grey Fox':'Grey,Two Tones,Red,Piebald,Leucistic,Melanistic,Albino','Raccoon':'Grey,Brown,Blonde,Piebald Grey,Piebald Blonde,Melanistic,Albino',
+'Bobcat':'Tan,Grey,Red,Brown,Blue,Melanistic,Albino','Magpie Goose':'Yellow,Orange,Maroon,Piebald,Melanistic,Leucistic','Stubble Quail':'Gray Brown,Brown,Dark Brown,Grey,Albino',
+'Hog Deer':'Brown,Dark Spotted,Spotted,Dark Brown,Piebald,Leucistic','Javan Rusa':'White Brown,Two Tones,Light Brown,Brown,Piebald,Leucistic,Albino',
+'Sambar Deer':'Dusky Gradient,Light Brown,Dark Brown,Brown,Piebald,Leucistic,Albino','Eastern Grey Kangaroo':'Grey,Gray Brown,Brown,Leucistic,Melanistic,Albino',
+'Saltwater Crocodile':'Olive,Grey,Dark Brown,Light Brown,Piebald,Melanistic,Leucistic,Albino','Banteng':'Black,Mocha,Dark Brown,Brown,Orange,Melanistic,Albino',
+'Woolly Hare':'Light Grey,Light Brown,Dark Brown,Molting,White,Albino','Northern Red Muntjac':'Red,Melanistic,Leucistic,Albino',
+'Tibetan Fox':'Red,Orange,Tawny,Grey,Smoke,Sand,Melanistic,Leucistic,Albino','Blue Sheep':'Slate Grey,Brown,Yellow,Blue Grey,Melanistic,Leucistic,Albino',
+'Snow Leopard':'Snow,Caramel,Melanistic,Leucistic,Albino','Himalayan Tahr|Tahr':'Red Brown,Straw,Light Brown,White,Red,Dark Red,Dark Brown,Black,Albino',
+'Barasingha':'Red,Light Brown,Brown,Dark Red,Dark Brown,Piebald,Leucistic,Melanistic,Albino','Nilgai':'Blue,Dark Brown,Brown,Light Brown,Piebald',
+'Bengal Tiger':'Orange,Gold,White,White Stripeless,Pseudo Melanistic,Pseudo Melanistic White,Melanistic,Albino',
+'Wild Yak':'Dark Red Brown,Dark Red,Dark Brown,Jet Brown,Jet Black,Gold,Leucistic,Albino'};
+const FURS={};for(const k in FURS_RAW)for(const sp of k.split('|'))FURS[nSp(sp)]=FURS_RAW[k].split(',');
 const UNIVERSAL=['ALBINO','MELANISTIC','LEUCISTIC','PIEBALD','CRESTED','SPIRIT'];
 function isRare(fur,sp){const f=nFur(fur);if(!f||/FABLED/.test(f))return false;const L=RARE[nSp(sp||S.species)];return L?L.includes(f):UNIVERSAL.some(w=>f.includes(w));}
 /* re-check saved auto harvests with the rare list */
@@ -453,6 +574,7 @@ function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e
   if(!S.grinds.length){const g={id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);S.grind=g.id;}
   if(!S.grinds.some(g=>g.id===S.grind))S.grind=S.grinds[0].id;
   for(const e of S.events)if(!e.g)e.g=S.grinds[0].id;
+  if(S.tpl){delete S.tpl.diamond;delete S.tpl.go;}
   recheckRares();
   if(S.rareWords==='Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled')S.rareWords='Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled';if(!S.furs||typeof S.furs!=='object')S.furs={};}
 const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
@@ -653,31 +775,40 @@ function match(t){
 let inHarvest=false,winEnd=0,maxS={},lastMarker=0;
 function tick(){
   if(!stream||!vid.videoWidth||S.mode==='auto')return;
-  scores={};for(const k in S.tpl){try{scores[k]=match(S.tpl[k])}catch(e){scores[k]=0}}
+  scores={};for(const k in S.tpl){if(TPL[k]&&TPL[k].read)continue;try{scores[k]=match(S.tpl[k])}catch(e){scores[k]=0}}
   renderMeters();
   const now=Date.now(),seen=S.tpl.marker&&scores.marker>=S.thr.marker;
   if(seen)lastMarker=now;
   if(S.auto&&S.tpl.marker){
     if(seen&&!inHarvest){inHarvest=true;winEnd=now+1200;maxS={};setStatus('hit','Harvest screen');}
-    if(inHarvest&&winEnd){for(const k of['diamond','go','rare'])if(k in scores)maxS[k]=Math.max(maxS[k]||0,scores[k]);
-      if(now>=winEnd){winEnd=0;const go=maxS.go>=S.thr.go,dia=maxS.diamond>=S.thr.diamond,rare=maxS.rare>=S.thr.rare;
-        addEvent(go?'go':dia&&rare?'sr':dia?'diamond':rare?'rare':'harvest',true,rare&&go);}}
+    if(inHarvest&&winEnd){if('rare' in scores)maxS.rare=Math.max(maxS.rare||0,scores.rare);
+      if(now>=winEnd){winEnd=0;const rare=maxS.rare>=S.thr.rare;readBadge().then(md=>{
+        addEvent(md==='go'?'go':md==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest',true,rare&&md==='go',{md});
+        if(S.tpl.badge)$('readOut').textContent=`Text reader: badge read as ${md?({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[md]:'no medal'}`;});}}
     if(inHarvest&&!winEnd&&now-lastMarker>1500){inHarvest=false;setStatus('on','Watching');}
   }
 }
+/* manual mode: read the medal name inside the Badge marker box */
+async function readBadge(){const t=S.tpl.badge;if(!t)return '';try{const w=await getOcr();
+  const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,k=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*k);oc.height=Math.round(sh*k);
+  ox.drawImage(vid,r.x*vw,r.y*vh,sw,sh,0,0,oc.width,oc.height);const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}ox.putImageData(im,0,0);
+  const x=String((await w.recognize(oc)).data.text||'').toUpperCase();
+  return /GREAT\s*[O0]NE/.test(x)?'go':/DIAM/.test(x)?'diamond':/GOLD/.test(x)?'gold':/SILV/.test(x)?'silver':/BRONZ/.test(x)?'bronze':'';}catch(e){return '';}}
 function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;
   const st=$('stage');st.classList.toggle('cap',!!stream);st.classList.toggle('hit',c==='hit');
   $('liveBig').textContent=c==='hit'?'HARVEST SCREEN':'NOW CAPTURING';
   $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'capture card'}${capInfo?' · '+capInfo:''}`:'';
   const l=S.events[S.events.length-1];$('liveLast').textContent=l?`Last: ${KIND[l.k]} · ${l.sp}${l.fur?' · '+l.fur:''}`:'';}
 function buildMeters(){
-  $('meters').innerHTML=Object.keys(TPL).map(k=>`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
-    <div class="bar"><i></i><b style="left:${S.thr[k]*100}%"></b></div><span class="pct"></span>
-    <input class="thr" type="range" min="0.5" max="0.99" step="0.01" value="${S.thr[k]}" data-thr="${k}" aria-label="${TPL[k].n} match needed"></div>`).join('');
+  $('meters').innerHTML=Object.keys(TPL).map(k=>TPL[k].read?`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span><span class="muted" style="grid-column:2/-1" id="mr-${k}"></span></div>`:`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
+    <div class="bar"><i></i><b style="left:${(S.thr[k]||.85)*100}%"></b></div><span class="pct"></span>
+    <input class="thr" type="range" min="0.5" max="0.99" step="0.01" value="${S.thr[k]||.85}" data-thr="${k}" aria-label="${TPL[k].n} match needed"></div>`).join('');
   renderMeters();
 }
 function renderMeters(){
-  for(const k in TPL){const m=$('m-'+k);if(!m)continue;const has=!!S.tpl[k],v=Math.max(0,scores[k]||0),th=S.thr[k];
+  for(const k in TPL){const m=$('m-'+k);if(!m)continue;const has=!!S.tpl[k],v=Math.max(0,scores[k]||0),th=S.thr[k]||.85;
+    if(TPL[k].read){$('mr-'+k).textContent=has?'Set: reads the medal name inside this box':'Not set';continue;}
     m.classList.toggle('ok',has&&v>=th);m.querySelector('.bar i').style.width=(has?v*100:0).toFixed(0)+'%';
     m.querySelector('.bar b').style.left=th*100+'%';m.querySelector('.pct').textContent=has?(v*100).toFixed(0)+'%':'not set';}
 }
@@ -809,15 +940,37 @@ async function wikiInfo(sp){
 let anSeq=0,anState={sp:'',P:{},w:null};
 function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
   $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
+/* ---------- fur pictures from the COTW wiki's file library ---------- */
+const WFKEY='dngl-wikifur';
+async function wikiFurPic(sp,fur){
+  const key=nSp(sp)+'|'+nFur(fur),C=loadJ(WFKEY);if(C[key]&&Date.now()-C[key].t<14*864e5)return C[key].u;
+  const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json';
+  const spW=nFur(sp).split(' ').filter(w=>w.length>2),fW=nFur(fur).split(' ');
+  const good=t=>{const n=nFur(t.replace(/^File:/i,'').replace(/\.(png|jpe?g|webp|gif)$/i,''));const words=n.split(' ');
+    return spW.every(w=>n.includes(w))&&fW.every(w=>words.includes(w))&&!/ICON|MAP|LOGO|BADGE|TROPHY|LODGE/.test(n);};
+  try{
+    let titles=[];
+    for(const q of [`${sp} ${fur}`,`${sp.split(' ').slice(-2).join(' ')} ${fur}`]){
+      const r=await fetch(`${api}&action=query&list=search&srnamespace=6&srlimit=20&srsearch=${encodeURIComponent(q)}`).then(x=>x.json());
+      titles=(r.query&&r.query.search||[]).map(x=>x.title).filter(good);if(titles.length)break;}
+    let u='';
+    if(titles.length){titles.sort((a,b)=>(/MALE/i.test(b)-/MALE/i.test(a))||a.length-b.length);
+      const r=await fetch(`${api}&action=query&prop=imageinfo&iiprop=url&iiurlwidth=1100&titles=${encodeURIComponent(titles[0])}`).then(x=>x.json());
+      const pg=r.query&&Object.values(r.query.pages||{})[0],ii=pg&&pg.imageinfo&&pg.imageinfo[0];u=ii?(ii.thumburl||ii.url||''):'';}
+    C[key]={u,t:Date.now()};saveJ(WFKEY,C);return u;
+  }catch(e){return '';}
+}
+let mockSeq=0;
 function pickFur(){const f=$('anFur').value,P=anState.P,w=anState.w||{};
   if(!f){if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');return;}
   const mine=P.furs&&P.furs[f];if(mine){showAnPic(mine.img,`Your ${f} · ${new Date(mine.t).toLocaleDateString()}`);return;}
   const wk=w.furs&&(w.furs[f]||Object.entries(w.furs).find(([k])=>nFur(k)===nFur(f))?.[1]);if(wk){showAnPic(wk,`${f} · picture: theHunter: COTW Wiki`);return;}
-  showAnPic('',`${f}: no picture yet`);}
+  const seq=++mockSeq,sp=anState.sp;$('anPic').innerHTML='<span class="muted">Looking on the COTW wiki…</span>';$('anPicCap').textContent='';
+  wikiFurPic(sp,f).then(u=>{if(seq!==mockSeq)return;if(u)showAnPic(u,`${f} · picture: theHunter: COTW Wiki`);else showAnPic('',`The COTW wiki doesn't have a picture of a ${f} ${sp} yet. Harvest one and yours will show here.`);});}
 function fillFurs(){const P=anState.P,w=anState.w||{},sp=anState.sp,sel=$('anFur'),keep=sel.value;
   const set=new Map();const add=n=>{n=title(String(n||'').trim());if(n&&!set.has(nFur(n)))set.set(nFur(n),n);};
-  Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).filter(isFurLabel).forEach(add);(RARE[nSp(sp)]||[]).forEach(add);
-  const opts=[...set.values()].sort((a,b)=>a.localeCompare(b));
+  (FURS[nSp(sp)]||[]).forEach(add);Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).filter(isFurLabel).forEach(add);(RARE[nSp(sp)]||(FURS[nSp(sp)]?[]:['Albino','Melanistic','Leucistic','Piebald'])).forEach(add);
+  const opts=[...set.values()].sort((a,b)=>(isRare(a,sp)-isRare(b,sp))||a.localeCompare(b));
   sel.innerHTML='<option value="">Latest picture</option>'+opts.map(n=>{const mine=P.furs&&P.furs[n];const r=isRare(n,sp);return `<option value="${esc(n)}">${esc(n)}${r?' (rare)':''}${mine?' ✓':''}</option>`}).join('');
   sel.value=opts.includes(keep)?keep:'';}
 async function renderAnimal(){
