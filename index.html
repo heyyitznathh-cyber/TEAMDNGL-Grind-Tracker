@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>#TEAMDNGL: Grind Tracker</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -220,7 +222,8 @@ body.ovmode>*:not(#ovRoot){display:none!important}
 #ovRoot{display:none}
 body.ovmode #ovRoot{display:block;padding:14px}
 .ov{font-family:"Barlow Condensed",Impact,sans-serif;color:#fff;display:inline-block;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
-.ov .tag{color:var(--or);font-weight:800;letter-spacing:.02em;line-height:1}
+.ov .tag{color:var(--or);font-weight:800;letter-spacing:.02em;line-height:1;display:flex;align-items:center;gap:.3em}
+.ov .tag img{width:1.25em;height:1.25em;border-radius:.22em;flex:none}
 .ov .sub{color:#e9e2d8;font-weight:600;opacity:.9;line-height:1.1}
 .ov b{font-weight:800;font-variant-numeric:tabular-nums}
 .ov .c-k{color:#fff}.ov .c-r{color:var(--rare)}.ov .c-s{color:var(--or2)}.ov .c-d{color:var(--dia)}.ov .c-g{color:var(--gold)}
@@ -321,7 +324,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2300';
+const VER='2026-12-07-2305';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -458,10 +461,10 @@ function renderOverlay(){
   const head=D.head;
   const num=(v,c)=>`<b class="c-${c}${ovPrev[c]!==undefined&&v>ovPrev[c]?' bump':''}">${v}</b>`;
   let h='';
-  if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
-  else if(style==='tiles')h=`<div class="ov tiles">${head?`<div class="head"><div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div></div>`:''}<div class="grid">${items.map(([l,v,c])=>`<div class="tl c-${c}">${num(v,c)}<span>${l}</span></div>`).join('')}</div></div>`;
-  else if(style==='min')h=`<div class="ov min">${head?`<div class="tag">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`${num(v,c)}<span>${l}</span>`).join('')}</div></div>`;
-  else h=`<div class="ov card">${head?`<div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`<span>${l}</span>${num(v,c)}`).join('')}</div></div>`;
+  if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
+  else if(style==='tiles')h=`<div class="ov tiles">${head?`<div class="head"><div class="tag"><img src="logo.png" alt="">#TEAMDNGL GRIND</div><div class="sub">${sub}</div></div>`:''}<div class="grid">${items.map(([l,v,c])=>`<div class="tl c-${c}">${num(v,c)}<span>${l}</span></div>`).join('')}</div></div>`;
+  else if(style==='min')h=`<div class="ov min">${head?`<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`${num(v,c)}<span>${l}</span>`).join('')}</div></div>`;
+  else h=`<div class="ov card">${head?`<div class="tag"><img src="logo.png" alt="">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`<span>${l}</span>${num(v,c)}`).join('')}</div></div>`;
   if(!$('ovMain'))$('ovRoot').innerHTML='<div id="ovMain"></div><div id="ovFlash"></div>';
   if(renderOverlay.lastH!==h){$('ovMain').innerHTML=h;renderOverlay.lastH=h;}
   ovPrev=Object.fromEntries(items.map(([l,v,c])=>[c,v]));
