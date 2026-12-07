@@ -227,6 +227,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted" id="anRareFurs" style="margin:8px 0 0"></p>
     <p class="muted" id="anGOFurs" style="margin:4px 0 0" hidden></p>
     <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
+    <details style="margin-top:6px"><summary class="muted" style="cursor:pointer;font-size:12px">Picture finder details (for fixing problems)</summary><pre id="anDbg" class="muted" style="white-space:pre-wrap;font-size:11px;background:#141210;padding:8px;border-radius:8px;margin:6px 0 0;max-height:260px;overflow:auto">Nothing yet</pre></details>
   </section>
 
 </div>
@@ -388,7 +389,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0105';
+const VER='2026-12-08-0110';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -940,8 +941,9 @@ function isFurLabel(l){const w=nFur(l).split(' ').filter(Boolean);if(!w.length||
 const hiRes=u=>String(u||'').replace(/\/revision\/latest\/(scale-to-width-down|smart|thumbnail|zoom-crop|top-crop|fixed-aspect-ratio)[^?]*/,'/revision/latest').replace(/\/scale-to-width-down\/\d+/,'');
 const wikiP={};
 function wikiInfoOnce(sp){return wikiP[sp]||(wikiP[sp]=wikiInfo(sp).then(w=>{if(!w)delete wikiP[sp];return w;}));}
+const DBG={};function dbg(sp,k,v){(DBG[sp]=DBG[sp]||{})[k]=v;if(anState&&anState.sp===sp&&$('anDbg'))$('anDbg').textContent=JSON.stringify(DBG[sp],null,1);}
 async function wikiInfo(sp){
-  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===4&&Date.now()-W[sp].t<7*864e5)return W[sp];
+  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===4&&Date.now()-W[sp].t<7*864e5){dbg(sp,'galleryPics(saved)',(W[sp].gal||[]).length);dbg(sp,'galleryCaptions',(W[sp].gal||[]).slice(0,12).map(g=>`${g.go?'GO ':''}${g.sex||'?'} ${g.fur} v${g.v} ${g.side}`));return W[sp];}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json&redirects=1';
   try{
     let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
@@ -973,8 +975,9 @@ async function wikiInfo(sp){
       const m=cap.match(/^(.*?)(?:\s+Variation\s+(\d+))?\s*-\s*(Right|Left)\s+Side/i);const fur=(m?m[1]:cap).trim();
       const u=srcOf(el);if(!u||!fur)return;
       gal.push({go:sect==='go'||/^fabled/i.test(fur),sex,fur,v:m&&m[2]?+m[2]:1,side:m?m[3].toLowerCase():'right',u});});
+    dbg(sp,'page',r.parse.title);dbg(sp,'galleryPics',gal.length);dbg(sp,'galleryCaptions',gal.slice(0,12).map(g=>`${g.go?'GO ':''}${g.sex||'?'} ${g.fur} v${g.v} ${g.side}`));dbg(sp,'imgsOnPage',doc.querySelectorAll('img').length);dbg(sp,'firstImgs',[...doc.querySelectorAll('img')].slice(0,6).map(i=>(i.getAttribute('data-image-name')||i.getAttribute('alt')||'')+' | '+(i.getAttribute('data-src')||i.getAttribute('src')||'').slice(0,90)));
     const out={v:4,t:Date.now(),title:r.parse.title,rows,img,furs,gal};W[sp]=out;saveJ(WIKIKEY,W);return out;
-  }catch(e){return null;}
+  }catch(e){dbg(sp,'wikiError',String(e&&e.message||e));return null;}
 }
 let anSeq=0,anState={sp:'',P:{},w:null};
 function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
@@ -987,7 +990,7 @@ const filesP={};
 function wikiSpeciesFiles(sp){
   if(filesP[sp])return filesP[sp];
   return filesP[sp]=(async()=>{
-    const key='FILES|'+nSp(sp),C=loadJ(WFKEY);if(C[key]&&Date.now()-C[key].t<7*864e5)return C[key].u;
+    const key='FILES|'+nSp(sp),C=loadJ(WFKEY);if(C[key]&&Date.now()-C[key].t<7*864e5){dbg(sp,'libraryFiles(saved)',C[key].u.length);dbg(sp,'libraryNames',C[key].u.slice(0,15).map(o=>o.n));return C[key].u;}
     const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json',w=sp.split(' '),spc=cmp(sp);
     const prefixes=[...new Set([w.join('_'),w.join(''),w[0]+(w.length>1?'_'+w.slice(1).join('_').toLowerCase():''),w[0]+(w.length>1?w.slice(1).join('').toLowerCase():'')])];
     const out=[];let ok=false;
@@ -995,6 +998,7 @@ function wikiSpeciesFiles(sp){
       try{const r=await fetch(`${api}&action=query&list=allimages&aiprop=url|size&ailimit=500&aiprefix=${encodeURIComponent(pre)}`).then(x=>x.json());ok=true;
         for(const im of (r.query&&r.query.allimages||[])){const n=cmp(im.name.replace(/\.(png|jpe?g|webp|gif)$/i,''));if(n.startsWith(spc)&&!out.some(o=>o.n===n))out.push({n,u:im.url,r:im.width&&im.height?im.width/im.height:1});}}catch(e){}
     }
+    dbg(sp,'libraryFiles',out.length);dbg(sp,'libraryNames',out.slice(0,15).map(o=>o.n));dbg(sp,'libraryOK',ok);
     if(ok){C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);}else delete filesP[sp];
     return out;})();
 }
@@ -1085,7 +1089,7 @@ function renderRareGrid(sp,P,seq){
   });
 }
 async function renderAnimal(){
-  if(!$('anName'))return;const sp=S.species,seq=++anSeq;$('anName').textContent=sp;$('anMap').textContent=S.map;
+  if(!$('anName'))return;const sp=S.species,seq=++anSeq;if($('anDbg'))$('anDbg').textContent=DBG[sp]?JSON.stringify(DBG[sp],null,1):'Loading…';$('anName').textContent=sp;$('anMap').textContent=S.map;
   const P=await idb.get(sp)||{};if(seq!==anSeq)return;
   anState={sp,P,w:anState.sp===sp?anState.w:null};
   const rareL=RARE[nSp(sp)];$('anRareFurs').innerHTML=`<b style="color:var(--rare)">Rare furs:</b> ${esc(rareL?rareL.map(title).join(', '):'Albino, Melanistic, Leucistic, Piebald and other rare morphs')}`;
