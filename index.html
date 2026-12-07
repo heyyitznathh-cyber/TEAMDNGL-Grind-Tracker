@@ -42,7 +42,7 @@ header h1 span{color:var(--ink)}
   <h1>#TEAMDNGL: <span>Grind Tracker</span></h1>
   <div class="row">
     <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
-    <select id="srcSel" aria-label="Capture source"><option value="screen">Screen or window</option></select>
+    <select id="srcSel" aria-label="Capture card"><option value="find">Find my capture card…</option></select>
     <button class="pri" id="capBtn">Start capture</button>
     <button id="popBtn">Pop-out overlay</button>
   </div>
@@ -86,7 +86,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <video id="vid" muted playsinline></video>
     <canvas id="ov"></canvas>
     <div class="live" aria-live="polite"><div class="ring"><i></i></div><div class="big" id="liveBig">NOW CAPTURING</div><div class="sub" id="liveSrc"></div><div class="lastk" id="liveLast"></div></div>
-    <div class="empty" id="empty"><p>Pick your source next to <b>Start capture</b>: your capture card, or <b>Screen or window</b> to share the TikTok LIVE Studio window. Then click <b>Start capture</b>.</p></div>
+    <div class="empty" id="empty"><p>Pick your capture card next to <b>Start capture</b>, then click <b>Start capture</b>.</p></div>
   </div>
   <div class="row" style="justify-content:space-between;margin-top:12px">
     <div class="seg" role="group" aria-label="Detection mode"><button data-mode="auto">Auto-read</button><button data-mode="manual">Manual boxes</button></div>
@@ -95,7 +95,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   <div id="autoBox">
     <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup needed: pick your capture card and it checks the card's picture size and aspect ratio by itself, including any black bars.</p>
     <div class="row">
-      <button id="areaReset">Find the game again</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
@@ -181,7 +180,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
   </section>
   <section class="panel" aria-label="Overlay and data">
     <h2>Stream overlay</h2>
-    <p class="muted">Click <b>Pop-out overlay</b>, then add that window to TikTok LIVE Studio with a window capture. It updates on its own while this tab is open.</p>
+    <p class="muted">Click <b>Pop-out overlay</b>, then add that window to your stream with a window capture. It updates on its own while this tab is open.</p>
     <div class="row">
       <label class="row">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
       <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">This grind</option><option value="all">All time</option></select></label>
@@ -446,7 +445,7 @@ function tick(){
 function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;
   const st=$('stage');st.classList.toggle('cap',!!stream);st.classList.toggle('hit',c==='hit');
   $('liveBig').textContent=c==='hit'?'HARVEST SCREEN':'NOW CAPTURING';
-  $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'screen'}${capInfo?' · '+capInfo:''}`:'';
+  $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'capture card'}${capInfo?' · '+capInfo:''}`:'';
   const l=S.events[S.events.length-1];$('liveLast').textContent=l?`Last: ${KIND[l.k]} · ${l.sp}${l.fur?' · '+l.fur:''}`:'';}
 function buildMeters(){
   $('meters').innerHTML=Object.keys(TPL).map(k=>`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
@@ -465,7 +464,6 @@ function drawOv(){
   for(const k in S.tpl){const b=S.tpl[k].r;c.strokeStyle=TPL[k].c;c.strokeRect(b.x*ov.width,b.y*ov.height,b.w*ov.width,b.h*ov.height);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n,b.x*ov.width,Math.max(12,b.y*ov.height-4));}
   if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
   if(false){const A=getArea();
-    if(S.area){c.strokeStyle='#ff7a1a';c.strokeRect(A.x*ov.width,A.y*ov.height,A.w*ov.width,A.h*ov.height);}
 }
 }
 
@@ -473,10 +471,10 @@ function drawOv(){
 const RG={medal:[.105,.700,.275,.790],species:[.030,.072,.290,.128],reserve:[.030,.128,.290,.155],fur:[.085,.272,.275,.312]};
 const MAPKEYS={'Hirschfelden':['HIRSCH'],'Layton Lake District':['LAYTON'],'Medved-Taiga':['MEDVED','TAIGA'],'Vurhonga Savanna':['VURHONGA'],'Parque Fernando':['FERNANDO'],'Yukon Valley':['YUKON'],'Cuatro Colinas':['CUATRO','COLINAS'],'Silver Ridge Peaks':['SILVER RIDGE'],'Te Awaroa':['AWAROA'],'Rancho del Arroyo':['RANCHO','ARROYO'],'Mississippi Acres':['MISSISSIPPI'],'Revontuli Coast':['REVONTULI'],'New England Mountains':['NEW ENGLAND'],'Emerald Coast':['EMERALD'],'Sundarpatan':['SUNDARPATAN','NEPAL'],'Salzwiesen Park':['SALZWIESEN'],'Askiy Ridge':['ASKIY','ALBERTA'],'Tòrr nan Sìthean':['TORR','SITHEAN','SCOTLAND'],'Intisuyu (Peru)':['INTISUYU','PERU'],'Texas':['TEXAS','GOODNIGHT']};
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
-let ocr=null,ocrLoading=null,autoT=null,miss=0,capSrc='screen',lastFind=0;
+let ocr=null,ocrLoading=null,autoT=null,miss=0;
 const FULL={x:0,y:0,w:1,h:1};
 let cardArea=null,lastBars=0;
-function getArea(){return capSrc==='screen'?(S.area||FULL):(cardArea||FULL);}
+function getArea(){return cardArea||FULL;}
 /* capture card: find the real picture inside black bars (letterbox/pillarbox) and report the aspect ratio */
 function detectBars(){
   const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;
@@ -493,27 +491,7 @@ function detectBars(){
   capInfo=`${vw}×${vh} (${name})${cardArea?' · black bars found, reading inside them':''}${!cardArea&&name!=='16:9'?' · not 16:9: set your capture card to 1080p or 720p':''}`;
 }
 let capInfo='';
-window.__dngl={src:v=>{capSrc=v}};
 function wordsOf(d){if(d.words&&d.words.length)return d.words;const out=[];for(const b of d.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])out.push(w);return out;}
-/* find the game picture inside a shared window using the CLASS and TROPHY RATING labels (1920x1080 positions) */
-async function findArea(){
-  const w=await getOcr(),vw=vid.videoWidth,vh=vid.videoHeight,up=Math.min(2.5,2160/vh);
-  oc.width=Math.round(vw*up);oc.height=Math.round(vh*up);ox.drawImage(vid,0,0,oc.width,oc.height);
-  const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
-  for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
-  ox.putImageData(im,0,0);
-  await w.setParameters({tessedit_pageseg_mode:'11'});
-  let r;try{r=await w.recognize(oc,{},{blocks:true,text:true});}finally{await w.setParameters({tessedit_pageseg_mode:'6'});}
-  const ws=wordsOf(r.data).map(x=>({t:String(x.text||'').toUpperCase().replace(/[^A-Z]/g,''),b:x.bbox}));
-  const cls=ws.filter(x=>x.t==='CLASS'),tro=ws.filter(x=>x.t==='TROPHY'&&ws.some(y=>y.t==='RATING'&&Math.abs(y.b.y0-x.b.y0)<x.b.y1-x.b.y0&&y.b.x0>x.b.x0&&y.b.x0-x.b.x1<(x.b.x1-x.b.x0)));
-  for(const c of cls)for(const t of tro){
-    const s=(t.b.y0-c.b.y0)/619;if(s<.15*up||s>3*up)continue;
-    if(Math.abs((t.b.x0-c.b.x0)/s-147)>40)continue;
-    const A={x:(c.b.x0-67*s)/oc.width,y:(c.b.y0-198*s)/oc.height,w:1920*s/oc.width,h:1080*s/oc.height};
-    if(A.x<-.05||A.y<-.05||A.x+A.w>1.05||A.y+A.h>1.05)continue;
-    A.x=Math.max(0,A.x);A.y=Math.max(0,A.y);A.w=Math.min(1-A.x,A.w);A.h=Math.min(1-A.y,A.h);return A;}
-  return null;
-}
 function cropFor(k){
   const [a,b,c,d]=RG[k],A=getArea(),vw=vid.videoWidth,vh=vid.videoHeight;
   const sx=(A.x+a*A.w)*vw,sy=(A.y+b*A.h)*vh,sw=(c-a)*A.w*vw,sh=(d-b)*A.h*vh,sc=2160/(A.h*vh);
@@ -559,13 +537,9 @@ async function autoLoop(){
   autoT=null;if(!stream||S.mode!=='auto')return;
   try{
     if(vid.videoWidth){
-      if(capSrc==='device'&&Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
+      if(Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
       let t=await readRg('medal');
       let on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
-      if(!on&&!inHarvest&&capSrc==='screen'&&Date.now()-lastFind>3000){
-        lastFind=Date.now();const A=await findArea();
-        if(A){S.area=A;save();$('readOut').textContent='Text reader: found the game picture';t=await readRg('medal');on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);}
-      }
       if(on){miss=0;if(!inHarvest){inHarvest=true;setStatus('hit','Harvest screen');if(S.auto)await readHarvest(t);else $('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
@@ -581,24 +555,23 @@ if(!OVMODE){
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
-  $('areaReset').onclick=()=>{S.area=null;save();lastFind=0;$('readOut').textContent='Text reader: will find the game picture on the next harvest screen';};
   const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
   setMode(S.mode);applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
-  /* source picker: screen/window or a video device (capture card) */
+  /* capture card picker */
   async function listDevices(){
     const sel=$('srcSel');let devs=[];
     try{devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');}catch(e){}
-    const want=S.src||'screen';
-    sel.innerHTML='<option value="screen">Screen or window</option>'+devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+'<option value="find">Find my capture card…</option>';
-    sel.value=[...sel.options].some(o=>o.value===want)?want:'screen';
+    const want=S.src;
+    sel.innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+'<option value="find">Find my capture card…</option>';
+    sel.value=[...sel.options].some(o=>o.value===want)?want:sel.options[0].value;
   }
   $('srcSel').onchange=async e=>{
     if(e.target.value==='find'){
       try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop());}
       catch(x){alert('Your browser blocked camera access. Click the camera icon in the address bar, allow it, then try again.');}
-      await listDevices();return;
+      await listDevices();if($('srcSel').value!=='find'){S.src=$('srcSel').value;save();}return;
     }
     S.src=e.target.value;save();
   };
@@ -606,19 +579,18 @@ if(!OVMODE){
   function stopCap(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
   $('capBtn').onclick=async()=>{
     if(stream){stopCap();return;}
-    const src=$('srcSel').value;capSrc=(src==='screen'||src==='find')?'screen':'device';cardArea=null;lastBars=0;capInfo='';
+    let src=$('srcSel').value;cardArea=null;lastBars=0;capInfo='';
+    if(src==='find'){await $('srcSel').onchange({target:{value:'find'}});src=$('srcSel').value;if(src==='find'){alert('No capture card found. Check it is plugged in, then try again.');return;}}
     try{
-      if(src==='screen'||src==='find')stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});
-      else stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:false});
+      stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:false});
     }catch(e){
-      alert(src==='screen'?'Capture was cancelled or blocked. Use Chrome or Edge on a PC and allow screen sharing.'
-        :e.name==='NotReadableError'?'Your capture card is in use by another app (probably TikTok LIVE Studio). Pick "Screen or window" and share the LIVE Studio window instead.'
+      alert(e.name==='NotReadableError'?'Your capture card is being used by another app. Close it there (or turn on sharing in your capture card software), then try again.'
         :'Could not open that device. Check it is plugged in, allow camera access in the address bar, and try again.');
       return;
     }
     vid.srcObject=stream;await vid.play();$('empty').hidden=true;$('capBtn').textContent='Stop capture';setStatus('on','Watching');
     stream.getVideoTracks()[0].onended=stopCap;
-    if(src!=='screen')listDevices();
+    listDevices();
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
   };
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};

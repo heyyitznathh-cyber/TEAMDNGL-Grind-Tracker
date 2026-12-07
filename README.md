@@ -6,10 +6,10 @@ Auto kill tracker for theHunter: Call of the Wild. It counts your harvests, diam
 
 ## What you need
 - A PC with Chrome or Edge
-- Your game on screen, either in TikTok LIVE Studio (capture card) or the game window
+- A capture card plugged into the PC
 
 ## Setup
-1. Pick your source next to **Start capture**: your capture card, or **Screen or window**.
+1. Pick your capture card next to **Start capture**. If it isn't listed, choose **Find my capture card…** and allow camera access.
 2. Click **Start capture**. That's it. **Auto-read** finds the harvest screen and reads the medal, trophy rating, species, reserve and fur type by itself.
 3. It checks your capture card's resolution and aspect ratio by itself, and reads inside any black bars. Set your card to 1080p or 720p (16:9) for the best results.
 
@@ -19,7 +19,7 @@ The game needs to be in English. If auto-read ever struggles, switch to **Manual
 When you open the tracker, it asks which grind to continue, or you can start a new one (for example "Oryx Great One – Texas"). Each grind keeps its own kills, diamonds, Great Ones and "since last GO" count. Switch, rename or delete grinds in the **Grinding** panel.
 
 ## Overlay for your stream
-Click **Pop-out overlay**, then add that window to TikTok LIVE Studio with a window capture. Keep the tracker tab open and visible while you stream.
+Click **Pop-out overlay**, then add that window to your stream with a window capture. Keep the tracker tab open and visible while you stream.
 
 ## Your data
 Counts are saved in your own browser. Use **Export backup** now and then, and **Import backup** to move them to another PC.
