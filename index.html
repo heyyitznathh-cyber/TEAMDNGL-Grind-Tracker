@@ -49,6 +49,32 @@ header h1 span{color:var(--ink)}
 </header>
 
 <style>
+.topbar{padding:16px max(4vw,16px) 0;max-width:1500px;margin:0 auto}
+.cbar .tally{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cbar .add{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:10px}
+@media(max-width:900px){.cbar .tally,.cbar .add{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.cbar .tally,.cbar .add{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="topbar">
+  <section class="panel cbar" aria-label="Counters">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0" id="scopeTitle">This session</h2>
+      <div class="seg" role="group" aria-label="Show counts for">
+        <button data-scope="session">Session</button><button data-scope="species">This grind</button><button data-scope="all">All time</button>
+      </div>
+    </div>
+    <div class="tally" id="tally"></div>
+    <div class="add">
+      <button data-add="harvest">+ Harvest</button>
+      <button data-add="diamond">+ Diamond</button>
+      <button data-add="go">+ Great One</button>
+      <button data-add="rare">+ Rare fur</button>
+      <button data-add="sr">+ Super rare</button>
+      <button id="undoBtn">Undo last</button>
+    </div>
+  </section>
+</div>
+<style>
 main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:16px max(4vw,16px);max-width:1500px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
@@ -137,24 +163,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     </div>
   </section>
 
-  <section class="panel" aria-label="Counters">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px">
-      <h2 style="margin:0" id="scopeTitle">This session</h2>
-      <div class="seg" role="group" aria-label="Show counts for">
-        <button data-scope="session">Session</button><button data-scope="species">This grind</button><button data-scope="all">All time</button>
-      </div>
-    </div>
-    <div class="tally" id="tally"></div>
-    <h2 style="margin-top:16px">Add by hand</h2>
-    <div class="add">
-      <button data-add="harvest">+ Harvest</button>
-      <button data-add="diamond">+ Diamond</button>
-      <button data-add="go">+ Great One</button>
-      <button data-add="rare">+ Rare fur</button>
-      <button data-add="sr">+ Super rare</button>
-      <button id="undoBtn">Undo last</button>
-    </div>
-  </section>
 </div>
 </main>
 
