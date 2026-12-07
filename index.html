@@ -121,6 +121,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   <div id="autoBox">
     <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup needed: pick your capture card and it checks the card's picture size and aspect ratio by itself, including any black bars.</p>
     <div class="row">
+      <button id="snapBtn" type="button">Save snapshot</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
@@ -468,7 +469,7 @@ function drawOv(){
 }
 
 /* ---------- auto-read: OCR of the harvest screen (positions from a 1920x1080 harvest screen) ---------- */
-const RG={medal:[.105,.700,.275,.790],level:[.085,.340,.275,.378],species:[.030,.072,.290,.128],reserve:[.030,.128,.290,.155],fur:[.085,.272,.275,.312]};
+const RG={detect:[.02,.55,.31,.96],panel:[.02,.04,.31,.96],medal:[.105,.700,.275,.790],level:[.085,.340,.275,.378],species:[.030,.072,.290,.128],reserve:[.030,.128,.290,.155],fur:[.085,.272,.275,.312]};
 const MAPKEYS={'Hirschfelden':['HIRSCH'],'Layton Lake District':['LAYTON'],'Medved-Taiga':['MEDVED','TAIGA'],'Vurhonga Savanna':['VURHONGA'],'Parque Fernando':['FERNANDO'],'Yukon Valley':['YUKON'],'Cuatro Colinas':['CUATRO','COLINAS'],'Silver Ridge Peaks':['SILVER RIDGE'],'Te Awaroa':['AWAROA'],'Rancho del Arroyo':['RANCHO','ARROYO'],'Mississippi Acres':['MISSISSIPPI'],'Revontuli Coast':['REVONTULI'],'New England Mountains':['NEW ENGLAND'],'Emerald Coast':['EMERALD'],'Sundarpatan':['SUNDARPATAN','NEPAL'],'Salzwiesen Park':['SALZWIESEN'],'Askiy Ridge':['ASKIY','ALBERTA'],'Tòrr nan Sìthean':['TORR','SITHEAN','SCOTLAND'],'Intisuyu (Peru)':['INTISUYU','PERU'],'Texas':['TEXAS','GOODNIGHT']};
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
 let ocr=null,ocrLoading=null,autoT=null,miss=0;
@@ -517,30 +518,39 @@ function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Ob
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
 function kwRare(fur){fur=String(fur||'').toUpperCase();if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
 function isRare(fur){return kwRare(fur);}
-async function readHarvest(medalTxt){
-  const medal=/GREAT\s*0?ONE|GREAT 0NE/.test(medalTxt)?'go':/DIAM/.test(medalTxt)?'diamond':/GOLD/.test(medalTxt)?'gold':/SILV/.test(medalTxt)?'silver':/BRONZ/.test(medalTxt)?'bronze':'';
-  const sm=medalTxt.match(/RAT\S*\s*([0-9]{1,4}[.,][0-9]{1,3})/)||medalTxt.match(/([0-9]{1,4}\.[0-9]{2})/);const sc=sm?sm[1].replace(',','.'):'';
-  const spT=tidy(await readRg('species')),resT=await readRg('reserve'),fur=tidy(await readRg('fur')),lvT=tidy(await readRg('level'));
-  const lm=lvT.match(/(\d{1,2})\s*-?\s*([A-Z ]{3,})?/);const lv=lm?(lm[1]+(lm[2]?' – '+title(lm[2].trim()):'')):'';
-  if(S.follow){const m=matchMap(resT),sp=matchSpecies(spT);let ch=false;
+/* read the whole left panel once and pick values by their labels, so small layout shifts don't matter */
+async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));return String(r.data.text||'').toUpperCase();}
+function parsePanel(txt){
+  const L=txt.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>/[A-Z0-9]/.test(l));
+  const get=re=>{for(const l of L){const m=l.match(re);if(m)return m;}return null;};
+  const top=L.filter(l=>/^[A-Z][A-Z'\- ]{2,}$/.test(l)&&!/^(CLASS|GENDER|WEIGHT|FUR|TRACKING|DIFFICULTY|TROPHY|HARVEST|XP|CASH)/.test(l));
+  const fm=get(/FUR\s*TYPE\s+(.+)$/),dm=get(/DIFFICULTY\s+(\d{1,2})\s*[-–~]?\s*([A-Z][A-Z ]*)?/),sm=get(/TROPHY\s*RAT\S*\s+([0-9]{1,4}[.,][0-9]{1,3})/),wm=get(/WEIGHT\s+([0-9.,]+\s*KG)/);
+  const ri=L.findIndex(l=>/TROPHY\s*RAT/.test(l)),near=(ri>0?L.slice(Math.max(0,ri-1),ri+1).join(' '):'')+' ';
+  const pick=t=>/GREAT\s*[O0]NE/.test(t)?'go':/\bDIAMOND\b/.test(t)?'diamond':/\bGOLD\b/.test(t)?'gold':/\bSILVER\b/.test(t)?'silver':/\bBRONZE\b/.test(t)?'bronze':'';
+  return{sp:top[0]||'',res:top[1]||'',fur:fm?tidy(fm[1]):'',lv:dm?dm[1]+(dm[2]?' – '+title(dm[2].trim()):''):'',sc:sm?sm[1].replace(',','.'):'',wt:wm?wm[1].toLowerCase().replace(/\s+/,' '):'',
+    medal:pick(near)||pick(L.filter(l=>!/FUR\s*TYPE/.test(l)).join(' '))};
+}
+async function readHarvest(){
+  const P=parsePanel(await readPanel());
+  if(S.follow){const m=matchMap(P.res),sp=matchSpecies(tidy(P.sp));let ch=false;
     if(m&&m!==S.map){S.map=m;ch=true;}
     if(sp&&sp!==S.species){S.species=sp;if(!(MAPS[S.map]||[]).includes(sp))S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),sp])];ch=true;}
     if(ch){fillMaps();}}
-  const furT=fur?title(fur):'';
+  const fur=P.fur,furT=fur?title(fur):'',sc=P.sc,medal=P.medal,lv=P.lv;
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
   const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
-  addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal,lv});
-  $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, rating ${sc||'?'}`;
+  addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal,lv,wt:P.wt});
+  $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, level ${lv||'?'}, rating ${sc||'?'}`;
 }
 async function autoLoop(){
   autoT=null;if(!stream||S.mode!=='auto')return;
   try{
     if(vid.videoWidth){
       if(Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
-      let t=await readRg('medal');
+      let t=await readRg('detect');
       let on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
-      if(on){miss=0;if(!inHarvest){inHarvest=true;setStatus('hit','Harvest screen');if(S.auto)await readHarvest(t);else $('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}
+      if(on){miss=0;if(!inHarvest){inHarvest=true;setStatus('hit','Harvest screen');if(S.auto)await readHarvest();else $('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
   }catch(e){$('readOut').textContent='Text reader could not start ('+e.message+'). Check your internet, or switch to Manual boxes.';return;}
@@ -553,6 +563,9 @@ function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').for
 if(!OVMODE){
   buildMeters();
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  $('snapBtn').onclick=()=>{if(!stream||!vid.videoWidth){alert('Start capture first.');return;}
+    const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;c.getContext('2d').drawImage(vid,0,0);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`capture-snapshot-${Date.now()}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},'image/png');};
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
