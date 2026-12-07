@@ -224,17 +224,19 @@ body.ovmode #ovRoot{display:block;padding:14px}
 .ov .sub{color:#e9e2d8;font-weight:600;opacity:.9;line-height:1.1}
 .ov b{font-weight:800;font-variant-numeric:tabular-nums}
 .ov .c-k{color:#fff}.ov .c-r{color:var(--rare)}.ov .c-s{color:var(--or2)}.ov .c-d{color:var(--dia)}.ov .c-g{color:var(--gold)}
-.ov .bump{animation:bump .6s ease-out}
+.ov b{display:inline-block}
+.ov .bump{animation:bump .6s ease-out;transform-origin:center}
 @keyframes bump{0%{transform:scale(1.6)}100%{transform:scale(1)}}
 /* card */
 .ov.card{min-width:15em;background:linear-gradient(180deg,rgba(24,20,16,.94),rgba(12,10,8,.94));border:.12em solid var(--or);border-radius:.8em;padding:.75em 1em .8em;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
 .ov.card .tag{font-size:1.45em}.ov.card .sub{font-size:1.05em;margin:.15em 0 .5em}
-.ov.card .row2{display:flex;justify-content:space-between;align-items:baseline;gap:1.4em;font-size:1.4em;line-height:1.3;border-top:.05em solid rgba(255,255,255,.08)}
-.ov.card .row2 span{font-weight:600}.ov.card .row2 b{display:inline-block;font-size:1.1em}
+.ov.card .rows{display:grid;grid-template-columns:1fr auto;column-gap:0;font-size:1.4em;line-height:1.35}
+.ov.card .rows>*{border-top:.05em solid rgba(255,255,255,.08);display:flex;align-items:center}
+.ov.card .rows span{font-weight:600;padding-right:1.4em}.ov.card .rows b{justify-content:flex-end;min-width:2.2ch;font-size:1.1em;line-height:1.25}
 /* bar */
 .ov.strip{display:inline-flex;align-items:stretch;background:rgba(12,10,8,.92);border:.1em solid var(--or);border-radius:.6em;overflow:hidden;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
 .ov.strip .tag{background:var(--or);color:#160a00;font-size:1.25em;padding:.45em .7em;display:flex;align-items:center}
-.ov.strip .it{display:flex;align-items:baseline;gap:.35em;padding:.45em .9em;font-size:1.25em;border-left:.06em solid rgba(255,255,255,.1)}
+.ov.strip .it{display:flex;align-items:center;gap:.35em;padding:.45em .9em;font-size:1.25em;border-left:.06em solid rgba(255,255,255,.1)}
 .ov.strip .it span{font-weight:600;color:#d8d0c4;font-size:.85em}.ov.strip .it b{font-size:1.25em;display:inline-block}
 /* tiles */
 .ov.tiles .head{margin-bottom:.4em;text-shadow:0 .08em .3em rgba(0,0,0,.8)}.ov.tiles .tag{font-size:1.4em}.ov.tiles .sub{font-size:1em}
@@ -244,7 +246,7 @@ body.ovmode #ovRoot{display:block;padding:14px}
 /* minimal */
 .ov.min{text-shadow:0 .06em .08em #000,0 0 .35em rgba(0,0,0,.9)}
 .ov.min .tag{font-size:1.3em}.ov.min .sub{font-size:1em;margin-bottom:.2em}
-.ov.min .row2{font-size:1.55em;line-height:1.2}.ov.min .row2 b{display:inline-block;min-width:1.6em}.ov.min .row2 span{font-weight:700}
+.ov.min .rows{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.5em;font-size:1.55em;line-height:1.2;align-items:center}.ov.min .rows b{text-align:right;min-width:2.2ch}.ov.min .rows span{font-weight:700}
 /* pop-up */
 .flash{margin-top:.5em;font-family:"Barlow Condensed",Impact,sans-serif;font-size:2.3em;font-weight:800;text-align:center;border-radius:.3em;padding:.12em .5em;background:var(--or);color:#1a0d00;animation:pop .5s ease-out;box-shadow:0 .2em .8em rgba(0,0,0,.5)}
 .flash.go{background:var(--gold)}.flash.diamond{background:var(--dia)}
@@ -274,7 +276,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 
 <script>
 {
-const VER='2026-12-07-2240';
+const VER='2026-12-07-2245';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -401,8 +403,8 @@ function renderOverlay(){
   let h='';
   if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
   else if(style==='tiles')h=`<div class="ov tiles">${head?`<div class="head"><div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div></div>`:''}<div class="grid">${items.map(([l,v,c])=>`<div class="tl c-${c}">${num(v,c)}<span>${l}</span></div>`).join('')}</div></div>`;
-  else if(style==='min')h=`<div class="ov min">${head?`<div class="tag">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}${items.map(([l,v,c])=>`<div class="row2">${num(v,c)} <span>${l}</span></div>`).join('')}</div>`;
-  else h=`<div class="ov card">${head?`<div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}${items.map(([l,v,c])=>`<div class="row2"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
+  else if(style==='min')h=`<div class="ov min">${head?`<div class="tag">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`${num(v,c)}<span>${l}</span>`).join('')}</div></div>`;
+  else h=`<div class="ov card">${head?`<div class="tag">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`<span>${l}</span>${num(v,c)}`).join('')}</div></div>`;
   if(!$('ovMain'))$('ovRoot').innerHTML='<div id="ovMain"></div><div id="ovFlash"></div>';
   if(renderOverlay.lastH!==h){$('ovMain').innerHTML=h;renderOverlay.lastH=h;}
   ovPrev=Object.fromEntries(items.map(([l,v,c])=>[c,v]));
