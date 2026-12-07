@@ -172,7 +172,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .ovprev{margin-top:10px;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#2a2622 0% 25%,#1e1b18 0% 50%) 0 0/20px 20px}
 .ovprev iframe{display:block;width:100%;height:260px;border:0}
 .anpic{margin:10px 0 0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.45);display:grid;place-items:center;border:1px solid rgba(255,122,26,.16)}
-.anpic img{width:100%;height:100%;object-fit:cover;display:block}
+.anpic img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:auto}
 .anrare{margin-top:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;background:rgba(80,40,110,.18);border:1px solid rgba(209,155,255,.35);border-radius:10px;padding:8px}
 .anrare img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
 .anrare b{color:var(--rare);display:block;font-size:17px}
@@ -193,6 +193,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   </section>
   <section class="panel" aria-label="Animal">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="anName">Animal</h2><span class="muted" id="anMap"></span></div>
+    <label style="display:grid;gap:4px;font-size:14px;color:var(--dim);margin-top:10px">Fur type<select id="anFur"><option value="">Latest picture</option></select></label>
     <figure class="anpic" id="anPic"><span class="muted">Loading…</span></figure>
     <p class="muted" id="anPicCap" style="margin:4px 0 0"></p>
     <div id="anRare"></div>
@@ -367,7 +368,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2320';
+const VER='2026-12-07-2330';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -766,10 +767,18 @@ function takeShot(cap){
 const PICKEY='dngl-pics',WIKIKEY='dngl-wiki';
 const loadJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
 function saveJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function cropAnimal(c){const W=c.width,H=c.height,x=W*.30,y=H*.22,w=W*.40,h=H*.60,o=document.createElement('canvas');o.width=480;o.height=Math.round(480*h/w);o.getContext('2d').drawImage(c,x,y,w,h,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.8);}
-function savePic(sp,fur,rare,c){if(!c||!sp)return;const P=loadJ(PICKEY),img=cropAnimal(c);P[sp]=P[sp]||{};P[sp].last=img;if(rare)P[sp].rare={fur,img,t:Date.now()};saveJ(PICKEY,P);renderAnimal();}
+/* pictures live in IndexedDB (much more room than localStorage) */
+const idb=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('dngl',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));
+  const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('pics',m),st=t.objectStore('pics'),q=f(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);}));
+  return{get:k=>tx('readonly',st=>st.get(k)).catch(()=>null),set:(k,v)=>tx('readwrite',st=>st.put(v,k)).catch(()=>null)};})();
+(async()=>{const old=loadJ(PICKEY);const ks=Object.keys(old);if(!ks.length)return;for(const k of ks){const cur=await idb.get(k)||{};await idb.set(k,Object.assign({},old[k],cur));}try{localStorage.removeItem(PICKEY);}catch(e){}})();
+function cropAnimal(c){const W=c.width,H=c.height,x=W*.30,y=H*.22,w=W*.40,h=H*.60,ow=Math.round(Math.min(1100,w)),o=document.createElement('canvas');o.width=ow;o.height=Math.round(ow*h/w);
+  const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,x,y,w,h,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.92);}
+async function savePic(sp,fur,rare,c){if(!c||!sp)return;const P=await idb.get(sp)||{},img=cropAnimal(c),t=Date.now();P.last={img,fur,t};
+  if(fur){P.furs=P.furs||{};P.furs[fur]={img,t};}if(rare)P.rare={fur,img,t};await idb.set(sp,P);renderAnimal();}
+const hiRes=u=>String(u||'').replace(/\/revision\/latest\/(scale-to-width-down|smart|thumbnail|zoom-crop|top-crop|fixed-aspect-ratio)[^?]*/,'/revision/latest').replace(/\/scale-to-width-down\/\d+/,'');
 async function wikiInfo(sp){
-  const W=loadJ(WIKIKEY);if(W[sp]&&Date.now()-W[sp].t<7*864e5)return W[sp];
+  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===2&&Date.now()-W[sp].t<7*864e5)return W[sp];
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json&redirects=1';
   try{
     let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
@@ -777,22 +786,44 @@ async function wikiInfo(sp){
     if(!r.parse)return null;
     const doc=new DOMParser().parseFromString(r.parse.text['*'],'text/html'),box=doc.querySelector('.portable-infobox');
     const rows=[];if(box)box.querySelectorAll('.pi-data').forEach(d=>{const l=d.querySelector('.pi-data-label'),v=d.querySelector('.pi-data-value');if(l&&v){const t=v.textContent.replace(/\s+/g,' ').trim();if(t)rows.push([l.textContent.trim(),t.slice(0,160)]);}});
-    const im=box&&box.querySelector('.pi-image img, figure img');let src=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';if(src.startsWith('data:'))src='';
-    const out={t:Date.now(),title:r.parse.title,rows,img:src};W[sp]=out;saveJ(WIKIKEY,W);return out;
+    const srcOf=im=>{let u=im.getAttribute('data-src')||im.getAttribute('src')||'';return u.startsWith('data:')?'':hiRes(u);};
+    const im=box&&box.querySelector('.pi-image img, figure img');const img=im?srcOf(im):'';
+    /* fur pictures: images on the page whose caption or file name names a fur */
+    const furs={},spU=sp.toUpperCase();
+    doc.querySelectorAll('img').forEach(el=>{if(box&&box.contains(el))return;const u=srcOf(el);if(!u||/\.svg/i.test(u))return;
+      const wrap=el.closest('figure,.wikia-gallery-item,.gallerybox,li,td,.thumb');
+      const name=(el.getAttribute('data-image-name')||el.getAttribute('alt')||'').replace(/\.(png|jpe?g|webp|gif)$/i,'').replace(/[_-]+/g,' ');
+      const cap=wrap?(wrap.querySelector('figcaption,.lightbox-caption,.gallerytext,.thumbcaption')||{}).textContent||'':'';
+      let label=(cap||name).replace(/\s+/g,' ').trim();
+      label=label.toUpperCase().replace(spU,'').replace(/\b(MALE|FEMALE|GREAT ONE|FUR|VARIANT|ICON|COTW|THEHUNTER)\b/g,'').replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim();
+      if(label&&label.length<=24&&label.split(' ').length<=3&&!furs[title(label)])furs[title(label)]=u;});
+    const out={v:2,t:Date.now(),title:r.parse.title,rows,img,furs};W[sp]=out;saveJ(WIKIKEY,W);return out;
   }catch(e){return null;}
 }
-let anSeq=0;
+let anSeq=0,anState={sp:'',P:{},w:null};
+function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
+  $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
+function pickFur(){const f=$('anFur').value,P=anState.P,w=anState.w||{};
+  if(!f){if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');return;}
+  const mine=P.furs&&P.furs[f];if(mine){showAnPic(mine.img,`Your ${f} · ${new Date(mine.t).toLocaleDateString()}`);return;}
+  const wk=w.furs&&(w.furs[f]||Object.entries(w.furs).find(([k])=>nFur(k)===nFur(f))?.[1]);if(wk){showAnPic(wk,`${f} · picture: theHunter: COTW Wiki`);return;}
+  showAnPic('',`${f}: no picture yet`);}
+function fillFurs(){const P=anState.P,w=anState.w||{},sp=anState.sp,sel=$('anFur'),keep=sel.value;
+  const set=new Map();const add=n=>{n=title(String(n||'').trim());if(n&&!set.has(nFur(n)))set.set(nFur(n),n);};
+  Object.keys(P.furs||{}).forEach(add);Object.keys(w.furs||{}).forEach(add);(RARE[nSp(sp)]||[]).forEach(add);
+  const opts=[...set.values()].sort((a,b)=>a.localeCompare(b));
+  sel.innerHTML='<option value="">Latest picture</option>'+opts.map(n=>{const mine=P.furs&&P.furs[n];const r=isRare(n,sp);return `<option value="${esc(n)}">${esc(n)}${r?' (rare)':''}${mine?' ✓':''}</option>`}).join('');
+  sel.value=opts.includes(keep)?keep:'';}
 async function renderAnimal(){
   if(!$('anName'))return;const sp=S.species,seq=++anSeq;$('anName').textContent=sp;$('anMap').textContent=S.map;
-  const P=loadJ(PICKEY)[sp]||{};
+  const P=await idb.get(sp)||{};if(seq!==anSeq)return;
+  if(anState.sp!==sp)$('anFur').value='';anState={sp,P,w:anState.sp===sp?anState.w:null};
   const rareL=RARE[nSp(sp)];$('anRareFurs').innerHTML=`<b style="color:var(--rare)">Rare furs:</b> ${esc(rareL?rareL.map(title).join(', '):'Albino, Melanistic, Leucistic, Piebald and other rare morphs')}`;
   $('anRare').innerHTML=P.rare?`<div class="anrare"><img src="${P.rare.img}" alt="Your rare ${esc(sp)}"><div><b>Your rare: ${esc(P.rare.fur||'Rare fur')}</b><span class="muted">Harvested ${new Date(P.rare.t).toLocaleDateString()}</span></div></div>`:'';
-  const showPic=(src,cap)=>{$('anPic').innerHTML='';const im=new Image();im.alt=sp;im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';$('anPicCap').textContent='';};$('anPic').appendChild(im);$('anPicCap').textContent=cap;};
-  if(P.last)showPic(P.last,'Your last harvest');else{$('anPic').innerHTML='<span class="muted">Loading…</span>';$('anPicCap').textContent='';}
+  fillFurs();pickFur();
   $('anInfo').innerHTML='';$('anSrc').textContent='';
-  const w=await wikiInfo(sp);if(seq!==anSeq)return;
-  if(!w){if(!P.last){$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';}$('anSrc').textContent='Animal info could not be loaded from theHunter: COTW Wiki right now.';return;}
-  if(!P.last&&w.img)showPic(w.img,'Picture: theHunter: COTW Wiki');else if(!P.last)$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';
+  const w=await wikiInfo(sp);if(seq!==anSeq)return;anState.w=w;fillFurs();pickFur();
+  if(!w){$('anSrc').textContent='Animal info could not be loaded from theHunter: COTW Wiki right now.';return;}
   $('anInfo').innerHTML=w.rows.map(([l,v])=>`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join('');
   const url='https://thehuntercotw.fandom.com/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'));
   $('anSrc').innerHTML=`Info from <a href="${url}" target="_blank" rel="noopener" style="color:var(--or2)">theHunter: COTW Wiki</a>, CC BY-SA.`;
@@ -839,6 +870,7 @@ if(!OVMODE){
   try{const o=JSON.parse(localStorage.getItem(SHOTKEY)||'null');if(o&&o.img)showShot(o.img,o.cap);}catch(e){}
   $('shotSave').onclick=()=>{const src=shotFull||(shotCur||{}).src;if(!src)return;
     const a=document.createElement('a');a.href=src;a.download=`harvest-${($('shotCap').textContent.replace('Last harvest: ','').split(' · ')[0]||'animal').replace(/[^A-Za-z0-9]+/g,'-')}-${Date.now()}.jpg`;document.body.appendChild(a);a.click();a.remove();};
+  $('anFur').onchange=pickFur;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
