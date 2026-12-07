@@ -125,6 +125,11 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .t small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
 .t.go .num{color:var(--gold)}.t.dia .num{color:var(--dia)}.t.rare .num{color:var(--rare)}.t.sr .num{color:var(--or2)}
 .add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.furs{display:flex;flex-wrap:wrap;gap:8px}
+.fur{min-height:36px;padding:0 12px;font-size:14px;border-radius:999px;font-weight:600}
+.fur small{color:var(--dim);font-weight:400;margin-left:6px}
+.fur.r{background:#2c1d38;border-color:var(--rare);color:var(--rare)}
+.fur.go{border-color:var(--gold);color:var(--gold)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
@@ -139,6 +144,12 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     </div>
   </section>
 
+  <section class="panel" aria-label="Furs seen">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Fur collection</h2><span class="muted" id="furSp"></span></div>
+    <p class="muted" style="margin:6px 0 10px">Every fur the tracker reads is added here. Tap a fur to switch it between rare and not rare.</p>
+    <div class="furs" id="furList"></div>
+    <form id="furForm" class="row" style="margin-top:10px"><input id="furAdd" placeholder="Add a fur by hand" maxlength="40" style="flex:1 1 180px"><button type="submit">Add</button></form>
+  </section>
   <section class="panel" aria-label="Counters">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <h2 style="margin:0" id="scopeTitle">This session</h2>
@@ -259,15 +270,17 @@ const TPL={marker:{n:'Harvest marker',c:'#ffffff'},diamond:{n:'Diamond badge',c:
 const KIND={harvest:'Harvest',diamond:'Diamond',go:'Great One',rare:'Rare fur',sr:'Super rare'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=s=>s.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled',furs:{}};
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];
   if(!Array.isArray(S.grinds))S.grinds=[];
   if(!S.grinds.length){const g={id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);S.grind=g.id;}
   if(!S.grinds.some(g=>g.id===S.grind))S.grind=S.grinds[0].id;
-  for(const e of S.events)if(!e.g)e.g=S.grinds[0].id;}
+  for(const e of S.events)if(!e.g)e.g=S.grinds[0].id;
+  if(S.rareWords==='Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled')S.rareWords='Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled';if(!S.furs||typeof S.furs!=='object')S.furs={};}
 const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');}
@@ -329,7 +342,14 @@ function fillSp(){
   $('spList').innerHTML=list.map(s=>`<option value="${esc(s)}">`).join('');
   $('spIn').value=S.species;
 }
+function renderFurs(){
+  if(!$('furList'))return;const fs=S.furs[S.species]||{},names=Object.keys(fs).sort((a,b)=>fs[b].n-fs[a].n);
+  $('furSp').textContent=S.species;
+  $('furList').innerHTML=names.length?names.map(n=>{const r=isRare(n),go=/fabled/i.test(n);
+    return `<button class="fur${r?' r':''}${go?' go':''}" data-fur="${esc(n)}" title="${go?'Great One fur':r?'Counts as rare. Tap to change':'Not rare. Tap to change'}">${esc(n)}${r?' · rare':''}<small>×${fs[n].n}</small></button>`}).join(''):'<span class="muted">No furs yet for this species. They appear as you harvest.</span>';
+}
 function render(){
+  renderFurs();
   if(OVMODE)return;
   const sc=S.scope, st=stats(filt(sc));
   $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
@@ -482,11 +502,12 @@ async function getOcr(){
 }
 async function readRg(k){const w=await getOcr();const r=await w.recognize(cropFor(k));return (r.data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}
 const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
-const title=s=>s.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
 function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Object.values(S.custom).flat()];
   return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
-function isRare(fur){if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
+function kwRare(fur){fur=String(fur||'').toUpperCase();if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
+function isRare(fur,sp){sp=sp||S.species;const f=(S.furs[sp]||{})[title(String(fur||''))];return f&&typeof f.rare==='boolean'?f.rare:kwRare(fur);}
+function noteFur(sp,fur){if(!fur)return;const t=title(fur);S.furs[sp]=S.furs[sp]||{};const f=S.furs[sp][t]=S.furs[sp][t]||{n:0};f.n++;}
 async function readHarvest(medalTxt){
   const medal=/GREAT\s*0?ONE|GREAT 0NE/.test(medalTxt)?'go':/DIAM/.test(medalTxt)?'diamond':/GOLD/.test(medalTxt)?'gold':/SILV/.test(medalTxt)?'silver':/BRONZ/.test(medalTxt)?'bronze':'';
   const sm=medalTxt.match(/RAT\S*\s*([0-9]{1,4}[.,][0-9]{1,3})/)||medalTxt.match(/([0-9]{1,4}\.[0-9]{2})/);const sc=sm?sm[1].replace(',','.'):'';
@@ -498,7 +519,7 @@ async function readHarvest(medalTxt){
   const furT=fur?title(fur):'';
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
-  const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
+  noteFur(S.species,fur);const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
   addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal});
   $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, rating ${sc||'?'}`;
 }
@@ -522,7 +543,9 @@ if(!OVMODE){
   buildMeters();
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
-  $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();};
+  $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();renderFurs();};
+  $('furList').onclick=e=>{const b=e.target.closest('[data-fur]');if(!b)return;const n=b.dataset.fur,f=S.furs[S.species][n];if(/fabled/i.test(n))return;f.rare=!isRare(n);save();renderFurs();};
+  $('furForm').onsubmit=e=>{e.preventDefault();const v=$('furAdd').value.trim();if(!v)return;const t=title(v);S.furs[S.species]=S.furs[S.species]||{};S.furs[S.species][t]=S.furs[S.species][t]||{n:0};$('furAdd').value='';save();renderFurs();};
   $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!S.preview){S.preview=true;save();applyPv();alert('Preview is on now. Drag a box around just the game picture, then click Set game area again.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();drawOv();};
   $('areaReset').onclick=()=>{S.area=null;save();drawOv();};
   const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.preview||S.mode==='manual'));$('pvChk').checked=S.preview||S.mode==='manual';drawOv();};
