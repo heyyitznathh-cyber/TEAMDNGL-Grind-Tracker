@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0200';
+const VER='2026-12-08-0215';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1056,7 +1056,17 @@ function pickFur(){const P=anState.P,w=anState.w||{};
   if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');}
 const GO_SPECIES=['Whitetail Deer','Red Deer','Black Bear','Moose','Fallow Deer','Himalayan Tahr','Tahr','Red Fox','Ring-Necked Pheasant','Pheasant','Mule Deer','Wild Boar','Roe Deer','Taruca','Scimitar Horned Oryx','Gray Wolf','Grey Wolf','Jaguar'].map(nSp);
 const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBEAR:['Chestnut','Glacier','Spirit','Spotted'],MOOSE:['Two Tone','Birch','Spruce','Ash','Oak','Speckled'],
-  ROEDEER:['Kindledawn','Wildfire','Ghostveil','Moonmarked','Mistbound','Rustveil'],REDDEER:['Spotted'],MULEDEER:['Dusky Drift','Milky Way']};
+  ROEDEER:['Kindledawn','Wildfire','Ghostveil','Moonmarked','Mistbound','Rustveil'],REDDEER:['Spotted'],
+  MULEDEER:['Cinnamon Stripes','Cobweb Enigma','Dripple Drizzle','Dusky Drift','Milky Way','Petal Puff'],
+  WHITETAILDEER:['Brown','Dark Brown','Piebald','Tan'],
+  WILDBOAR:['Ash','Brindle','Butterscotch','Chalk','Cinder','Scorch','Smolder','Stitch','Stripple'],
+  TARUCA:['Cirrus','Eclipse','Saffronglow','Starthistle','Stormcloak'],
+  HIMALAYANTAHR:['Gold','Gray','Half','Latte','Scars','Skull','Snow'],TAHR:['Gold','Gray','Half','Latte','Scars','Skull','Snow'],
+  RINGNECKEDPHEASANT:['Citrine','Emerald','Garnet','Morganite','Obsidian','Pearl','Ruby','Sapphire'],PHEASANT:['Citrine','Emerald','Garnet','Morganite','Obsidian','Pearl','Ruby','Sapphire'],
+  REDFOX:['Blood Moon','Candycane','Cherry Blossom','Licorice','Midnight Poppy','Mystic Snowdrop','Peppermint','Rosebud Frost','Scarlet Nightshade'],
+  GRAYWOLF:['Battlethorne','Dawnbreak','Frostbite','Gravehide','Hollow','Razorwind','Scarborne','Twinsoul','Vanguard'],
+  GREYWOLF:['Battlethorne','Dawnbreak','Frostbite','Gravehide','Hollow','Razorwind','Scarborne','Twinsoul','Vanguard'],
+  JAGUAR:['Giltdusk','Ivorybark','Porcelain','Rosewash','Tapestry','Umbrafade','Vellum']};
 async function wikiGOFind(sp){
   const key=nSp(sp)+'|GOLIST',C=loadJ(WFKEY);if(C[key]&&C[key].u&&C[key].u.length&&Date.now()-C[key].t<14*864e5)return C[key].u;
   {const spc=cmp(sp),files=(await wikiSpeciesFiles(sp)).filter(f=>/GREATONE|FABLED/.test(f.n.slice(spc.length))&&!BADPIC.test(f.n.slice(spc.length))&&!/FEMALE|DOE|HIND|COW|HEN|SOW|EWE/.test(f.n.slice(spc.length)));
@@ -1090,7 +1100,7 @@ function galGO(w){if(!w||!w.gal)return [];const seen=new Map();const sc=g=>(g.se
   return [...seen.values()].map(g=>[g.fur.replace(/^fabled\s+/i,''),g.u]);}
 function renderGOGrid(sp,seq){
   const box=$('anGO'),line=$('anGOFurs');line.hidden=true;if(!GO_SPECIES.includes(nSp(sp))){box.innerHTML='';return;}
-  const known0=GO_FURS[nSp(sp)];if(known0){line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(known0.map(f=>'Fabled '+f).join(', '))}`;line.hidden=false;}
+  const known0=GO_FURS[nSp(sp)];line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(known0?known0.map(f=>'Fabled '+f).join(', '):'Fabled furs not listed yet')}`;line.hidden=false;
   const known=GO_FURS[nSp(sp)];
   const tile=(lab,i)=>`<button type="button" class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></button>`;
   const put=(i,src,lab)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;
@@ -1103,7 +1113,7 @@ function renderGOGrid(sp,seq){
     if(!list.length&&known){list=await Promise.all(known.map(async f=>[f,await wikiFurPic(sp,'Fabled '+f,true)]));}
     if(!list.length)list=await wikiGOFind(sp);
     if(seq!==anSeq)return;if(!list.length){$('goNote').textContent='No Great One pictures for this animal on the COTW wiki yet.';return;}
-    line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(list.map(([lab])=>'Fabled '+lab).join(', '))}`;line.hidden=false;
+    if(!known){line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(list.map(([lab])=>'Fabled '+lab).join(', '))}`;line.hidden=false;}
     $('goNote').remove();$('goTiles').innerHTML=list.map(([lab],i)=>tile('Fabled '+lab,i)).join('');list.forEach(([lab,u],i)=>put(i,u,lab));});
 
 }
