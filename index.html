@@ -125,6 +125,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
+    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">What the reader saw last (for fixing problems)</summary><pre id="rawOut" class="muted" style="white-space:pre-wrap;font-size:13px;background:#141210;padding:10px;border-radius:8px;margin:6px 0 0">Nothing yet</pre></details>
   </div>
   <div id="manualBox" hidden>
   <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the four markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>, then box the diamond badge, the Great One badge and the rare-fur label when each one shows.</p>
@@ -519,7 +520,7 @@ function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k))
 function kwRare(fur){fur=String(fur||'').toUpperCase();if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
 function isRare(fur){return kwRare(fur);}
 /* read the whole left panel once and pick values by their labels, so small layout shifts don't matter */
-async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));return String(r.data.text||'').toUpperCase();}
+async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));const t=String(r.data.text||'').toUpperCase();$('rawOut').textContent=`Picture: ${vid.videoWidth}×${vid.videoHeight}${cardArea?' (inside black bars)':''}\n\n`+t;return t;}
 function parsePanel(txt){
   const L=txt.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>/[A-Z0-9]/.test(l));
   const get=re=>{for(const l of L){const m=l.match(re);if(m)return m;}return null;};
