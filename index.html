@@ -239,6 +239,14 @@ dialog h2{font-size:28px;margin-bottom:4px}
 
 <script>
 {
+const VER='2026-12-07-2200';
+/* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
+if(!new URLSearchParams(location.search).has('overlay')){
+  fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
+    const m=h.match(/const VER='([^']+)'/);
+    if(m&&m[1]!==VER&&new URLSearchParams(location.search).get('v')!==m[1])location.replace(location.pathname+'?v='+m[1]);
+  }).catch(()=>{});
+}
 const KEY='dngl-grind-v1';
 const MAPS={
  'Hirschfelden':['Red Deer','Roe Deer','Fallow Deer','Wild Boar','European Bison','Red Fox','European Rabbit','Ring-Necked Pheasant','Canada Goose'],
