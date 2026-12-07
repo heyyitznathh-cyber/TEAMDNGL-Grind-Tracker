@@ -19,7 +19,7 @@ The game needs to be in English. If auto-read ever struggles, switch to **Manual
 When you open the tracker, it asks which grind to continue, or you can start a new one (for example "Oryx Great One – Texas"). Each grind keeps its own kills, diamonds, Great Ones and "since last GO" count. Switch, rename or delete grinds in the **Grinding** panel.
 
 ## Overlay for your stream
-Click **Pop-out overlay**, then add that window to your stream with a window capture. Keep the tracker tab open and visible while you stream.
+Click **Overlay link**, copy your personal link, and in TikTok LIVE Studio choose **Add source → Link** and paste it. Keep the tracker tab open while you're live: it sends your counts to the overlay through ntfy.sh (a free relay, no account needed). Your link has a random code in it, so keep it to yourself.
 
 ## Your data
 Counts are saved in your own browser. Use **Export backup** now and then, and **Import backup** to move them to another PC.
