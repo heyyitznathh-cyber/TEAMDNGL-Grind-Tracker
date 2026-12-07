@@ -160,6 +160,13 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .shot img{width:100%;height:100%;object-fit:contain;display:block}
 .ovprev{margin-top:10px;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#2a2622 0% 25%,#1e1b18 0% 50%) 0 0/20px 20px}
 .ovprev iframe{display:block;width:100%;height:260px;border:0}
+.anpic{margin:10px 0 0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.45);display:grid;place-items:center;border:1px solid rgba(255,122,26,.16)}
+.anpic img{width:100%;height:100%;object-fit:cover;display:block}
+.anrare{margin-top:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;background:rgba(80,40,110,.18);border:1px solid rgba(209,155,255,.35);border-radius:10px;padding:8px}
+.anrare img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.anrare b{color:var(--rare);display:block;font-size:17px}
+.aninfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.aninfo dt{color:var(--dim)}.aninfo dd{margin:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
@@ -172,6 +179,15 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <label>Map<select id="mapSel"></select></label>
       <label>Species<input id="spIn" list="spList" autocomplete="off" placeholder="Type or pick"><datalist id="spList"></datalist></label>
     </div>
+  </section>
+  <section class="panel" aria-label="Animal">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="anName">Animal</h2><span class="muted" id="anMap"></span></div>
+    <figure class="anpic" id="anPic"><span class="muted">Loading…</span></figure>
+    <p class="muted" id="anPicCap" style="margin:4px 0 0"></p>
+    <div id="anRare"></div>
+    <dl class="aninfo" id="anInfo"></dl>
+    <p class="muted" id="anRareFurs" style="margin:8px 0 0"></p>
+    <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
   </section>
 
 </div>
@@ -324,7 +340,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-07-2305';
+const VER='2026-12-07-2315';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -506,7 +522,9 @@ function fillSp(){
   $('spList').innerHTML=list.map(s=>`<option value="${esc(s)}">`).join('');
   $('spIn').value=S.species;
 }
+let anLast='';
 function render(){
+  if(!OVMODE&&anLast!==S.species){anLast=S.species;setTimeout(renderAnimal,0);}
   if(OVMODE)return;
   const sc=S.scope, st=stats(filt(sc));
   $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
@@ -717,6 +735,41 @@ function takeShot(cap){
   const small=sm.toDataURL('image/jpeg',.82);try{localStorage.setItem(SHOTKEY,JSON.stringify({img:small,cap}));}catch(e){}
   showShot(shotFull,cap);
 }
+/* ---------- animal panel ---------- */
+const PICKEY='dngl-pics',WIKIKEY='dngl-wiki';
+const loadJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
+function saveJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function cropAnimal(c){const W=c.width,H=c.height,x=W*.30,y=H*.22,w=W*.40,h=H*.60,o=document.createElement('canvas');o.width=480;o.height=Math.round(480*h/w);o.getContext('2d').drawImage(c,x,y,w,h,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.8);}
+function savePic(sp,fur,rare,c){if(!c||!sp)return;const P=loadJ(PICKEY),img=cropAnimal(c);P[sp]=P[sp]||{};P[sp].last=img;if(rare)P[sp].rare={fur,img,t:Date.now()};saveJ(PICKEY,P);renderAnimal();}
+async function wikiInfo(sp){
+  const W=loadJ(WIKIKEY);if(W[sp]&&Date.now()-W[sp].t<7*864e5)return W[sp];
+  const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json&redirects=1';
+  try{
+    let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
+    if(r.error){const q=await fetch(`${api}&action=opensearch&limit=1&search=${encodeURIComponent(sp)}`).then(x=>x.json());if(q[1]&&q[1][0])r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(q[1][0])}`).then(x=>x.json());}
+    if(!r.parse)return null;
+    const doc=new DOMParser().parseFromString(r.parse.text['*'],'text/html'),box=doc.querySelector('.portable-infobox');
+    const rows=[];if(box)box.querySelectorAll('.pi-data').forEach(d=>{const l=d.querySelector('.pi-data-label'),v=d.querySelector('.pi-data-value');if(l&&v){const t=v.textContent.replace(/\s+/g,' ').trim();if(t)rows.push([l.textContent.trim(),t.slice(0,160)]);}});
+    const im=box&&box.querySelector('.pi-image img, figure img');let src=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';if(src.startsWith('data:'))src='';
+    const out={t:Date.now(),title:r.parse.title,rows,img:src};W[sp]=out;saveJ(WIKIKEY,W);return out;
+  }catch(e){return null;}
+}
+let anSeq=0;
+async function renderAnimal(){
+  if(!$('anName'))return;const sp=S.species,seq=++anSeq;$('anName').textContent=sp;$('anMap').textContent=S.map;
+  const P=loadJ(PICKEY)[sp]||{};
+  const rareL=RARE[nSp(sp)];$('anRareFurs').innerHTML=`<b style="color:var(--rare)">Rare furs:</b> ${esc(rareL?rareL.map(title).join(', '):'Albino, Melanistic, Leucistic, Piebald and other rare morphs')}`;
+  $('anRare').innerHTML=P.rare?`<div class="anrare"><img src="${P.rare.img}" alt="Your rare ${esc(sp)}"><div><b>Your rare: ${esc(P.rare.fur||'Rare fur')}</b><span class="muted">Harvested ${new Date(P.rare.t).toLocaleDateString()}</span></div></div>`:'';
+  const showPic=(src,cap)=>{$('anPic').innerHTML='';const im=new Image();im.alt=sp;im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';$('anPicCap').textContent='';};$('anPic').appendChild(im);$('anPicCap').textContent=cap;};
+  if(P.last)showPic(P.last,'Your last harvest');else{$('anPic').innerHTML='<span class="muted">Loading…</span>';$('anPicCap').textContent='';}
+  $('anInfo').innerHTML='';$('anSrc').textContent='';
+  const w=await wikiInfo(sp);if(seq!==anSeq)return;
+  if(!w){if(!P.last){$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';}$('anSrc').textContent='Animal info could not be loaded from theHunter: COTW Wiki right now.';return;}
+  if(!P.last&&w.img)showPic(w.img,'Picture: theHunter: COTW Wiki');else if(!P.last)$('anPic').innerHTML='<span class="muted">No picture yet: harvest one and yours will show here</span>';
+  $('anInfo').innerHTML=w.rows.map(([l,v])=>`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join('');
+  const url='https://thehuntercotw.fandom.com/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'));
+  $('anSrc').innerHTML=`Info from <a href="${url}" target="_blank" rel="noopener" style="color:var(--or2)">theHunter: COTW Wiki</a>, CC BY-SA.`;
+}
 async function readHarvest(){
   const P=parsePanel(await readPanel());
   if(!P.sc&&!(P.fur&&P.lv)){pending=null;if(shotPrev)showShot(shotPrev.src,shotPrev.cap);else{$('stageBg').hidden=true;$('stage').classList.remove('hasbg');$('shotCap').textContent='';$('shotSave').disabled=true;}
@@ -729,7 +782,8 @@ async function readHarvest(){
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;takeShot(`${S.species} · ${[lv,sc,furT].filter(Boolean).join(' · ')} · already counted`);return;}
   const rare=isRare(fur,S.species),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
-  addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal,lv,wt:P.wt});
+  const frame=pending;addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal,lv,wt:P.wt});
+  savePic(S.species,furT,rare,frame);
   takeShot(`${S.species} · ${[lv,sc,({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[medal],furT].filter(Boolean).join(' · ')} · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`);
   $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, level ${lv||'?'}, rating ${sc||'?'}`;
 }
