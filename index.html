@@ -55,6 +55,17 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage canvas{cursor:crosshair}
 .empty[hidden]{display:none}
+.stage.nopv video,.stage.nopv canvas{opacity:0;pointer-events:none}
+.live{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:10px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 42%,#2a1606 0,#0b0908 70%)}
+.stage.nopv.cap .live{display:grid}
+.ring{width:84px;height:84px;border-radius:50%;border:6px solid var(--or);display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
+.ring i{width:30px;height:30px;border-radius:50%;background:var(--or)}
+.stage.hit .ring{border-color:var(--gold)}.stage.hit .ring i{background:var(--gold)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.55)}50%{box-shadow:0 0 0 18px rgba(255,122,26,0)}}
+.live .big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1;color:var(--or)}
+.stage.hit .live .big{color:var(--gold)}
+.live .sub{color:var(--dim);font-size:14px;max-width:46ch}
+.live .lastk{font-size:16px;font-weight:600}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--dim)}
 .meters{display:grid;gap:8px;margin-top:12px}
 .pct{white-space:nowrap}
@@ -69,10 +80,12 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 </style>
 <main>
 <section class="panel" aria-label="Capture and setup">
-  <h2>Live feed</h2>
-  <div class="stage" id="stage">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Live feed</h2>
+    <label class="row"><input type="checkbox" id="pvChk" style="min-height:0;width:20px;height:20px"> Show preview</label></div>
+  <div class="stage nopv" id="stage" style="margin-top:10px">
     <video id="vid" muted playsinline></video>
     <canvas id="ov"></canvas>
+    <div class="live" aria-live="polite"><div class="ring"><i></i></div><div class="big" id="liveBig">NOW CAPTURING</div><div class="sub" id="liveSrc"></div><div class="lastk" id="liveLast"></div></div>
     <div class="empty" id="empty"><p>Pick your source next to <b>Start capture</b>: your capture card, or <b>Screen or window</b> to share the TikTok LIVE Studio window. Then click <b>Start capture</b>.</p></div>
   </div>
   <div class="row" style="justify-content:space-between;margin-top:12px">
@@ -248,7 +261,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];
   if(!Array.isArray(S.grinds))S.grinds=[];
@@ -328,7 +341,7 @@ function render(){
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
 }
-function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,g:S.grind,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));const g=curGrind();if(g){g.map=S.map;g.sp=S.species;g.t=Date.now();}save();render();}
+function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,g:S.grind,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));const g=curGrind();if(g){g.map=S.map;g.sp=S.species;g.t=Date.now();}save();render();if(stream&&$('liveLast'))setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
 
 if(!OVMODE){
 function fillGrinds(){const sel=$('grindSel');sel.innerHTML=[...S.grinds].sort((a,b)=>b.t-a.t).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');sel.value=S.grind;}
@@ -417,7 +430,11 @@ function tick(){
     if(inHarvest&&!winEnd&&now-lastMarker>1500){inHarvest=false;setStatus('on','Watching');}
   }
 }
-function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;}
+function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;
+  const st=$('stage');st.classList.toggle('cap',!!stream);st.classList.toggle('hit',c==='hit');
+  $('liveBig').textContent=c==='hit'?'HARVEST SCREEN':'NOW CAPTURING';
+  $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'screen'}`:'';
+  const l=S.events[S.events.length-1];$('liveLast').textContent=l?`Last: ${KIND[l.k]} · ${l.sp}${l.fur?' · '+l.fur:''}`:'';}
 function buildMeters(){
   $('meters').innerHTML=Object.keys(TPL).map(k=>`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
     <div class="bar"><i></i><b style="left:${S.thr[k]*100}%"></b></div><span class="pct"></span>
@@ -506,9 +523,12 @@ if(!OVMODE){
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
   $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();};
-  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();drawOv();};
+  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!S.preview){S.preview=true;save();applyPv();alert('Preview is on now. Drag a box around just the game picture, then click Set game area again.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();drawOv();};
   $('areaReset').onclick=()=>{S.area=null;save();drawOv();};
-  setMode(S.mode);
+  const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.preview||S.mode==='manual'));$('pvChk').checked=S.preview||S.mode==='manual';drawOv();};
+  $('pvChk').onchange=e=>{S.preview=e.target.checked;save();applyPv();};
+  setMode(S.mode);applyPv();
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
   /* source picker: screen/window or a video device (capture card) */
   async function listDevices(){
