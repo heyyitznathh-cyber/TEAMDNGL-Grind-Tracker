@@ -44,7 +44,7 @@ header h1 span{color:var(--ink)}
   <picture class="hero-bg"><source media="(max-width:700px)" srcset="hero_m.jpg"><img src="hero.jpg" alt="" width="1900" height="828"></picture>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="#TEAMDNGL Grind Tracker home"><img class="mark" src="logo.png" alt="" width="128" height="128"><img class="word" src="wordmark.png" alt="#TEAMDNGL Grind Tracker"></a>
-    <div class="links"><a href="#tracker">Tracker</a><a href="#overlay">Overlay</a><a href="#discord">Discord</a><a href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">TikTok</a></div>
+    <div class="links"><a href="#tracker">Tracker</a><a href="#overlay">Overlay</a><a href="https://discord.gg/notiination" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">TikTok</a></div>
   </nav>
   <div class="hero-copy">
     <h1>Every kill. Every rare.<br><span>Every Great One.</span></h1>
@@ -220,8 +220,8 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <li>Log in to Discord, or make a free account.</li>
       <li>Click <b>Accept invite</b> and you're in.</li>
     </ol>
-    <a class="btn pri dbtn" id="discordBtn" href="#discord" aria-disabled="true">Join the Discord</a>
-    <p class="muted" id="discordNote" style="margin:8px 0 0;font-size:13px">Invite link coming soon.</p>
+    <a class="btn pri dbtn" id="discordBtn" href="https://discord.gg/notiination" target="_blank" rel="noopener">Join the Discord</a>
+    <p class="muted" id="discordNote" style="margin:8px 0 0;font-size:13px">discord.gg/notiination</p>
   </section>
 </div>
 <div class="side">
@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0115';
+const VER='2026-12-08-0120';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
