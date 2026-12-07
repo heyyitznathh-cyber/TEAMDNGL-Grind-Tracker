@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#TEAMDNGL: Grind Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: stream-tool, punchy, readable at a glance mid-hunt
+   IDEA: a hunter's tally board — big numbers, orange on charcoal
+   PICTURE: the live capture preview is the hero, counters beside it
+   COLOUR+TYPE: charcoal ground, #TEAMDNGL orange accent, Barlow Condensed numbers
+   LAYOUT: preview + calibration left, counters + controls right, log below */
+:root{--bg:#141210;--panel:#1e1b18;--line:#34302b;--ink:#f3eee8;--dim:#a89f94;--or:#ff7a1a;--or2:#ffb066;--gold:#ffd34d;--dia:#7fd8ff;--rare:#d19bff;--bad:#ff5c5c}
+*{box-sizing:border-box;min-width:0}
+:root{accent-color:var(--or)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,.num{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:.01em}
+h2{font-size:20px;margin:0 0 10px;color:var(--or2)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#2a2622;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--or)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+button.pri{background:var(--or);border-color:var(--or);color:#1a0d00}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px max(4vw,16px);border-bottom:3px solid var(--or);background:#0f0d0b}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;color:var(--or)}
+header h1 span{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#2a2622;font-weight:600;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#666}
+.pill.on .dot{background:#3ddc84}.pill.hit .dot{background:var(--or)}
+</style>
+<header>
+  <h1>#TEAMDNGL: <span>Grind Tracker</span></h1>
+  <div class="row">
+    <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
+    <button class="pri" id="capBtn">Start capture</button>
+    <button id="popBtn">Pop-out overlay</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:16px max(4vw,16px);max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{cursor:crosshair}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--dim)}
+.meters{display:grid;gap:8px;margin-top:12px}
+.pct{white-space:nowrap}
+.meter{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em 7em;gap:8px;align-items:center;font-size:14px}
+.bar{height:10px;background:#2a2622;border-radius:5px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--dim)}
+.bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.meter.ok .bar i{background:var(--or)}
+.meter input[type=range]{min-height:0;padding:0;width:100%}
+.tpl{display:flex;align-items:center;gap:6px}
+@media(max-width:600px){.meter{grid-template-columns:7em minmax(0,1fr) 3em}.meter .thr{grid-column:1/-1}}
+</style>
+<main>
+<section class="panel" aria-label="Capture and setup">
+  <h2>Live feed</h2>
+  <div class="stage" id="stage">
+    <video id="vid" muted playsinline></video>
+    <canvas id="ov"></canvas>
+    <div class="empty" id="empty"><p>Click <b>Start capture</b> and choose your TikTok LIVE Studio window (or the game window).</p></div>
+  </div>
+  <p class="muted">Setup, once: open a harvest screen, drag a box on the preview, then save it as one of the four markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Then box the diamond badge, the Great One badge and the rare-fur label when each one shows.</p>
+  <div class="row">
+    <button data-save="marker">Save box: Harvest marker</button>
+    <button data-save="diamond">Save box: Diamond badge</button>
+    <button data-save="go">Save box: Great One badge</button>
+    <button data-save="rare">Save box: Rare fur label</button>
+  </div>
+  <div class="meters" id="meters"></div>
+  <div class="row" style="margin-top:12px">
+    <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
+    <button id="clearTpl">Clear setup</button>
+  </div>
+</section>
+
+<style>
+.side{display:grid;gap:16px;align-content:start}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pick label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.t{background:#141210;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.t .num{font-size:clamp(30px,4vw,44px);line-height:1;font-weight:800}
+.t small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+.t.go .num{color:var(--gold)}.t.dia .num{color:var(--dia)}.t.rare .num{color:var(--rare)}.t.sr .num{color:var(--or2)}
+.add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
+</style>
+<div class="side">
+  <section class="panel" aria-label="Map and species">
+    <h2>Grinding</h2>
+    <div class="pick">
+      <label>Map<select id="mapSel"></select></label>
+      <label>Species<input id="spIn" list="spList" autocomplete="off" placeholder="Type or pick"><datalist id="spList"></datalist></label>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Counters">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0" id="scopeTitle">This session</h2>
+      <div class="seg" role="group" aria-label="Show counts for">
+        <button data-scope="session">Session</button><button data-scope="species">Species grind</button><button data-scope="all">All time</button>
+      </div>
+    </div>
+    <div class="tally" id="tally"></div>
+    <h2 style="margin-top:16px">Add by hand</h2>
+    <div class="add">
+      <button data-add="harvest">+ Harvest</button>
+      <button data-add="diamond">+ Diamond</button>
+      <button data-add="go">+ Great One</button>
+      <button data-add="rare">+ Rare fur</button>
+      <button data-add="sr">+ Super rare</button>
+      <button id="undoBtn">Undo last</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<style>
+.bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.bot{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+td button{min-height:32px;padding:0 10px;font-size:13px}
+.logwrap{max-height:360px;overflow:auto}
+.k-go{color:var(--gold)}.k-diamond{color:var(--dia)}.k-sr{color:var(--or2)}.k-rare{color:var(--rare)}
+</style>
+<div class="bot">
+  <section class="panel" aria-label="Harvest log">
+    <div class="row" style="justify-content:space-between"><h2>Harvest log</h2><span class="muted" id="logCount"></span></div>
+    <div class="logwrap"><table><thead><tr><th>Time</th><th>Map</th><th>Species</th><th>Result</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
+  </section>
+  <section class="panel" aria-label="Overlay and data">
+    <h2>Stream overlay</h2>
+    <p class="muted">Click <b>Pop-out overlay</b>, then add that window to TikTok LIVE Studio with a window capture. It updates on its own while this tab is open.</p>
+    <div class="row">
+      <label class="row">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
+      <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">Species grind</option><option value="all">All time</option></select></label>
+    </div>
+    <h2 style="margin-top:16px">Your data</h2>
+    <p class="muted">Counts save in this browser. Back them up now and then.</p>
+    <div class="row">
+      <button id="expBtn">Export backup</button>
+      <label class="row" style="cursor:pointer"><span class="row" style="border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600">Import backup</span><input type="file" id="impIn" accept=".json,application/json" hidden></label>
+      <button id="newSess">New session</button>
+    </div>
+  </section>
+</div>
+
+<style>
+/* overlay mode */
+body.ovmode{background:transparent}
+body.ovmode>*:not(#ovRoot){display:none!important}
+#ovRoot{display:none}
+body.ovmode #ovRoot{display:block;padding:14px}
+.ovc{display:inline-block;min-width:300px;background:rgba(15,13,11,.88);border:2px solid var(--or);border-radius:14px;padding:12px 16px;font-family:"Barlow Condensed",Impact,sans-serif}
+.ovc .hd{color:var(--or);font-size:22px;font-weight:800;line-height:1.1}
+.ovc .sp{font-size:18px;color:var(--ink);margin-bottom:8px}
+.ovc .g{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-size:22px}
+.ovc .g b{text-align:right;font-weight:800}
+.flash{margin-top:10px;font-size:34px;font-weight:800;text-align:center;border-radius:10px;padding:6px 10px;background:var(--or);color:#1a0d00;animation:pop .5s ease-out}
+.flash.go{background:var(--gold)}.flash.diamond{background:var(--dia)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+<div id="ovRoot"></div>
+
+<script>
+{
+const KEY='dngl-grind-v1';
+const MAPS={
+ 'Hirschfelden':['Red Deer','Roe Deer','Fallow Deer','Wild Boar','European Bison','Red Fox','European Rabbit','Ring-Necked Pheasant','Canada Goose'],
+ 'Layton Lake District':['Whitetail Deer','Mule Deer','Roosevelt Elk','Moose','Black Bear','Black-tailed Deer','Coyote','Wild Turkey','Mallard','Jackrabbit'],
+ 'Medved-Taiga':['Moose','Reindeer','Siberian Musk Deer','Eurasian Lynx','Brown Bear','Wild Boar','Gray Wolf','Western Capercaillie'],
+ 'Vurhonga Savanna':['Lesser Kudu','Gemsbok','Cape Buffalo','Warthog','Blue Wildebeest','Springbok','Lion','Side-Striped Jackal','Scrub Hare'],
+ 'Parque Fernando':['Red Deer','Mule Deer','Puma','Blackbuck','Water Buffalo','Axis Deer','Collared Peccary','Cinnamon Teal'],
+ 'Yukon Valley':['Moose','Caribou','Plains Bison','Grizzly Bear','Gray Wolf','Red Fox','Canada Goose','Harlequin Duck'],
+ 'Cuatro Colinas':['Iberian Mouflon','Southeastern Spanish Ibex','Ronda Ibex','Beceite Ibex','Gredos Ibex','Iberian Wolf','Red Deer','Roe Deer','Wild Boar','European Hare','Ring-Necked Pheasant'],
+ 'Silver Ridge Peaks':['Puma','Rocky Mountain Elk','Bighorn Sheep','Mountain Goat','Mule Deer','Pronghorn','Plains Bison','Black Bear'],
+ 'Te Awaroa':['Red Deer','Fallow Deer','Sika Deer','Chamois','Feral Goat','Feral Pig','Mallard','European Rabbit'],
+ 'Rancho del Arroyo':['Mule Deer','Whitetail Deer','Pronghorn','Bighorn Sheep','Collared Peccary','Mexican Bobcat','Coyote','Antelope Jackrabbit','Rio Grande Turkey','Ring-Necked Pheasant'],
+ 'Mississippi Acres':['Whitetail Deer','Black Bear','Wild Hog','Eastern Wild Turkey','Gray Fox','Bobwhite Quail','Eastern Cottontail','American Alligator'],
+ 'Revontuli Coast':['Moose','Whitetail Deer','Brown Bear','Eurasian Lynx','Black Grouse','Western Capercaillie'],
+ 'New England Mountains':['Moose','Whitetail Deer','Black Bear','Red Fox','Eastern Wild Turkey','Eastern Cottontail'],
+ 'Emerald Coast':['Sambar Deer','Fallow Deer','Red Deer','Axis Deer','Eastern Grey Kangaroo','Feral Goat','Feral Pig','Red Fox','Banteng','Saltwater Crocodile'],
+ 'Sundarpatan':['Barasingha','Snow Leopard','Blackbuck','Nilgai','Himalayan Tahr','Water Buffalo','Axis Deer','Wild Boar'],
+ 'Salzwiesen Park':['Gadwall','Ferruginous Duck','Black Grouse','Ring-Necked Pheasant','Mallard','Eurasian Teal','Tufted Duck','Goldeneye','Eurasian Wigeon','Bean Goose','Greylag Goose'],
+ 'Askiy Ridge':['Mule Deer','Manitoban Elk','North American Beaver'],
+ 'Tòrr nan Sìthean':['Red Deer','Roe Deer'],
+ 'Intisuyu (Peru)':['Taruca','Jaguar'],
+ 'Texas':['Scimitar Horned Oryx','Père David\'s Deer','Ankole-Watusi','Sambar Deer','Blackbuck','Nilgai','Rio Grande Turkey','Desert Bighorn Sheep','Plains Bison','Pronghorn','Rocky Mountain Elk','Whitetail Deer','Wild Hog','Axis Deer','Fallow Deer','Barasingha']
+};
+const ALL=[...new Set(Object.values(MAPS).flat())].sort();
+const TPL={marker:{n:'Harvest marker',c:'#ffffff'},diamond:{n:'Diamond badge',c:'#7fd8ff'},go:{n:'Great One badge',c:'#ffd34d'},rare:{n:'Rare fur label',c:'#d19bff'}};
+const KIND={harvest:'Harvest',diamond:'Diamond',go:'Great One',rare:'Rare fur',sr:'Super rare'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'}};
+let S;
+function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];}
+let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');}
+load();
+
+/* ---------- stats ---------- */
+function filt(scope){
+  if(scope==='session')return S.events.filter(e=>e.s===S.session);
+  if(scope==='species')return S.events.filter(e=>e.map===S.map&&e.sp===S.species);
+  return S.events;
+}
+function stats(ev){
+  let o={h:0,d:0,g:0,r:0,sr:0,sinceG:0,sinceD:0};
+  for(const e of ev){
+    o.h++;
+    const dia=e.k==='diamond'||e.k==='sr', rare=e.k==='rare'||e.k==='sr'||e.r;
+    if(e.k==='go'){o.g++;o.sinceG=0}else o.sinceG++;
+    if(dia){o.d++;o.sinceD=0}else if(e.k!=='go')o.sinceD++;else o.sinceD=0;
+    if(rare)o.r++;
+    if(dia&&rare)o.sr++;
+  }
+  return o;
+}
+
+/* ---------- overlay mode ---------- */
+const OVMODE=new URLSearchParams(location.search).has('overlay');
+let lastSeen=null;
+function renderOverlay(){
+  load();
+  document.documentElement.style.background=S.ov.bg;document.body.style.background=S.ov.bg;
+  const sc=S.ov.scope, st=stats(filt(sc));
+  if(!$('ovCard'))$('ovRoot').innerHTML='<div class="ovc"><div id="ovCard"></div><div id="ovFlash"></div></div>';
+  $('ovCard').innerHTML=`<div class="hd">#TEAMDNGL GRIND</div><div class="sp">${esc(S.species)} · ${esc(S.map)}</div>
+  <div class="g"><span>Kills</span><b>${st.h}</b><span>Diamonds</span><b style="color:var(--dia)">${st.d}</b><span>Great Ones</span><b style="color:var(--gold)">${st.g}</b><span>Rares</span><b style="color:var(--rare)">${st.r}</b><span>Super rares</span><b style="color:var(--or2)">${st.sr}</b><span>Since last GO</span><b>${st.sinceG}</b></div>`;
+  const last=S.events[S.events.length-1];
+  if(last&&last.id!==lastSeen){
+    lastSeen=last.id;
+    if(Date.now()-last.t<15000&&['go','diamond','sr'].includes(last.k)){
+      const word=last.k==='go'?'GREAT ONE!':last.k==='sr'?'SUPER RARE!':'DIAMOND!';
+      $('ovFlash').innerHTML=`<div class="flash ${last.k==='go'?'go':last.k==='diamond'?'diamond':''}">${word}</div>`;
+      clearTimeout(renderOverlay.t);renderOverlay.t=setTimeout(()=>{$('ovFlash').innerHTML=''},5000);
+    }
+  }
+}
+if(OVMODE){
+  document.body.classList.add('ovmode');document.title='Grind overlay';
+  load();const l=S.events[S.events.length-1];lastSeen=l?l.id:'';
+  renderOverlay();
+  if(bc)bc.onmessage=renderOverlay;
+  addEventListener('storage',e=>{if(e.key===KEY)renderOverlay()});
+  setInterval(renderOverlay,3000);
+}
+
+/* ---------- tracker UI ---------- */
+function fillMaps(){$('mapSel').innerHTML=Object.keys(MAPS).map(m=>`<option${m===S.map?' selected':''}>${esc(m)}</option>`).join('');fillSp();}
+function fillSp(){
+  const own=[...(MAPS[S.map]||[]),...(S.custom[S.map]||[])];
+  const list=[...new Set([...own,...ALL])];
+  $('spList').innerHTML=list.map(s=>`<option value="${esc(s)}">`).join('');
+  $('spIn').value=S.species;
+}
+function render(){
+  if(OVMODE)return;
+  const sc=S.scope, st=stats(filt(sc));
+  $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?`${S.species} grind`:'All time';
+  document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===sc));
+  $('tally').innerHTML=[['Kills',st.h,''],['Diamonds',st.d,'dia'],['Great Ones',st.g,'go'],['Rares',st.r,'rare'],['Super rares',st.sr,'sr'],['Since last GO',st.sinceG,'']]
+    .map(([l,v,c])=>`<div class="t ${c}"><div class="num">${v}</div><small>${l}</small></div>`).join('');
+  const rows=S.events.slice(-60).reverse();
+  $('log').innerHTML=rows.length?rows.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.map)}</td><td>${esc(e.sp)}</td><td class="k-${e.k}">${KIND[e.k]}${e.r&&e.k!=='sr'&&e.k!=='rare'?' + rare':''}${e.a?' <span class="muted">auto</span>':''}</td><td><button data-del="${esc(e.id)}" aria-label="Delete">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
+  $('logCount').textContent=`${S.events.length} total`;
+  $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
+}
+function addEvent(k,auto,rare){S.events.push({id:uid(),t:Date.now(),s:S.session,map:S.map,sp:S.species,k,r:!!rare,a:!!auto});save();render();}
+
+if(!OVMODE){
+fillMaps();render();
+$('mapSel').onchange=e=>{S.map=e.target.value;const l=MAPS[S.map]||[];if(l.length&&!l.includes(S.species)&&!(S.custom[S.map]||[]).includes(S.species))S.species=l[0];save();fillSp();render();};
+$('spIn').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=S.species;return}S.species=v;if(!(MAPS[S.map]||[]).includes(v)){S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),v])];}save();fillSp();render();};
+document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{S.scope=b.dataset.scope;save();render();});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addEvent(b.dataset.add,false,false));
+$('undoBtn').onclick=()=>{if(S.events.length){S.events.pop();save();render();}};
+$('log').onclick=e=>{const id=e.target.dataset.del;if(!id)return;S.events=S.events.filter(x=>x.id!==id);save();render();};
+$('autoChk').onchange=e=>{S.auto=e.target.checked;save();};
+$('bgSel').onchange=e=>{S.ov.bg=e.target.value;save();};
+$('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
+$('newSess').onclick=()=>{if(confirm('Start a new session? Session counts go back to 0. Your all-time counts are kept.')){S.session=uid();save();render();}};
+$('popBtn').onclick=()=>{const w=window.open(location.pathname+'?overlay','dngl-overlay','width=380,height=340');if(!w)alert('Your browser blocked the pop-up. Allow pop-ups for this site and try again.');};
+$('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
+$('clearTpl').onclick=()=>{if(confirm('Clear all four saved boxes?')){S.tpl={};save();drawOv();renderMeters();}};
+}
+
+/* ---------- capture + detection ---------- */
+const vid=$('vid'),ov=$('ov'),work=document.createElement('canvas'),wx=work.getContext('2d',{willReadFrequently:true});
+let stream=null,drag=null,box=null,scores={},loopT=null;
+function grab(r,w,h){
+  const vw=vid.videoWidth,vh=vid.videoHeight;work.width=w;work.height=h;
+  wx.drawImage(vid,r.x*vw,r.y*vh,r.w*vw,r.h*vh,0,0,w,h);
+  const d=wx.getImageData(0,0,w,h).data,a=new Float32Array(w*h*3);
+  for(let i=0,j=0;i<d.length;i+=4){a[j++]=d[i];a[j++]=d[i+1];a[j++]=d[i+2];}
+  return a;
+}
+function normVec(a){let m=0;for(const v of a)m+=v;m/=a.length;let n=0;const o=new Float32Array(a.length);for(let i=0;i<a.length;i++){o[i]=a[i]-m;n+=o[i]*o[i]}n=Math.sqrt(n)||1;for(let i=0;i<o.length;i++)o[i]/=n;return o;}
+function makeTpl(r){
+  const vw=vid.videoWidth,vh=vid.videoHeight,pw=r.w*vw,ph=r.h*vh,s=Math.min(1,40/Math.max(pw,ph));
+  const tw=Math.max(4,Math.round(pw*s)),th=Math.max(4,Math.round(ph*s));
+  return {r,tw,th,v:Array.from(normVec(grab(r,tw,th)),x=>+x.toFixed(5))};
+}
+/* normalised cross-correlation of template t, searched around its box */
+function ncc(A,SW,SH,T,tw,th){
+  const n=tw*th*3;let best=-1;
+  for(let oy=0;oy+th<=SH;oy++)for(let ox=0;ox+tw<=SW;ox++){
+    let sum=0,sq=0,dot=0,k=0;
+    for(let y=0;y<th;y++){let p=((oy+y)*SW+ox)*3;for(let x=0;x<tw*3;x++,p++,k++){const v=A[p];sum+=v;sq+=v*v;dot+=v*T[k];}}
+    const den=Math.sqrt(Math.max(sq-sum*sum/n,1e-6));const c=dot/den;if(c>best)best=c;
+  }
+  return best;
+}
+function match(t){
+  const ux=t.r.w/t.tw,uy=t.r.h/t.th,P=Math.max(3,Math.round(.2*Math.max(t.tw,t.th)));
+  const x0=Math.max(0,t.r.x-P*ux),y0=Math.max(0,t.r.y-P*uy),x1=Math.min(1,t.r.x+t.r.w+P*ux),y1=Math.min(1,t.r.y+t.r.h+P*uy);
+  const SW=Math.max(t.tw,Math.round((x1-x0)/ux)),SH=Math.max(t.th,Math.round((y1-y0)/uy));
+  return ncc(grab({x:x0,y:y0,w:x1-x0,h:y1-y0},SW,SH),SW,SH,t.v,t.tw,t.th);
+}
+let inHarvest=false,winEnd=0,maxS={},lastMarker=0;
+function tick(){
+  if(!stream||!vid.videoWidth)return;
+  scores={};for(const k in S.tpl){try{scores[k]=match(S.tpl[k])}catch(e){scores[k]=0}}
+  renderMeters();
+  const now=Date.now(),seen=S.tpl.marker&&scores.marker>=S.thr.marker;
+  if(seen)lastMarker=now;
+  if(S.auto&&S.tpl.marker){
+    if(seen&&!inHarvest){inHarvest=true;winEnd=now+1200;maxS={};setStatus('hit','Harvest screen');}
+    if(inHarvest&&winEnd){for(const k of['diamond','go','rare'])if(k in scores)maxS[k]=Math.max(maxS[k]||0,scores[k]);
+      if(now>=winEnd){winEnd=0;const go=maxS.go>=S.thr.go,dia=maxS.diamond>=S.thr.diamond,rare=maxS.rare>=S.thr.rare;
+        addEvent(go?'go':dia&&rare?'sr':dia?'diamond':rare?'rare':'harvest',true,rare&&go);}}
+    if(inHarvest&&!winEnd&&now-lastMarker>1500){inHarvest=false;setStatus('on','Watching');}
+  }
+}
+function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;}
+function buildMeters(){
+  $('meters').innerHTML=Object.keys(TPL).map(k=>`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
+    <div class="bar"><i></i><b style="left:${S.thr[k]*100}%"></b></div><span class="pct"></span>
+    <input class="thr" type="range" min="0.5" max="0.99" step="0.01" value="${S.thr[k]}" data-thr="${k}" aria-label="${TPL[k].n} match needed"></div>`).join('');
+  renderMeters();
+}
+function renderMeters(){
+  for(const k in TPL){const m=$('m-'+k);if(!m)continue;const has=!!S.tpl[k],v=Math.max(0,scores[k]||0),th=S.thr[k];
+    m.classList.toggle('ok',has&&v>=th);m.querySelector('.bar i').style.width=(has?v*100:0).toFixed(0)+'%';
+    m.querySelector('.bar b').style.left=th*100+'%';m.querySelector('.pct').textContent=has?(v*100).toFixed(0)+'%':'not set';}
+}
+function drawOv(){
+  if(OVMODE)return;const r=ov.getBoundingClientRect();ov.width=r.width;ov.height=r.height;const c=ov.getContext('2d');c.clearRect(0,0,ov.width,ov.height);
+  c.lineWidth=2;c.font='13px Barlow, sans-serif';
+  for(const k in S.tpl){const b=S.tpl[k].r;c.strokeStyle=TPL[k].c;c.strokeRect(b.x*ov.width,b.y*ov.height,b.w*ov.width,b.h*ov.height);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n,b.x*ov.width,Math.max(12,b.y*ov.height-4));}
+  if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
+}
+if(!OVMODE){
+  buildMeters();
+  $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
+  $('capBtn').onclick=async()=>{
+    if(stream){stream.getTracks().forEach(t=>t.stop());return;}
+    try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});}
+    catch(e){alert('Capture was cancelled or blocked. Use Chrome or Edge on a PC and allow screen sharing.');return;}
+    vid.srcObject=stream;await vid.play();$('empty').hidden=true;$('capBtn').textContent='Stop capture';setStatus('on','Watching');
+    stream.getVideoTracks()[0].onended=()=>{stream=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;};
+    clearInterval(loopT);loopT=setInterval(tick,250);drawOv();
+  };
+  const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
+  ov.onpointerdown=e=>{if(!stream)return;drag=pos(e);ov.setPointerCapture(e.pointerId);};
+  ov.onpointermove=e=>{if(!drag)return;const p=pos(e);box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
+  ov.onpointerup=()=>{drag=null;};
+  document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
+    if(!stream){alert('Start capture first.');return;}
+    if(!box||box.w<.005||box.h<.005){alert('Drag a box around it on the preview first.');return;}
+    S.tpl[b.dataset.save]=makeTpl(box);box=null;save();drawOv();renderMeters();
+  });
+  new ResizeObserver(drawOv).observe($('stage'));
+  if(bc)bc.onmessage=()=>{load();render();};
+}
+}
+</script>
+</body>
+</html>
