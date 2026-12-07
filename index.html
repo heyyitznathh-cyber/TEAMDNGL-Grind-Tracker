@@ -245,7 +245,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 
 <script>
 {
-const VER='2026-12-07-2215';
+const VER='2026-12-07-2222';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -599,7 +599,7 @@ function takeShot(cap){
 async function readHarvest(){
   const P=parsePanel(await readPanel());
   if(!P.sc&&!(P.fur&&P.lv)){pending=null;if(shotPrev)showShot(shotPrev.src,shotPrev.cap);else{$('shotBox').innerHTML='<span class="muted">Your last harvest screen will show here.</span>';$('shotCap').textContent='';$('shotSave').disabled=true;}
-    $('readOut').textContent='Text reader: ignored a screen that was not a harvest screen';return;}
+    $('readOut').textContent='Text reader: saw harvest words but could not read the details, so it was not counted (see the box below)';return;}
   if(S.follow){const m=matchMap(P.res),sp=matchSpecies(tidy(P.sp));let ch=false;
     if(m&&m!==S.map){S.map=m;ch=true;}
     if(sp&&sp!==S.species){S.species=sp;if(!(MAPS[S.map]||[]).includes(sp))S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),sp])];ch=true;}
@@ -619,13 +619,14 @@ async function autoLoop(){
       if(Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
       let t=await readRg('detect');
       let on=isHarvestText(t);
+      if(!on&&!inHarvest)$('rawOut').textContent=`Watching (no harvest screen). Bottom-left of screen reads:\n${t||'(nothing)'}`;
       if(on){miss=0;if(!inHarvest){inHarvest=true;pending=grabFrame();showShot(pending.toDataURL('image/jpeg',.85),'Reading this harvest…');setStatus('hit','Harvest screen');if(S.auto)await readHarvest();else{takeShot('Harvest screen (auto-count is off)');$('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
   }catch(e){$('readOut').textContent='Text reader could not start ('+e.message+'). Check your internet, or switch to Manual boxes.';return;}
   if(stream&&S.mode==='auto')autoT=setTimeout(autoLoop,500);
 }
-function isHarvestText(t){return [/TR[O0]PHY/,/RAT[I1L]NG/,/HARVEST/,/CHECK/,/SESSION/,/SCORE/,/CASH/].filter(r=>r.test(t)).length>=3;}
+function isHarvestText(t){return [/TR[O0]PHY/,/RAT[I1L]NG/,/HARVEST/,/CHECK/,/SESSION/,/SCORE/,/CASH/].filter(r=>r.test(t)).length>=2;}
 function startAuto(){if(!autoT&&stream&&S.mode==='auto')autoT=setTimeout(autoLoop,50);}
 function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('autoBox').hidden=m!=='auto';$('manualBox').hidden=m==='auto';inHarvest=false;drawOv();startAuto();}
