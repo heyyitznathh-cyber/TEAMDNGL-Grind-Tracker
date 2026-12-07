@@ -118,6 +118,8 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 <div class="side">
   <section class="panel" aria-label="Map and species">
     <h2>Grinding</h2>
+    <label style="display:grid;gap:4px;font-size:14px;color:var(--dim);margin-bottom:8px">Grind<select id="grindSel"></select></label>
+    <div class="row" style="margin-bottom:12px"><button id="grindNew">New grind</button><button id="grindRen">Rename</button><button id="grindDel">Delete</button><button id="grindPick">All grinds</button></div>
     <div class="pick">
       <label>Map<select id="mapSel"></select></label>
       <label>Species<input id="spIn" list="spList" autocomplete="off" placeholder="Type or pick"><datalist id="spList"></datalist></label>
@@ -128,7 +130,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <h2 style="margin:0" id="scopeTitle">This session</h2>
       <div class="seg" role="group" aria-label="Show counts for">
-        <button data-scope="session">Session</button><button data-scope="species">Species grind</button><button data-scope="all">All time</button>
+        <button data-scope="session">Session</button><button data-scope="species">This grind</button><button data-scope="all">All time</button>
       </div>
     </div>
     <div class="tally" id="tally"></div>
@@ -165,7 +167,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px}
     <p class="muted">Click <b>Pop-out overlay</b>, then add that window to TikTok LIVE Studio with a window capture. It updates on its own while this tab is open.</p>
     <div class="row">
       <label class="row">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
-      <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">Species grind</option><option value="all">All time</option></select></label>
+      <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">This grind</option><option value="all">All time</option></select></label>
     </div>
     <h2 style="margin-top:16px">Your data</h2>
     <p class="muted">Counts save in this browser. Back them up now and then.</p>
@@ -192,6 +194,25 @@ body.ovmode #ovRoot{display:block;padding:14px}
 .flash.go{background:var(--gold)}.flash.diamond{background:var(--dia)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
+<style>
+dialog{background:var(--panel);color:var(--ink);border:2px solid var(--or);border-radius:16px;padding:20px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:28px;margin-bottom:4px}
+.glist{display:grid;gap:8px;margin:14px 0;max-height:46vh;overflow:auto}
+.gitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;padding:12px 14px;min-height:0;background:#141210}
+.gitem b{font-size:18px}.gitem span{color:var(--dim);font-size:14px}.gitem em{font-style:normal;color:var(--gold);font-weight:600;grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:14px}
+.gitem.on{border-color:var(--or)}
+</style>
+<dialog id="gDlg" aria-labelledby="gDlgT">
+  <h2 id="gDlgT">Pick your grind</h2>
+  <p class="muted" style="margin:0">Carry on where you left off, or start a new one.</p>
+  <div class="glist" id="gList"></div>
+  <form id="gForm" class="row" style="align-items:end">
+    <label style="display:grid;gap:4px;font-size:14px;color:var(--dim);flex:1 1 240px">New grind name<input id="gName" maxlength="60" placeholder="e.g. Oryx Great One – Texas"></label>
+    <button class="pri" type="submit">Start new grind</button>
+  </form>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button id="gClose" type="button">Close</button></div>
+</dialog>
 <div id="ovRoot"></div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 
@@ -227,9 +248,14 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
 let S;
-function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];}
+function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];
+  if(!Array.isArray(S.grinds))S.grinds=[];
+  if(!S.grinds.length){const g={id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);S.grind=g.id;}
+  if(!S.grinds.some(g=>g.id===S.grind))S.grind=S.grinds[0].id;
+  for(const e of S.events)if(!e.g)e.g=S.grinds[0].id;}
+const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');}
 load();
@@ -237,7 +263,7 @@ load();
 /* ---------- stats ---------- */
 function filt(scope){
   if(scope==='session')return S.events.filter(e=>e.s===S.session);
-  if(scope==='species')return S.events.filter(e=>e.map===S.map&&e.sp===S.species);
+  if(scope==='species')return S.events.filter(e=>e.g===S.grind);
   return S.events;
 }
 function stats(ev){
@@ -261,7 +287,7 @@ function renderOverlay(){
   document.documentElement.style.background=S.ov.bg;document.body.style.background=S.ov.bg;
   const sc=S.ov.scope, st=stats(filt(sc));
   if(!$('ovCard'))$('ovRoot').innerHTML='<div class="ovc"><div id="ovCard"></div><div id="ovFlash"></div></div>';
-  $('ovCard').innerHTML=`<div class="hd">#TEAMDNGL GRIND</div><div class="sp">${esc(S.species)} · ${esc(S.map)}</div>
+  $('ovCard').innerHTML=`<div class="hd">#TEAMDNGL GRIND</div><div class="sp">${esc(sc==='species'&&curGrind()?curGrind().name:S.species+' · '+S.map)}</div>
   <div class="g"><span>Kills</span><b>${st.h}</b><span>Diamonds</span><b style="color:var(--dia)">${st.d}</b><span>Great Ones</span><b style="color:var(--gold)">${st.g}</b><span>Rares</span><b style="color:var(--rare)">${st.r}</b><span>Super rares</span><b style="color:var(--or2)">${st.sr}</b><span>Since last GO</span><b>${st.sinceG}</b></div>`;
   const last=S.events[S.events.length-1];
   if(last&&last.id!==lastSeen){
@@ -293,7 +319,7 @@ function fillSp(){
 function render(){
   if(OVMODE)return;
   const sc=S.scope, st=stats(filt(sc));
-  $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?`${S.species} grind`:'All time';
+  $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===sc));
   $('tally').innerHTML=[['Kills',st.h,''],['Diamonds',st.d,'dia'],['Great Ones',st.g,'go'],['Rares',st.r,'rare'],['Super rares',st.sr,'sr'],['Since last GO',st.sinceG,'']]
     .map(([l,v,c])=>`<div class="t ${c}"><div class="num">${v}</div><small>${l}</small></div>`).join('');
@@ -302,10 +328,32 @@ function render(){
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
 }
-function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));save();render();}
+function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,g:S.grind,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));const g=curGrind();if(g){g.map=S.map;g.sp=S.species;g.t=Date.now();}save();render();}
 
 if(!OVMODE){
-fillMaps();render();
+function fillGrinds(){const sel=$('grindSel');sel.innerHTML=[...S.grinds].sort((a,b)=>b.t-a.t).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');sel.value=S.grind;}
+function useGrind(id){const g=S.grinds.find(x=>x.id===id);if(!g)return;S.grind=g.id;S.map=g.map;S.species=g.sp;g.t=Date.now();S.scope='species';save();fillMaps();fillGrinds();render();}
+function newGrind(name){const g={id:uid(),name:name||`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);useGrind(g.id);}
+function openPicker(){
+  const list=[...S.grinds].sort((a,b)=>b.t-a.t);
+  $('gList').innerHTML=list.map(g=>{const st=stats(S.events.filter(e=>e.g===g.id));
+    return `<button class="gitem${g.id===S.grind?' on':''}" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><span>${esc(g.sp)} · ${esc(g.map)} · ${st.h} kills · last played ${new Date(g.t).toLocaleDateString()}</span><em>${st.g} GO · ${st.d} diamonds<br>${st.sinceG} since last GO</em></button>`}).join('');
+  $('gName').value='';$('gName').placeholder=`e.g. ${S.species} Great One – ${S.map}`;
+  if($('gDlg').showModal)$('gDlg').showModal();
+}
+fillMaps();fillGrinds();render();
+$('grindSel').onchange=e=>useGrind(e.target.value);
+$('grindNew').onclick=openPicker;$('grindPick').onclick=openPicker;
+$('grindRen').onclick=()=>{const g=curGrind();const n=prompt('Rename this grind:',g.name);if(n&&n.trim()){g.name=n.trim().slice(0,60);save();fillGrinds();render();}};
+$('grindDel').onclick=()=>{const g=curGrind(),n=S.events.filter(e=>e.g===g.id).length;
+  if(!confirm(`Delete "${g.name}" and its ${n} harvests? This can't be undone.`))return;
+  S.events=S.events.filter(e=>e.g!==g.id);S.grinds=S.grinds.filter(x=>x.id!==g.id);
+  if(!S.grinds.length)S.grinds.push({id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()});
+  useGrind(S.grinds[0].id);};
+$('gList').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;useGrind(b.dataset.g);$('gDlg').close();};
+$('gForm').onsubmit=e=>{e.preventDefault();newGrind($('gName').value.trim().slice(0,60));$('gDlg').close();};
+$('gClose').onclick=()=>$('gDlg').close();
+openPicker();
 $('mapSel').onchange=e=>{S.map=e.target.value;const l=MAPS[S.map]||[];if(l.length&&!l.includes(S.species)&&!(S.custom[S.map]||[]).includes(S.species))S.species=l[0];save();fillSp();render();};
 $('spIn').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=S.species;return}S.species=v;if(!(MAPS[S.map]||[]).includes(v)){S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),v])];}save();fillSp();render();};
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{S.scope=b.dataset.scope;save();render();});
@@ -318,7 +366,7 @@ $('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
 $('newSess').onclick=()=>{if(confirm('Start a new session? Session counts go back to 0. Your all-time counts are kept.')){S.session=uid();save();render();}};
 $('popBtn').onclick=()=>{const w=window.open(location.pathname+'?overlay','dngl-overlay','width=380,height=340');if(!w)alert('Your browser blocked the pop-up. Allow pop-ups for this site and try again.');};
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
-$('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
+$('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
 $('clearTpl').onclick=()=>{if(confirm('Clear all four saved boxes?')){S.tpl={};save();drawOv();renderMeters();}};
 }
 

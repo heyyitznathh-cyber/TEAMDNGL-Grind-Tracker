@@ -15,6 +15,9 @@ Auto kill tracker for theHunter: Call of the Wild. It counts your harvests, diam
 
 The game needs to be in English. Edit the **rare furs** list if you count other furs as rare. If auto-read ever struggles, switch to **Manual boxes** as a backup.
 
+## Your grinds
+When you open the tracker, it asks which grind to continue, or you can start a new one (for example "Oryx Great One – Texas"). Each grind keeps its own kills, diamonds, Great Ones and "since last GO" count. Switch, rename or delete grinds in the **Grinding** panel.
+
 ## Overlay for your stream
 Click **Pop-out overlay**, then add that window to TikTok LIVE Studio with a window capture. Keep the tracker tab open and visible while you stream.
 
