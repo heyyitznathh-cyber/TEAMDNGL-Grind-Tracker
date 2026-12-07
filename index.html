@@ -54,6 +54,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .stage{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage canvas{cursor:crosshair}
+.empty[hidden]{display:none}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--dim)}
 .meters{display:grid;gap:8px;margin-top:12px}
 .pct{white-space:nowrap}
@@ -74,7 +75,21 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <canvas id="ov"></canvas>
     <div class="empty" id="empty"><p>Pick your source next to <b>Start capture</b>: your capture card, or <b>Screen or window</b> to share the TikTok LIVE Studio window. Then click <b>Start capture</b>.</p></div>
   </div>
-  <p class="muted">Setup, once: open a harvest screen, drag a box on the preview, then save it as one of the four markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Then box the diamond badge, the Great One badge and the rare-fur label when each one shows.</p>
+  <div class="row" style="justify-content:space-between;margin-top:12px">
+    <div class="seg" role="group" aria-label="Detection mode"><button data-mode="auto">Auto-read</button><button data-mode="manual">Manual boxes</button></div>
+    <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
+  </div>
+  <div id="autoBox">
+    <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup is needed with a capture card. If your picture shows more than the game, like the whole LIVE Studio window, drag a box around just the game picture and click <b>Set game area</b>.</p>
+    <div class="row">
+      <button id="areaBtn">Set game area</button><button id="areaReset">Use full picture</button>
+      <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
+    </div>
+    <label style="display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--dim)">Furs that count as rare (comma separated)<input id="rareIn"></label>
+    <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
+  </div>
+  <div id="manualBox" hidden>
+  <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the four markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>, then box the diamond badge, the Great One badge and the rare-fur label when each one shows.</p>
   <div class="row">
     <button data-save="marker">Save box: Harvest marker</button>
     <button data-save="diamond">Save box: Diamond badge</button>
@@ -82,9 +97,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <button data-save="rare">Save box: Rare fur label</button>
   </div>
   <div class="meters" id="meters"></div>
-  <div class="row" style="margin-top:12px">
-    <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
-    <button id="clearTpl">Clear setup</button>
+  <div class="row" style="margin-top:12px"><button id="clearTpl">Clear setup</button></div>
   </div>
 </section>
 
@@ -180,6 +193,7 @@ body.ovmode #ovRoot{display:block;padding:14px}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 <div id="ovRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 
 <script>
 {
@@ -213,7 +227,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'}};
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled'};
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];}
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
@@ -284,11 +298,11 @@ function render(){
   $('tally').innerHTML=[['Kills',st.h,''],['Diamonds',st.d,'dia'],['Great Ones',st.g,'go'],['Rares',st.r,'rare'],['Super rares',st.sr,'sr'],['Since last GO',st.sinceG,'']]
     .map(([l,v,c])=>`<div class="t ${c}"><div class="num">${v}</div><small>${l}</small></div>`).join('');
   const rows=S.events.slice(-60).reverse();
-  $('log').innerHTML=rows.length?rows.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.map)}</td><td>${esc(e.sp)}</td><td class="k-${e.k}">${KIND[e.k]}${e.r&&e.k!=='sr'&&e.k!=='rare'?' + rare':''}${e.a?' <span class="muted">auto</span>':''}</td><td><button data-del="${esc(e.id)}" aria-label="Delete">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
+  $('log').innerHTML=rows.length?rows.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.map)}</td><td>${esc(e.sp)}</td><td class="k-${e.k}">${KIND[e.k]}${e.r&&e.k!=='sr'&&e.k!=='rare'?' + rare':''}${e.fur||e.sc?` <span class="muted">· ${esc([e.fur,e.sc].filter(Boolean).join(' · '))}</span>`:''}${e.a?' <span class="muted">auto</span>':''}</td><td><button data-del="${esc(e.id)}" aria-label="Delete">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
 }
-function addEvent(k,auto,rare){S.events.push({id:uid(),t:Date.now(),s:S.session,map:S.map,sp:S.species,k,r:!!rare,a:!!auto});save();render();}
+function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));save();render();}
 
 if(!OVMODE){
 fillMaps();render();
@@ -342,7 +356,7 @@ function match(t){
 }
 let inHarvest=false,winEnd=0,maxS={},lastMarker=0;
 function tick(){
-  if(!stream||!vid.videoWidth)return;
+  if(!stream||!vid.videoWidth||S.mode==='auto')return;
   scores={};for(const k in S.tpl){try{scores[k]=match(S.tpl[k])}catch(e){scores[k]=0}}
   renderMeters();
   const now=Date.now(),seen=S.tpl.marker&&scores.marker>=S.thr.marker;
@@ -372,9 +386,81 @@ function drawOv(){
   c.lineWidth=2;c.font='13px Barlow, sans-serif';
   for(const k in S.tpl){const b=S.tpl[k].r;c.strokeStyle=TPL[k].c;c.strokeRect(b.x*ov.width,b.y*ov.height,b.w*ov.width,b.h*ov.height);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n,b.x*ov.width,Math.max(12,b.y*ov.height-4));}
   if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
+  if(S.mode==='auto'&&stream){const A=S.area||{x:0,y:0,w:1,h:1};
+    if(S.area){c.strokeStyle='#ff7a1a';c.strokeRect(A.x*ov.width,A.y*ov.height,A.w*ov.width,A.h*ov.height);}
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;
+    for(const k in RG){const [a,b,cc,d]=RG[k];c.strokeRect((A.x+a*A.w)*ov.width,(A.y+b*A.h)*ov.height,(cc-a)*A.w*ov.width,(d-b)*A.h*ov.height);}}
 }
+
+/* ---------- auto-read: OCR of the harvest screen (positions from a 1920x1080 harvest screen) ---------- */
+const RG={medal:[.105,.700,.275,.790],species:[.030,.072,.290,.128],reserve:[.030,.128,.290,.155],fur:[.085,.272,.275,.312]};
+const MAPKEYS={'Hirschfelden':['HIRSCH'],'Layton Lake District':['LAYTON'],'Medved-Taiga':['MEDVED','TAIGA'],'Vurhonga Savanna':['VURHONGA'],'Parque Fernando':['FERNANDO'],'Yukon Valley':['YUKON'],'Cuatro Colinas':['CUATRO','COLINAS'],'Silver Ridge Peaks':['SILVER RIDGE'],'Te Awaroa':['AWAROA'],'Rancho del Arroyo':['RANCHO','ARROYO'],'Mississippi Acres':['MISSISSIPPI'],'Revontuli Coast':['REVONTULI'],'New England Mountains':['NEW ENGLAND'],'Emerald Coast':['EMERALD'],'Sundarpatan':['SUNDARPATAN','NEPAL'],'Salzwiesen Park':['SALZWIESEN'],'Askiy Ridge':['ASKIY','ALBERTA'],'Tòrr nan Sìthean':['TORR','SITHEAN','SCOTLAND'],'Intisuyu (Peru)':['INTISUYU','PERU'],'Texas':['TEXAS','GOODNIGHT']};
+const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
+let ocr=null,ocrLoading=null,autoT=null,miss=0;
+function cropFor(k){
+  const [a,b,c,d]=RG[k],A=S.area||{x:0,y:0,w:1,h:1},vw=vid.videoWidth,vh=vid.videoHeight;
+  const sx=(A.x+a*A.w)*vw,sy=(A.y+b*A.h)*vh,sw=(c-a)*A.w*vw,sh=(d-b)*A.h*vh,sc=2160/(A.h*vh);
+  oc.width=Math.max(8,Math.round(sw*sc));oc.height=Math.max(8,Math.round(sh*sc));
+  ox.drawImage(vid,sx,sy,sw,sh,0,0,oc.width,oc.height);
+  const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
+  ox.putImageData(im,0,0);return oc;
+}
+async function getOcr(){
+  if(ocr)return ocr;
+  if(!ocrLoading)ocrLoading=(async()=>{
+    if(!window.Tesseract)throw new Error('reader script did not load');
+    $('readOut').textContent='Text reader: loading (first time takes a few seconds)…';
+    const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_pageseg_mode:'6'});ocr=w;
+    $('readOut').textContent='Text reader: ready, waiting for a harvest screen';return w;})();
+  return ocrLoading;
+}
+async function readRg(k){const w=await getOcr();const r=await w.recognize(cropFor(k));return (r.data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}
+const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
+const title=s=>s.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
+function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Object.values(S.custom).flat()];
+  return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
+function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
+function isRare(fur){if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
+async function readHarvest(medalTxt){
+  const medal=/GREAT\s*0?ONE|GREAT 0NE/.test(medalTxt)?'go':/DIAM/.test(medalTxt)?'diamond':/GOLD/.test(medalTxt)?'gold':/SILV/.test(medalTxt)?'silver':/BRONZ/.test(medalTxt)?'bronze':'';
+  const sm=medalTxt.match(/RAT\S*\s*([0-9]{1,4}[.,][0-9]{1,3})/)||medalTxt.match(/([0-9]{1,4}\.[0-9]{2})/);const sc=sm?sm[1].replace(',','.'):'';
+  const spT=tidy(await readRg('species')),resT=await readRg('reserve'),fur=tidy(await readRg('fur'));
+  if(S.follow){const m=matchMap(resT),sp=matchSpecies(spT);let ch=false;
+    if(m&&m!==S.map){S.map=m;ch=true;}
+    if(sp&&sp!==S.species){S.species=sp;if(!(MAPS[S.map]||[]).includes(sp))S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),sp])];ch=true;}
+    if(ch){fillMaps();}}
+  const furT=fur?title(fur):'';
+  const last=[...S.events].reverse().find(e=>e.a);
+  if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
+  const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
+  addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal});
+  $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, rating ${sc||'?'}`;
+}
+async function autoLoop(){
+  autoT=null;if(!stream||S.mode!=='auto')return;
+  try{
+    if(vid.videoWidth){
+      const t=await readRg('medal');
+      const on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
+      if(on){miss=0;if(!inHarvest){inHarvest=true;setStatus('hit','Harvest screen');if(S.auto)await readHarvest(t);else $('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}
+      else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
+    }
+  }catch(e){$('readOut').textContent='Text reader could not start ('+e.message+'). Check your internet, or switch to Manual boxes.';return;}
+  if(stream&&S.mode==='auto')autoT=setTimeout(autoLoop,500);
+}
+function startAuto(){if(!autoT&&stream&&S.mode==='auto')autoT=setTimeout(autoLoop,50);}
+function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  $('autoBox').hidden=m!=='auto';$('manualBox').hidden=m==='auto';inHarvest=false;drawOv();startAuto();}
+
 if(!OVMODE){
   buildMeters();
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
+  $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();};
+  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();drawOv();};
+  $('areaReset').onclick=()=>{S.area=null;save();drawOv();};
+  setMode(S.mode);
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
   /* source picker: screen/window or a video device (capture card) */
   async function listDevices(){
@@ -409,7 +495,7 @@ if(!OVMODE){
     vid.srcObject=stream;await vid.play();$('empty').hidden=true;$('capBtn').textContent='Stop capture';setStatus('on','Watching');
     stream.getVideoTracks()[0].onended=stopCap;
     if(src!=='screen')listDevices();
-    clearInterval(loopT);loopT=setInterval(tick,250);drawOv();
+    clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
   };
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
   ov.onpointerdown=e=>{if(!stream)return;drag=pos(e);ov.setPointerCapture(e.pointerId);};
