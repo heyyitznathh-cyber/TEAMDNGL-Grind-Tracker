@@ -11,7 +11,7 @@ Auto kill tracker for theHunter: Call of the Wild. It counts your harvests, diam
 ## Setup
 1. Pick your source next to **Start capture**: your capture card, or **Screen or window**.
 2. Click **Start capture**. That's it. **Auto-read** finds the harvest screen and reads the medal, trophy rating, species, reserve and fur type by itself.
-3. If you share a whole window (like TikTok LIVE Studio), it finds the game picture inside it by itself on the first harvest screen.
+3. It checks your capture card's resolution and aspect ratio by itself, and reads inside any black bars. Set your card to 1080p or 720p (16:9) for the best results.
 
 The game needs to be in English. If auto-read ever struggles, switch to **Manual boxes** as a backup.
 

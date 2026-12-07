@@ -93,7 +93,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
   </div>
   <div id="autoBox">
-    <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup is needed with a capture card. If you share a window like TikTok LIVE Studio, it finds the game picture inside it by itself on the first harvest screen.</p>
+    <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup needed: pick your capture card and it checks the card's picture size and aspect ratio by itself, including any black bars.</p>
     <div class="row">
       <button id="areaReset">Find the game again</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
@@ -446,7 +446,7 @@ function tick(){
 function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textContent=t;
   const st=$('stage');st.classList.toggle('cap',!!stream);st.classList.toggle('hit',c==='hit');
   $('liveBig').textContent=c==='hit'?'HARVEST SCREEN':'NOW CAPTURING';
-  $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'screen'}`:'';
+  $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'screen'}${capInfo?' · '+capInfo:''}`:'';
   const l=S.events[S.events.length-1];$('liveLast').textContent=l?`Last: ${KIND[l.k]} · ${l.sp}${l.fur?' · '+l.fur:''}`:'';}
 function buildMeters(){
   $('meters').innerHTML=Object.keys(TPL).map(k=>`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
@@ -475,7 +475,24 @@ const MAPKEYS={'Hirschfelden':['HIRSCH'],'Layton Lake District':['LAYTON'],'Medv
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
 let ocr=null,ocrLoading=null,autoT=null,miss=0,capSrc='screen',lastFind=0;
 const FULL={x:0,y:0,w:1,h:1};
-function getArea(){return capSrc==='screen'&&S.area?S.area:FULL;}
+let cardArea=null,lastBars=0;
+function getArea(){return capSrc==='screen'?(S.area||FULL):(cardArea||FULL);}
+/* capture card: find the real picture inside black bars (letterbox/pillarbox) and report the aspect ratio */
+function detectBars(){
+  const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;
+  const W=320,H=Math.round(320*vh/vw);oc.width=W;oc.height=H;ox.drawImage(vid,0,0,W,H);
+  const p=ox.getImageData(0,0,W,H).data,lum=(x,y)=>{const i=(y*W+x)*4;return .299*p[i]+.587*p[i+1]+.114*p[i+2]};
+  const rowLit=y=>{let n=0;for(let x=0;x<W;x+=2)if(lum(x,y)>14)n++;return n>W/40};
+  const colLit=x=>{let n=0;for(let y=0;y<H;y+=2)if(lum(x,y)>14)n++;return n>H/40};
+  let t=0,b=H-1,l=0,r=W-1;while(t<H/3&&!rowLit(t))t++;while(b>H*2/3&&!rowLit(b))b--;while(l<W/3&&!colLit(l))l++;while(r>W*2/3&&!colLit(r))r--;
+  const A={x:l/W,y:t/H,w:(r-l+1)/W,h:(b-t+1)/H};
+  const bars=A.x>.01||A.y>.01||A.w<.98||A.h<.98, pic=(A.w*vw)/(A.h*vh);
+  /* only trust bars that leave roughly a 16:9 picture, so a dark scene isn't mistaken for bars */
+  cardArea=bars&&Math.abs(pic-16/9)<.08?A:null;
+  const ar=vw/vh,name=Math.abs(ar-16/9)<.02?'16:9':Math.abs(ar-4/3)<.02?'4:3':Math.abs(ar-16/10)<.02?'16:10':Math.abs(ar-21/9)<.05?'21:9':ar.toFixed(2)+':1';
+  capInfo=`${vw}×${vh} (${name})${cardArea?' · black bars found, reading inside them':''}${!cardArea&&name!=='16:9'?' · not 16:9: set your capture card to 1080p or 720p':''}`;
+}
+let capInfo='';
 window.__dngl={src:v=>{capSrc=v}};
 function wordsOf(d){if(d.words&&d.words.length)return d.words;const out=[];for(const b of d.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])out.push(w);return out;}
 /* find the game picture inside a shared window using the CLASS and TROPHY RATING labels (1920x1080 positions) */
@@ -542,6 +559,7 @@ async function autoLoop(){
   autoT=null;if(!stream||S.mode!=='auto')return;
   try{
     if(vid.videoWidth){
+      if(capSrc==='device'&&Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
       let t=await readRg('medal');
       let on=/TR[O0]PH|RAT[I1L]NG|HARVEST CH/.test(t);
       if(!on&&!inHarvest&&capSrc==='screen'&&Date.now()-lastFind>3000){
@@ -588,10 +606,10 @@ if(!OVMODE){
   function stopCap(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
   $('capBtn').onclick=async()=>{
     if(stream){stopCap();return;}
-    const src=$('srcSel').value;capSrc=(src==='screen'||src==='find')?'screen':'device';
+    const src=$('srcSel').value;capSrc=(src==='screen'||src==='find')?'screen':'device';cardArea=null;lastBars=0;capInfo='';
     try{
       if(src==='screen'||src==='find')stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});
-      else stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});
+      else stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:false});
     }catch(e){
       alert(src==='screen'?'Capture was cancelled or blocked. Use Chrome or Edge on a PC and allow screen sharing.'
         :e.name==='NotReadableError'?'Your capture card is in use by another app (probably TikTok LIVE Studio). Pick "Screen or window" and share the LIVE Studio window instead.'
