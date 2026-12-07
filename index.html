@@ -121,7 +121,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   <div id="autoBox">
     <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup needed: pick your capture card and it checks the card's picture size and aspect ratio by itself, including any black bars.</p>
     <div class="row">
-      <button id="snapBtn" type="button">Save snapshot</button>
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
@@ -151,6 +150,8 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 .t small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
 .t.go .num{color:var(--gold)}.t.dia .num{color:var(--dia)}.t.rare .num{color:var(--rare)}.t.sr .num{color:var(--or2)}
 .add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shot{margin-top:10px;aspect-ratio:16/9;background:#0b0908;border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--or);color:#1a0d00}
 </style>
@@ -163,6 +164,11 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <label>Map<select id="mapSel"></select></label>
       <label>Species<input id="spIn" list="spList" autocomplete="off" placeholder="Type or pick"><datalist id="spList"></datalist></label>
     </div>
+  </section>
+  <section class="panel" aria-label="Last harvest">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Last harvest</h2><button id="shotSave" type="button" disabled>Save image</button></div>
+    <div class="shot" id="shotBox"><span class="muted">Your last harvest screen will show here.</span></div>
+    <p class="muted" id="shotCap" style="margin:8px 0 0"></p>
   </section>
 
 </div>
@@ -239,7 +245,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 
 <script>
 {
-const VER='2026-12-07-2200';
+const VER='2026-12-07-2205';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -278,6 +284,45 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const title=s=>s.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
+/* Rare furs per species: furs under a 1% chance, from the fur-chance tables extracted from the game files
+   (Nexus Mods articles by Ramalamadingdong7). Species not listed use the universal rare names. */
+const RARE_RAW={
+'Jackrabbit':'Albino','Mallard':'Melanistic,Leucistic,Blonde','Wild Turkey|Eastern Wild Turkey':'Leucistic,Melanistic,Albino',
+'Coyote':'Piebald,Melanistic,Albino','Blacktail Deer|Black-tailed Deer':'Piebald,Melanistic,Albino','Whitetail Deer':'Piebald,Melanistic,Albino',
+'Roosevelt Elk':'Piebald,Melanistic,Albino','Moose':'Piebald,Mosaic,Melanistic,Albino,Acromelanistic','Black Bear':'Cinnamon,Brown,Blonde',
+'European Rabbit':'Melanistic,Light Grey,Leucistic,Albino','Chamois':'Leucistic,Melanistic,Albino','Feral Goat':'Mixed,Black,Albino',
+'Sika Deer':'Spotted Red,Albino','Fallow Deer':'Piebald,Melanistic,Albino','Feral Pig':'Pink,Albino','Red Deer':'Piebald,Melanistic,Albino',
+'European Hare':'Melanistic,Albino','Ring-Necked Pheasant|Pheasant':'Melanistic,Leucistic,Albino','Roe Deer':'Piebald,Melanistic,Albino',
+'Iberian Mouflon':'Grey,Melanistic,Albino','Ronda Ibex|Beceite Ibex|Gredos Ibex|Southeastern Spanish Ibex|Southeastern Ibex':'Melanistic,Albino',
+'Wild Boar':'Blackgold,Black Gold,Melanistic,Albino','Iberian Wolf':'Winter,Pristine,Olive,Melanistic,Albino',
+'Western Capercaillie':'Leucistic,Pale','Siberian Musk Deer':'Piebald,Melanistic,Albino','Eurasian Lynx':'Piebald,Melanistic,Albino',
+'Gray Wolf|Grey Wolf':'Red Brown,Eggwhite,Egg White,Dark Grey,Melanistic,Albino,Acromelanistic','Reindeer':'Piebald,Leucistic,Melanistic,Albino',
+'Eurasian Brown Bear|Brown Bear':'Melanistic,Albino,Spirit','Cinnamon Teal':'Melanistic,Beige','Blackbuck|Black Buck':'Piebald,Melanistic,Leucistic,Albino',
+'Axis Deer':'Piebald,Melanistic,Albino','Collared Peccary':'Ochre,Leucistic,Melanistic,Albino','Puma':'Melanistic,Albino',
+'Mule Deer':'Dilute,Piebald,Melanistic,Albino','Water Buffalo':'Orange,Albino','Eurasian Wigeon':'Eclipse,Leucistic,Hybrid,Dark',
+'Tundra Bean Goose|Bean Goose':'Leucistic','Eurasian Teal':'Leucistic,Hybrid Green,Hybrid Blue','Black Grouse':'Melanistic,Leucistic,Orange,Gold',
+'Goldeneye':'Eclipse,Leucistic,Hybrid,Dark','Hazel Grouse':'Pale,Hybrid,Dark','Tufted Duck':'Eclipse,Leucistic,Albino,Cream',
+'Rock Ptarmigan':'White','Canada Goose':'White Hybrid,Melanistic,Leucistic,Light Grey Leucistic,LG Leucistic,Brown Hybrid,Albino,Grey,Bald Leucistic',
+'Willow Ptarmigan':'White,Red','Greylag Goose':'Leucistic,Hybrid','Mountain Hare':'Albino,White,Molting','Raccoon Dog':'Orange,Dark Brown,Piebald,Albino',
+'Northern Bobwhite Quail|Bobwhite Quail':'Albino','Green-Winged Teal':'Piebald,Albino','Eastern Cottontail Rabbit|Eastern Cottontail':'Leucistic,Melanistic,Albino',
+'Red Fox':'Piebald,Melanistic,Albino','Gray Fox|Grey Fox':'Piebald,Leucistic,Melanistic,Albino','Raccoon':'Piebald Grey,Piebald Blonde,Melanistic,Albino',
+'Bobcat':'Blue,Melanistic,Albino','Magpie Goose':'Piebald,Melanistic,Leucistic','Stubble Quail':'Dark Brown,Albino','Hog Deer':'Piebald,Leucistic',
+'Javan Rusa':'Piebald,Leucistic,Albino','Sambar Deer':'Piebald,Leucistic,Albino','Eastern Grey Kangaroo':'Leucistic,Melanistic,Albino',
+'Saltwater Crocodile':'Piebald,Melanistic,Light Brown,Leucistic,Albino','Banteng':'Melanistic,Albino','Woolly Hare':'White,Albino',
+'Northern Red Muntjac':'Melanistic,Leucistic,Albino','Tibetan Fox':'Smoke,Sand,Melanistic,Leucistic,Albino','Blue Sheep':'Melanistic,Leucistic,Albino',
+'Snow Leopard':'Melanistic,Leucistic,Albino','Himalayan Tahr|Tahr':'White,Red,Dark Red,Dark Brown,Black,Albino','Barasingha':'Piebald,Leucistic,Melanistic,Albino',
+'Nilgai':'Piebald','Bengal Tiger':'White Stripeless,White,Pseudo Melanistic White,Pseudo Melanistic,Gold,Melanistic,Albino','Wild Yak':'Leucistic,Gold,Albino',
+'Harlequin Duck':'Melanistic,Albino,Dark,Grey','Caribou':'Piebald,Melanistic,Leucistic,Albino','Grizzly Bear':'Brown,Melanistic,Albino',
+'Plains Bison':'Melanistic,Leucistic,Albino','Pronghorn':'Piebald,Leucistic,Albino','Mountain Goat':'Melanistic,Albino','Bighorn Sheep':'Albino',
+'Rocky Mountain Elk':'Piebald,Albino','European Bison':'Albino,Melanistic'};
+const nSp=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
+const nFur=x=>String(x||'').toUpperCase().replace(/[_\-]/g,' ').replace(/[0-9]/g,'').replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
+const RARE={};for(const k in RARE_RAW)for(const sp of k.split('|'))RARE[nSp(sp)]=RARE_RAW[k].split(',').map(nFur);
+const UNIVERSAL=['ALBINO','MELANISTIC','LEUCISTIC','PIEBALD','CRESTED','SPIRIT'];
+function isRare(fur,sp){const f=nFur(fur);if(!f||/FABLED/.test(f))return false;const L=RARE[nSp(sp||S.species)];return L?L.includes(f):UNIVERSAL.some(w=>f.includes(w));}
+/* re-check saved auto harvests with the rare list */
+function recheckRares(){for(const e of S.events){if(!e.a||!e.fur||e.md===undefined)continue;const r=isRare(e.fur,e.sp);
+  e.k=e.md==='go'?'go':e.md==='diamond'?(r?'sr':'diamond'):r?'rare':'harvest';e.r=r&&e.k==='go';}}
 const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled',furs:{}};
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];
@@ -285,6 +330,7 @@ function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e
   if(!S.grinds.length){const g={id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);S.grind=g.id;}
   if(!S.grinds.some(g=>g.id===S.grind))S.grind=S.grinds[0].id;
   for(const e of S.events)if(!e.g)e.g=S.grinds[0].id;
+  recheckRares();
   if(S.rareWords==='Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled')S.rareWords='Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled';if(!S.furs||typeof S.furs!=='object')S.furs={};}
 const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
@@ -525,8 +571,6 @@ const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
 function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Object.values(S.custom).flat()];
   return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
-function kwRare(fur){fur=String(fur||'').toUpperCase();if(!fur||/FABLED/.test(fur))return false;return S.rareWords.split(',').map(w=>w.trim().toUpperCase()).filter(Boolean).some(w=>fur.includes(w));}
-function isRare(fur){return kwRare(fur);}
 /* read the whole left panel once and pick values by their labels, so small layout shifts don't matter */
 async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));const t=String(r.data.text||'').toUpperCase();$('rawOut').textContent=`Picture: ${vid.videoWidth}×${vid.videoHeight}${cardArea?' (inside black bars)':''}\n\n`+t;return t;}
 function parsePanel(txt){
@@ -539,6 +583,16 @@ function parsePanel(txt){
   return{sp:top[0]||'',res:top[1]||'',fur:fm?tidy(fm[1]):'',lv:dm?dm[1]+(dm[2]?' – '+title(dm[2].trim()):''):'',sc:sm?sm[1].replace(',','.'):'',wt:wm?wm[1].toLowerCase().replace(/\s+/,' '):'',
     medal:pick(near)||pick(L.filter(l=>!/FUR\s*TYPE/.test(l)).join(' '))};
 }
+/* last harvest picture */
+const SHOTKEY='dngl-last-shot';let shotFull=null;
+function showShot(src,cap){if(!src)return;$('shotBox').innerHTML='';const im=new Image();im.alt='Your last harvest screen';im.src=src;$('shotBox').appendChild(im);$('shotCap').textContent=cap||'';$('shotSave').disabled=false;}
+function takeShot(cap){
+  const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const c=document.createElement('canvas');c.width=vw;c.height=vh;c.getContext('2d').drawImage(vid,0,0);
+  shotFull=c.toDataURL('image/jpeg',.92);
+  const sm=document.createElement('canvas'),k=Math.min(1,1280/vw);sm.width=Math.round(vw*k);sm.height=Math.round(vh*k);sm.getContext('2d').drawImage(c,0,0,sm.width,sm.height);
+  const small=sm.toDataURL('image/jpeg',.82);try{localStorage.setItem(SHOTKEY,JSON.stringify({img:small,cap}));}catch(e){}
+  showShot(shotFull,cap);
+}
 async function readHarvest(){
   const P=parsePanel(await readPanel());
   if(S.follow){const m=matchMap(P.res),sp=matchSpecies(tidy(P.sp));let ch=false;
@@ -548,8 +602,9 @@ async function readHarvest(){
   const fur=P.fur,furT=fur?title(fur):'',sc=P.sc,medal=P.medal,lv=P.lv;
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
-  const rare=isRare(fur),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
+  const rare=isRare(fur,S.species),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
   addEvent(k,true,rare&&k==='go',{fur:furT,sc,md:medal,lv,wt:P.wt});
+  takeShot(`${S.species} · ${[lv,sc,({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[medal],furT].filter(Boolean).join(' · ')} · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`);
   $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, level ${lv||'?'}, rating ${sc||'?'}`;
 }
 async function autoLoop(){
@@ -572,9 +627,9 @@ function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').for
 if(!OVMODE){
   buildMeters();
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-  $('snapBtn').onclick=()=>{if(!stream||!vid.videoWidth){alert('Start capture first.');return;}
-    const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;c.getContext('2d').drawImage(vid,0,0);
-    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`capture-snapshot-${Date.now()}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},'image/png');};
+  try{const o=JSON.parse(localStorage.getItem(SHOTKEY)||'null');if(o&&o.img)showShot(o.img,o.cap);}catch(e){}
+  $('shotSave').onclick=()=>{const src=shotFull||($('shotBox').querySelector('img')||{}).src;if(!src)return;
+    const a=document.createElement('a');a.href=src;a.download=`harvest-${($('shotCap').textContent.split(' · ')[0]||'animal').replace(/[^A-Za-z0-9]+/g,'-')}-${Date.now()}.jpg`;document.body.appendChild(a);a.click();a.remove();};
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};

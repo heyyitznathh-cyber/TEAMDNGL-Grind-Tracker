@@ -24,5 +24,11 @@ Click **Pop-out overlay**, then add that window to your stream with a window cap
 ## Your data
 Counts are saved in your own browser. Use **Export backup** now and then, and **Import backup** to move them to another PC.
 
+## Last harvest
+The **Last harvest** panel shows a picture of your latest harvest screen. Click **Save image** to keep it.
+
 ## Super rare
 A super rare is a rare fur that is also a diamond.
+
+## Rare furs
+Each species has its own list of rare furs: any fur with under a 1% chance in the game files. Species without data use the universal rare furs (Albino, Melanistic, Leucistic, Piebald, Crested, Spirit). Fur chances come from the tables extracted from the game files by Ramalamadingdong7 on Nexus Mods.
