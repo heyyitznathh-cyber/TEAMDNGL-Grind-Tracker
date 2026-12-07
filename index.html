@@ -81,7 +81,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 <main>
 <section class="panel" aria-label="Capture and setup">
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">Live feed</h2>
-    <label class="row"><input type="checkbox" id="pvChk" style="min-height:0;width:20px;height:20px"> Show preview</label></div>
+    </div>
   <div class="stage nopv" id="stage" style="margin-top:10px">
     <video id="vid" muted playsinline></video>
     <canvas id="ov"></canvas>
@@ -473,8 +473,7 @@ function drawOv(){
   if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
   if(S.mode==='auto'&&stream){const A=S.area||{x:0,y:0,w:1,h:1};
     if(S.area){c.strokeStyle='#ff7a1a';c.strokeRect(A.x*ov.width,A.y*ov.height,A.w*ov.width,A.h*ov.height);}
-    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;
-    for(const k in RG){const [a,b,cc,d]=RG[k];c.strokeRect((A.x+a*A.w)*ov.width,(A.y+b*A.h)*ov.height,(cc-a)*A.w*ov.width,(d-b)*A.h*ov.height);}}
+}
 }
 
 /* ---------- auto-read: OCR of the harvest screen (positions from a 1920x1080 harvest screen) ---------- */
@@ -546,10 +545,10 @@ if(!OVMODE){
   $('rareIn').value=S.rareWords;$('rareIn').onchange=e=>{S.rareWords=e.target.value;save();renderFurs();};
   $('furList').onclick=e=>{const b=e.target.closest('[data-fur]');if(!b)return;const n=b.dataset.fur,f=S.furs[S.species][n];if(/fabled/i.test(n))return;f.rare=!isRare(n);save();renderFurs();};
   $('furForm').onsubmit=e=>{e.preventDefault();const v=$('furAdd').value.trim();if(!v)return;const t=title(v);S.furs[S.species]=S.furs[S.species]||{};S.furs[S.species][t]=S.furs[S.species][t]||{n:0};$('furAdd').value='';save();renderFurs();};
-  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!S.preview){S.preview=true;save();applyPv();alert('Preview is on now. Drag a box around just the game picture, then click Set game area again.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();drawOv();};
+  $('areaBtn').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!pvTemp){pvTemp=true;applyPv();$('areaBtn').textContent='Save game area';alert('The picture is showing now. Drag a box around just the game picture, then click Save game area.');return;}if(!box||box.w<.05||box.h<.05){alert('Drag a box around just the game picture on the preview first.');return;}S.area=box;box=null;save();pvTemp=false;$('areaBtn').textContent='Set game area';applyPv();};
   $('areaReset').onclick=()=>{S.area=null;save();drawOv();};
-  const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.preview||S.mode==='manual'));$('pvChk').checked=S.preview||S.mode==='manual';drawOv();};
-  $('pvChk').onchange=e=>{S.preview=e.target.checked;save();applyPv();};
+  let pvTemp=false;
+  const applyPv=()=>{$('stage').classList.toggle('nopv',!(pvTemp||S.mode==='manual'));drawOv();};
   setMode(S.mode);applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
