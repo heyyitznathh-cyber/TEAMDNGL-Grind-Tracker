@@ -225,6 +225,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <div id="anGO"></div>
     <dl class="aninfo" id="anInfo"></dl>
     <p class="muted" id="anRareFurs" style="margin:8px 0 0"></p>
+    <p class="muted" id="anGOFurs" style="margin:4px 0 0" hidden></p>
     <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
   </section>
 
@@ -387,7 +388,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0100';
+const VER='2026-12-08-0105';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1059,7 +1060,8 @@ function galGO(w){if(!w||!w.gal)return [];const seen=new Map();const sc=g=>(g.se
   for(const g of w.gal.filter(g=>g.go)){const k=cmp(g.fur);if(!seen.has(k)||sc(g)>sc(seen.get(k)))seen.set(k,g);}
   return [...seen.values()].map(g=>[g.fur.replace(/^fabled\s+/i,''),g.u]);}
 function renderGOGrid(sp,seq){
-  const box=$('anGO');if(!GO_SPECIES.includes(nSp(sp))){box.innerHTML='';return;}
+  const box=$('anGO'),line=$('anGOFurs');line.hidden=true;if(!GO_SPECIES.includes(nSp(sp))){box.innerHTML='';return;}
+  const known0=GO_FURS[nSp(sp)];if(known0){line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(known0.map(f=>'Fabled '+f).join(', '))}`;line.hidden=false;}
   const known=GO_FURS[nSp(sp)];
   const tile=(lab,i)=>`<button type="button" class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></button>`;
   const put=(i,src)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;if(!src){el.textContent='No wiki picture yet';return;}el.innerHTML='';const im=new Image();im.alt=`Great One ${sp}`;im.loading='lazy';im.src=src;im.onerror=()=>{el.textContent='Picture unavailable';};el.appendChild(im);$('gs'+i).textContent='COTW Wiki';};
@@ -1069,6 +1071,7 @@ function renderGOGrid(sp,seq){
     if(!list.length&&known){list=await Promise.all(known.map(async f=>[f,await wikiFurPic(sp,'Fabled '+f,true)]));}
     if(!list.length)list=await wikiGOFind(sp);
     if(seq!==anSeq)return;if(!list.length){$('goNote').textContent='No Great One pictures for this animal on the COTW wiki yet.';return;}
+    line.innerHTML=`<b style="color:#ff8a2a">Great Ones:</b> ${esc(list.map(([lab])=>'Fabled '+lab).join(', '))}`;line.hidden=false;
     $('goNote').remove();$('goTiles').innerHTML=list.map(([lab],i)=>tile('Fabled '+lab,i)).join('');list.forEach(([lab,u],i)=>{ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=[u];put(i,u);});});
 
 }
