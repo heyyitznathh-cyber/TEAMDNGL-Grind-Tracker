@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0540';
+const VER='2026-12-08-0550';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1276,13 +1276,20 @@ if(!OVMODE){
 <div id="gate" hidden>
   <div class="gbox">
     <img src="wordmark.png" alt="#TEAMDNGL Grind Tracker" class="glogo">
-    <div id="gReq">
+    <div class="gtabs"><button type="button" id="tabIn" class="on">Log in</button><button type="button" id="tabReq">Request access</button></div>
+    <div id="gIn">
+      <h2>Welcome back</h2>
+      <p class="muted">Already approved? Enter your email and we'll send you a login link.</p>
+      <label>Email<input id="gEmailIn" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <button class="btn pri" id="gSendIn" type="button">Send my login link</button>
+      <p class="muted gsmall">New here? Tap <b>Request access</b> above.</p>
+    </div>
+    <div id="gReq" hidden>
       <h2>Request access</h2>
       <p class="muted">The Grind Tracker is invite only. Enter your email and gamer tag. Once NOTIINATE approves you, you can log in.</p>
       <label>Email<input id="gEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
       <label>Gamer tag<input id="gTag" type="text" maxlength="40" placeholder="Your PSN / Xbox / Steam name"></label>
-      <button class="btn pri" id="gSend" type="button">Send me a login link</button>
-      <p class="muted gsmall">Already approved? Just enter your email above and press the button to get a login link.</p>
+      <button class="btn pri" id="gSend" type="button">Request access</button>
     </div>
     <div id="gSent" hidden><h2>Check your email</h2><p class="muted">We sent a login link to <b id="gSentTo"></b>. Open it on this device to carry on.</p><button class="btn" id="gBack" type="button">Use a different email</button></div>
     <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. Keep this page open and it will let you in automatically as soon as you're approved, or come back later.</p><button class="btn" id="gOut" type="button">Log out</button></div>
@@ -1299,6 +1306,7 @@ if(!OVMODE){
 #gate input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--ink);font-size:16px;box-sizing:border-box}
 #gate .btn{margin-top:16px;width:100%}
 #gate .gsmall{font-size:12px;margin-top:10px}#gate .gpriv{font-size:11px;opacity:.7;margin-top:16px}
+#gate .gtabs{display:flex;gap:6px;margin:0 0 6px}#gate .gtabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--dim);font-weight:700;cursor:pointer}#gate .gtabs button.on{background:var(--or);border-color:var(--or);color:#140c05}
 #gate .gmsg{color:var(--bad);min-height:1em;margin:10px 0 0;font-size:14px}
 body.locked{overflow:hidden}
 </style>
@@ -1311,7 +1319,8 @@ const isOverlay=new URLSearchParams(location.search).has('overlay');
 if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   const sb=window.supabase.createClient(AUTH.url,AUTH.key,{auth:{persistSession:true,detectSessionInUrl:true}});
   const g=id=>document.getElementById(id),gate=g('gate');
-  const show=v=>{['gReq','gSent','gWait'].forEach(x=>g(x).hidden=x!==v);gate.hidden=false;document.body.classList.add('locked');hidePick();};
+  const tab=t=>{g('gIn').hidden=t!=='in';g('gReq').hidden=t!=='req';g('tabIn').classList.toggle('on',t==='in');g('tabReq').classList.toggle('on',t==='req');msg('');};
+  const show=v=>{const start=v==='gReq';g('gIn').hidden=!start||!g('tabIn').classList.contains('on');g('gReq').hidden=!start||g('tabIn').classList.contains('on');document.querySelector('#gate .gtabs').hidden=!start;['gSent','gWait'].forEach(x=>g(x).hidden=x!==v);gate.hidden=false;document.body.classList.add('locked');hidePick();};
   /* the "Pick your grind" box opens at start-up; hide it behind the login and bring it back once they're in */
   const pick=g('gDlg');let reopen=false;const hidePick=()=>{if(pick&&pick.open){pick.close();reopen=true;}};
   const open=()=>{clearTimeout(check.t);gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}};
@@ -1339,11 +1348,19 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   }
   g('gSend').onclick=async()=>{msg('');const email=g('gEmail').value.trim(),tag=g('gTag').value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please enter a valid email.');return;}
-    try{localStorage.setItem('dngl-gate-tag',tag);}catch(e){}
+    try{localStorage.setItem('dngl-gate-tag',tag);localStorage.setItem('dngl-gate-email',email);}catch(e){}
     notify(email,tag);
     g('gSend').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});g('gSend').disabled=false;
     if(error){msg(error.message);return;}g('gSentTo').textContent=email;show('gSent');};
   g('gBack').onclick=()=>show('gReq');
+  g('tabIn').onclick=()=>tab('in');g('tabReq').onclick=()=>tab('req');
+  g('gSendIn').onclick=async()=>{msg('');const email=g('gEmailIn').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please enter a valid email.');return;}
+    try{localStorage.setItem('dngl-gate-email',email);}catch(e){}g('gSendIn').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});g('gSendIn').disabled=false;
+    if(error){msg(/not found|signups not allowed|not allowed/i.test(error.message)?"We couldn't find that email. Tap Request access to ask NOTIINATE for access.":error.message);return;}
+    g('gSentTo').textContent=email;show('gSent');};
+  try{const le=localStorage.getItem('dngl-gate-email');if(le)g('gEmailIn').value=le;}catch(e){}
+  g('gEmailIn').onkeydown=e=>{if(e.key==='Enter')g('gSendIn').click();};
   g('gOut').onclick=async()=>{await sb.auth.signOut();show('gReq');};
   sb.auth.onAuthStateChange(()=>check());
   check().catch(e=>{show('gReq');msg('Could not reach the login service. Try again in a moment.');});
