@@ -68,7 +68,7 @@ header h1 span{color:var(--ink)}
     <div class="setgrp">
       <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
       <select id="srcSel" aria-label="Capture card"><option value="find">Find my capture card…</option></select>
-      <select id="resSel" aria-label="Capture resolution" title="The tracker asks your capture card for this size. Pick the one your card is already running at so it doesn't switch modes."><option value="720-30">720p · 30fps</option><option value="720-60">720p · 60fps</option><option value="1080-30">1080p · 30fps</option><option value="1080-60">1080p · 60fps</option><option value="1440-60">1440p · 60fps</option><option value="2160-30">4K · 30fps</option><option value="2160-60">4K · 60fps</option></select>
+      <select id="resSel" aria-label="Capture resolution" title="The tracker runs your capture card at this size. When the card is shared with LIVE Studio, start the tracker first and LIVE Studio will use the same size."><option value="720-30">720p · 30fps</option><option value="720-60">720p · 60fps</option><option value="1080-30">1080p · 30fps</option><option value="1080-60">1080p · 60fps</option><option value="1440-60">1440p · 60fps</option><option value="2160-30">4K · 30fps</option><option value="2160-60">4K · 60fps</option></select>
       <button class="pri" id="capBtn">Start capture</button>
       <button id="popBtn">Overlay link</button>
     </div>
@@ -1594,7 +1594,7 @@ if(!OVMODE){
   ($('meters')||{}).oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
   /* capture resolution: ask the card for the size it already runs at, so the tracker doesn't force it into another mode */
   const RES={'720':[1280,720],'1080':[1920,1080],'1440':[2560,1440],'2160':[3840,2160]};
-  const resC=()=>{const [h,f]=String(S.res||'1080-30').split('-');const wh=RES[h]||RES['1080'];return{width:{ideal:wh[0]},height:{ideal:wh[1]},frameRate:{ideal:+f||30}};};
+  const resC=(strict)=>{const [h,f]=String(S.res||'1080-30').split('-');const wh=RES[h]||RES['1080'];const fr=+f||30;return strict?{width:{exact:wh[0]},height:{exact:wh[1]},frameRate:{ideal:fr,max:fr}}:{width:{ideal:wh[0]},height:{ideal:wh[1]},frameRate:{ideal:fr}};};
   if($('resSel')){if(![...$('resSel').options].some(o=>o.value===S.res))S.res='1080-30';$('resSel').value=S.res;
     $('resSel').onchange=async e=>{S.res=e.target.value;save();if(stream){stopCap();await $('capBtn').onclick();}};}
   /* capture card picker */
@@ -1628,13 +1628,16 @@ if(!OVMODE){
       try{stream=await navigator.mediaDevices.getDisplayMedia({video:{...resC(),frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
       catch(e){if(e.name!=='NotAllowedError')alert('Could not share your screen. Try again and pick your game window (or Entire screen).');return;}
     }else try{
-      stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},...resC(),aspectRatio:{ideal:16/9}},audio:false});
+      /* insist on the picked size first, so a shared card (Windows "multiple apps" camera sharing) runs at it instead of its maximum; fall back if the card can't do it */
+      try{stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},...resC(true)},audio:false});}
+      catch(e1){if(e1.name==='NotAllowedError'||e1.name==='NotReadableError')throw e1;
+        stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},...resC(),aspectRatio:{ideal:16/9}},audio:false});}
     }catch(e){
       alert(e.name==='NotReadableError'?'Your capture card is being used by another app. Close it there (or turn on sharing in your capture card software), then try again.'
         :'Could not open that device. Check it is plugged in, allow camera access in the address bar, and try again.');
       return;
     }
-    vid.srcObject=stream;await vid.play();try{capIC=window.ImageCapture?new ImageCapture(stream.getVideoTracks()[0]):null;}catch(e){capIC=null;}$('empty').hidden=true;$('capBtn').textContent='Stop capture';setStatus('on','Watching');
+    vid.srcObject=stream;await vid.play();try{capIC=window.ImageCapture?new ImageCapture(stream.getVideoTracks()[0]):null;}catch(e){capIC=null;}$('empty').hidden=true;$('capBtn').textContent='Stop capture';{let st={};try{st=stream.getVideoTracks()[0].getSettings()||{};}catch(e){}setStatus('on',st.width?`Watching · ${st.width}×${st.height}${st.frameRate?' @ '+Math.round(st.frameRate)+'fps':''}`:'Watching');}
     stream.getVideoTracks()[0].onended=stopCap;
     listDevices();
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
