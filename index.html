@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0610';
+const VER='2026-12-08-0620';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1295,9 +1295,10 @@ if(!OVMODE){
       <label>Email<input id="gEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
       <label>Gamer tag<input id="gTag" type="text" maxlength="40" placeholder="Your PSN / Xbox / Steam name"></label>
       <button class="btn pri" id="gSend" type="button">Request access</button>
+      <p class="muted gsmall">Want to be approved faster? Join the Discord and say hi, or open a ticket.</p><a class="btn gdisc" href="https://discord.gg/notiination" target="_blank" rel="noopener">Join the #TEAMDNGL Discord</a>
     </div>
     <div id="gSent" hidden><h2>Check your email</h2><p class="muted">We sent a login link to <b id="gSentTo"></b>. Open it on this device to carry on.</p><button class="btn" id="gBack" type="button">Use a different email</button></div>
-    <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. Keep this page open and it will let you in automatically as soon as you're approved, or come back later and log in with your email.</p><button class="btn" id="gOut" type="button">Use a different email</button></div>
+    <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. Keep this page open and it will let you in automatically as soon as you're approved, or come back later and log in with your email.</p><a class="btn gdisc" href="https://discord.gg/notiination" target="_blank" rel="noopener">Join the #TEAMDNGL Discord</a><button class="btn" id="gOut" type="button">Use a different email</button></div>
     <p class="gmsg" id="gMsg"></p>
     <p class="muted gpriv">We only keep your email and gamer tag, to log you in and approve your access. Nothing else. To have them deleted, ask in the Discord.</p>
   </div>
@@ -1312,6 +1313,7 @@ if(!OVMODE){
 #gate .btn{margin-top:16px;width:100%}
 #gate .gsmall{font-size:12px;margin-top:10px}#gate .gpriv{font-size:11px;opacity:.7;margin-top:16px}
 #gate .gtabs{display:flex;gap:6px;margin:0 0 6px}#gate .gtabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--dim);font-weight:700;cursor:pointer}#gate .gtabs button.on{background:var(--or);border-color:var(--or);color:#140c05}
+#gate .gdisc{display:block;text-align:center;text-decoration:none;background:#5865F2;border-color:#5865F2;color:#fff}
 #gate .gmsg{color:var(--bad);min-height:1em;margin:10px 0 0;font-size:14px}
 body.locked{overflow:hidden}
 </style>
