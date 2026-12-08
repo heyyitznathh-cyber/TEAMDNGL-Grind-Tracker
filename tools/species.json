@@ -1,0 +1,1290 @@
+[
+{
+"sp": "Red Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": [
+"Spotted"
+]
+},
+{
+"sp": "Roe Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": [
+"Kindledawn",
+"Wildfire",
+"Ghostveil",
+"Moonmarked",
+"Mistbound",
+"Rustveil"
+]
+},
+{
+"sp": "Fallow Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino",
+"Leucistic",
+"Erythristic",
+"Acromelanistic"
+],
+"go": [
+"Painted",
+"Hooded",
+"Silver",
+"Golden",
+"Mocha"
+]
+},
+{
+"sp": "Wild Boar",
+"aliases": [],
+"rare": [
+"Blackgold",
+"Black Gold",
+"Melanistic",
+"Albino"
+],
+"go": [
+"Ash",
+"Brindle",
+"Butterscotch",
+"Chalk",
+"Cinder",
+"Scorch",
+"Smolder",
+"Stitch",
+"Stripple"
+]
+},
+{
+"sp": "European Bison",
+"aliases": [],
+"rare": [
+"Albino",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Red Fox",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": [
+"Blood Moon",
+"Candycane",
+"Cherry Blossom",
+"Licorice",
+"Midnight Poppy",
+"Mystic Snowdrop",
+"Peppermint",
+"Rosebud Frost",
+"Scarlet Nightshade"
+]
+},
+{
+"sp": "European Rabbit",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Light Grey",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Ring-Necked Pheasant",
+"aliases": [
+"Pheasant",
+"Ringed-Neck Pheasant"
+],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": [
+"Citrine",
+"Emerald",
+"Garnet",
+"Morganite",
+"Obsidian",
+"Pearl",
+"Ruby",
+"Sapphire"
+]
+},
+{
+"sp": "Canada Goose",
+"aliases": [],
+"rare": [
+"White Hybrid",
+"Melanistic",
+"Leucistic",
+"Light Grey Leucistic",
+"Lg Leucistic",
+"Brown Hybrid",
+"Albino",
+"Grey",
+"Bald Leucistic"
+],
+"go": []
+},
+{
+"sp": "Whitetail Deer",
+"aliases": [
+"Whitetail"
+],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": [
+"Brown",
+"Dark Brown",
+"Piebald",
+"Tan"
+]
+},
+{
+"sp": "Mule Deer",
+"aliases": [],
+"rare": [
+"Dilute",
+"Piebald",
+"Melanistic",
+"Albino",
+"Leucistic",
+"Erythristic Red",
+"Erythristic Isabelline",
+"Mosaic"
+],
+"go": [
+"Cinnamon Stripes",
+"Cobweb Enigma",
+"Dripple Drizzle",
+"Dusky Drift",
+"Milky Way",
+"Petal Puff"
+]
+},
+{
+"sp": "Roosevelt Elk",
+"aliases": [
+"Elk"
+],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Moose",
+"aliases": [],
+"rare": [
+"Piebald",
+"Mosaic",
+"Melanistic",
+"Albino",
+"Acromelanistic"
+],
+"go": [
+"Ashen",
+"Birch",
+"Oak",
+"Speckled",
+"Spruce",
+"Two Tones"
+]
+},
+{
+"sp": "Black Bear",
+"aliases": [],
+"rare": [
+"Cinnamon",
+"Brown",
+"Blonde"
+],
+"go": [
+"Chestnut",
+"Cream",
+"Glacier",
+"Spirit",
+"Spotted"
+]
+},
+{
+"sp": "Black-tailed Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Coyote",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Wild Turkey",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Mallard",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Blonde"
+],
+"go": []
+},
+{
+"sp": "Jackrabbit",
+"aliases": [],
+"rare": [
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Reindeer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Siberian Musk Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Eurasian Lynx",
+"aliases": [
+"Lynx"
+],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Brown Bear",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino",
+"Spirit"
+],
+"go": []
+},
+{
+"sp": "Gray Wolf",
+"aliases": [
+"Grey Wolf"
+],
+"rare": [
+"Red Brown",
+"Eggwhite",
+"Egg White",
+"Dark Grey",
+"Melanistic",
+"Albino",
+"Acromelanistic"
+],
+"go": [
+"Battlethorne",
+"Dawnbreak",
+"Frostbite",
+"Gravehide",
+"Hollow",
+"Razorwind",
+"Scarborne",
+"Twinsoul",
+"Vanguard"
+]
+},
+{
+"sp": "Western Capercaillie",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Pale"
+],
+"go": []
+},
+{
+"sp": "Lesser Kudu",
+"aliases": [],
+"rare": [
+"Dusky",
+"Red Brown",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Gemsbok",
+"aliases": [],
+"rare": [
+"Beige",
+"Dark",
+"Gold"
+],
+"go": []
+},
+{
+"sp": "Cape Buffalo",
+"aliases": [],
+"rare": [
+"Albino",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Warthog",
+"aliases": [],
+"rare": [
+"Red",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Blue Wildebeest",
+"aliases": [],
+"rare": [
+"Crowned",
+"Crested",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Springbok",
+"aliases": [],
+"rare": [
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Lion",
+"aliases": [],
+"rare": [
+"Blond",
+"Blonde",
+"Dark Brown",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Side-Striped Jackal",
+"aliases": [],
+"rare": [
+"Albino",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Scrub Hare",
+"aliases": [],
+"rare": [
+"Light Grey"
+],
+"go": []
+},
+{
+"sp": "Puma",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Blackbuck",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Water Buffalo",
+"aliases": [],
+"rare": [
+"Orange",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Axis Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Collared Peccary",
+"aliases": [],
+"rare": [
+"Ochre",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Cinnamon Teal",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Beige"
+],
+"go": []
+},
+{
+"sp": "Caribou",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Plains Bison",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Grizzly Bear",
+"aliases": [],
+"rare": [
+"Brown",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Harlequin Duck",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino",
+"Dark",
+"Grey"
+],
+"go": []
+},
+{
+"sp": "Iberian Mouflon",
+"aliases": [],
+"rare": [
+"Grey",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Southeastern Spanish Ibex",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Ronda Ibex",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Beceite Ibex",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Gredos Ibex",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Iberian Wolf",
+"aliases": [],
+"rare": [
+"Winter",
+"Pristine",
+"Olive",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "European Hare",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Rocky Mountain Elk",
+"aliases": [
+"Elk"
+],
+"rare": [
+"Piebald",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Bighorn Sheep",
+"aliases": [],
+"rare": [
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Mountain Goat",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Pronghorn",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Sika Deer",
+"aliases": [],
+"rare": [
+"Spotted Red",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Chamois",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Feral Goat",
+"aliases": [],
+"rare": [
+"Mixed",
+"Black",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Feral Pig",
+"aliases": [],
+"rare": [
+"Pink",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Mexican Bobcat",
+"aliases": [],
+"rare": [
+"Blue",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Antelope Jackrabbit",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Rio Grande Turkey",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Wild Hog",
+"aliases": [],
+"rare": [
+"Pink",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Eastern Wild Turkey",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Gray Fox",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Bobwhite Quail",
+"aliases": [],
+"rare": [
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Eastern Cottontail",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "American Alligator",
+"aliases": [
+"Alligator"
+],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Black Grouse",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Orange",
+"Gold"
+],
+"go": []
+},
+{
+"sp": "Sambar Deer",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Eastern Grey Kangaroo",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Banteng",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Saltwater Crocodile",
+"aliases": [
+"Crocodile"
+],
+"rare": [
+"Piebald",
+"Melanistic",
+"Light Brown",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Barasingha",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Snow Leopard",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Leucistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Nilgai",
+"aliases": [],
+"rare": [
+"Piebald"
+],
+"go": []
+},
+{
+"sp": "Himalayan Tahr",
+"aliases": [
+"Tahr"
+],
+"rare": [
+"White",
+"Red",
+"Dark Red",
+"Dark Brown",
+"Black",
+"Albino"
+],
+"go": [
+"Gold",
+"Gray",
+"Half",
+"Latte",
+"Scars",
+"Skull",
+"Snow"
+]
+},
+{
+"sp": "Gadwall",
+"aliases": [],
+"rare": [
+"Eclipse",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Ferruginous Duck",
+"aliases": [],
+"rare": [
+"Albino",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Eurasian Teal",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Hybrid Green",
+"Hybrid Blue"
+],
+"go": []
+},
+{
+"sp": "Tufted Duck",
+"aliases": [],
+"rare": [
+"Eclipse",
+"Leucistic",
+"Albino",
+"Cream"
+],
+"go": []
+},
+{
+"sp": "Goldeneye",
+"aliases": [],
+"rare": [
+"Eclipse",
+"Leucistic",
+"Hybrid",
+"Dark"
+],
+"go": []
+},
+{
+"sp": "Eurasian Wigeon",
+"aliases": [],
+"rare": [
+"Eclipse",
+"Leucistic",
+"Hybrid",
+"Dark"
+],
+"go": []
+},
+{
+"sp": "Bean Goose",
+"aliases": [],
+"rare": [
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Greylag Goose",
+"aliases": [],
+"rare": [
+"Leucistic",
+"Hybrid"
+],
+"go": []
+},
+{
+"sp": "Dusky Grouse",
+"aliases": [],
+"rare": [
+"Albino",
+"Leucistic",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Northern Pintail",
+"aliases": [],
+"rare": [
+"Piebald",
+"Albino",
+"Leucistic",
+"Melanistic",
+"Erythristic"
+],
+"go": []
+},
+{
+"sp": "Snow Goose",
+"aliases": [],
+"rare": [
+"Blue Morph",
+"Hybrid",
+"Intermediate Morph",
+"Albino",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Wood Duck",
+"aliases": [],
+"rare": [
+"Albino",
+"Melanistic",
+"Leucistic",
+"Erythristic Golden",
+"Dilute Silver",
+"Piebald"
+],
+"go": []
+},
+{
+"sp": "North American Beaver",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Woodland Caribou",
+"aliases": [],
+"rare": [
+"Piebald",
+"Albino",
+"Melanistic",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Manitoban Elk",
+"aliases": [],
+"rare": [
+"Piebald",
+"Albino",
+"Melanistic",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Wood Bison",
+"aliases": [],
+"rare": [
+"Dark Brown",
+"Piebald",
+"Albino",
+"Melanistic",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "European Badger",
+"aliases": [],
+"rare": [
+"Dilute",
+"Erythristic Red",
+"Albino",
+"Leucistic",
+"Melanistic",
+"Piebald"
+],
+"go": []
+},
+{
+"sp": "Eurasian Pine Marten",
+"aliases": [],
+"rare": [
+"Melanistic",
+"Tawny",
+"Albino",
+"Leucistic",
+"Piebald"
+],
+"go": []
+},
+{
+"sp": "American Mink",
+"aliases": [],
+"rare": [
+"Black",
+"Albino",
+"Leucistic",
+"Melanistic",
+"Piebald",
+"Silver"
+],
+"go": []
+},
+{
+"sp": "Mountain Hare",
+"aliases": [],
+"rare": [
+"Albino",
+"White",
+"Molting"
+],
+"go": []
+},
+{
+"sp": "Eurasian Woodcock",
+"aliases": [],
+"rare": [
+"Dark Brown",
+"Leucistic",
+"Albino",
+"Melanistic"
+],
+"go": []
+},
+{
+"sp": "Red Grouse",
+"aliases": [],
+"rare": [
+"Albino",
+"Melanistic",
+"Leucistic",
+"Piebald"
+],
+"go": []
+},
+{
+"sp": "Taruca",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Erythristic",
+"Albino"
+],
+"go": [
+"Cirrus",
+"Eclipse",
+"Saffronglow",
+"Starthistle",
+"Stormcloak"
+]
+},
+{
+"sp": "Jaguar",
+"aliases": [],
+"rare": [
+"Pseudo Melan",
+"Piebald",
+"Leucistic",
+"Albino"
+],
+"go": [
+"Giltdusk",
+"Ivorybark",
+"Porcelain",
+"Rosewash",
+"Tapestry",
+"Umbrafade",
+"Vellum"
+]
+},
+{
+"sp": "Ocelot",
+"aliases": [],
+"rare": [
+"Pseudo Melan",
+"Piebald",
+"Melanistic Char",
+"Melanistic",
+"Leucistic",
+"Erythristic Red",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Spectacled Bear",
+"aliases": [],
+"rare": [
+"No Markings",
+"Blond Faced",
+"Piebald",
+"Melanistic",
+"Leucistic",
+"Erythristic Red",
+"Erythristic",
+"Isabelline",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "South American Tapir",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Erythristic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Capybara",
+"aliases": [],
+"rare": [
+"Piebald",
+"Albino",
+"Melanistic",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Western Mountain Coati",
+"aliases": [],
+"rare": [
+"Piebald",
+"Albino",
+"Melanistic",
+"Leucistic"
+],
+"go": []
+},
+{
+"sp": "Greater Grison",
+"aliases": [],
+"rare": [
+"Piebald",
+"Melanistic",
+"Albino",
+"Leucistic",
+"Erythristic Chocolate"
+],
+"go": []
+},
+{
+"sp": "Black Caiman",
+"aliases": [],
+"rare": [
+"Piebald",
+"Leucistic",
+"Melanistic",
+"Albino"
+],
+"go": []
+},
+{
+"sp": "Vicuna",
+"aliases": [
+"Vicuna"
+],
+"rare": [],
+"go": []
+},
+{
+"sp": "Scimitar Horned Oryx",
+"aliases": [
+"Scimitar-Horned Oryx",
+"Oryx"
+],
+"rare": [],
+"go": []
+},
+{
+"sp": "P\u00e8re David's Deer",
+"aliases": [
+"Pere David's Deer"
+],
+"rare": [],
+"go": []
+},
+{
+"sp": "Ankole-Watusi",
+"aliases": [
+"Ankole Watusi",
+"Watusi"
+],
+"rare": [],
+"go": []
+},
+{
+"sp": "Desert Bighorn Sheep",
+"aliases": [],
+"rare": [],
+"go": []
+}
+]

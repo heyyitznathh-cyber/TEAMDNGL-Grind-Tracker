@@ -1,0 +1,20 @@
+name: Scan COTW wiki pictures
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['tools/**']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4
+      - run: python3 tools/wiki_scan.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add wiki-raw.json
+          git commit -m "Wiki picture scan" || true
+          git push
