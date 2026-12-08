@@ -225,7 +225,7 @@ main.nl .discord{grid-area:disc}
     <p class="muted">Design your overlay and get your link for TikTok LIVE Studio.</p>
     <button class="pri" id="ovSetup" type="button">Set up overlay</button>
     <h2 style="margin-top:16px">Your data</h2>
-    <p class="muted">Counts save in this browser. Back them up now and then.</p>
+    <p class="muted">Your grinds save in this browser and to the cloud, so they follow you to any device. <span id="cloudStat"></span></p>
     <div class="row">
       <button id="expBtn">Export backup</button>
       <label class="row" style="cursor:pointer"><span class="row" style="border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600">Import backup</span><input type="file" id="impIn" accept=".json,application/json" hidden></label>
@@ -504,7 +504,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-1140';
+const VER='2026-12-08-1200';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -724,7 +724,24 @@ function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e
   if(S.rareWords==='Albino, Melanistic, Leucistic, Piebald, Dilute, Spotted, Mottled')S.rareWords='Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled';if(!S.furs||typeof S.furs!=='object')S.furs={};}
 const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');if(!OVMODE_EARLY)publishLive();}
+function save(){S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');if(!OVMODE_EARLY){publishLive();if(window.__cloudSave)window.__cloudSave();}}
+/* ---- cloud save: the login code sends your grinds to the cloud and brings them back on any device or new address ---- */
+const DEVICE_KEYS=['area','tpl','session','syncedAt'];
+const forget=ids=>{S.gone=[...new Set([...(S.gone||[]),...ids])].slice(-5000);};
+window.DNGL={
+  payload(){const o={};for(const k in S)if(!DEVICE_KEYS.includes(k))o[k]=S[k];return o;},
+  merge(c){if(!c||typeof c!=='object')return;
+    const fresh=!S.syncedAt&&!S.events.length;
+    if(fresh){const keep={};for(const k of DEVICE_KEYS)if(k in S)keep[k]=S[k];S=Object.assign({},DEF,c,keep);}
+    else{const gone=new Set([...(S.gone||[]),...(c.gone||[])]);
+      const ev=new Map();for(const e of [...(c.events||[]),...S.events])if(e&&e.id&&!gone.has(e.id))ev.set(e.id,e);
+      const gr=new Map();for(const g of [...(c.grinds||[]),...S.grinds])if(g&&g.id&&!gone.has(g.id)){const o=gr.get(g.id);if(!o||(g.t||0)>=(o.t||0))gr.set(g.id,g);}
+      const newer=(c.savedAt||0)>(S.savedAt||0),base=newer?Object.assign({},S,c):Object.assign({},c,S);
+      for(const k of DEVICE_KEYS)if(k in S)base[k]=S[k];
+      base.events=[...ev.values()].sort((a,b)=>a.t-b.t);base.grinds=[...gr.values()];base.gone=[...gone].slice(-5000);S=base;}
+    S.syncedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    load();try{fillMaps();fillGrinds();render();}catch(e){}if(bc)bc.postMessage('u');publishLive(true);}
+};
 const OVMODE_EARLY=new URLSearchParams(location.search).has('overlay');
 function liveTopic(){if(!S.live){S.live='dngl'+Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}return S.live;}
 let pubT=null,lastPub='';
@@ -885,7 +902,7 @@ $('grindNew').onclick=openPicker;$('grindPick').onclick=openPicker;
 $('grindRen').onclick=()=>{const g=curGrind();const n=prompt('Rename this grind:',g.name);if(n&&n.trim()){g.name=n.trim().slice(0,60);save();fillGrinds();render();}};
 $('grindDel').onclick=()=>{const g=curGrind(),n=S.events.filter(e=>e.g===g.id).length;
   if(!confirm(`Delete "${g.name}" and its ${n} harvests? This can't be undone.`))return;
-  S.events=S.events.filter(e=>e.g!==g.id);S.grinds=S.grinds.filter(x=>x.id!==g.id);
+  forget([g.id,...S.events.filter(e=>e.g===g.id).map(e=>e.id)]);S.events=S.events.filter(e=>e.g!==g.id);S.grinds=S.grinds.filter(x=>x.id!==g.id);
   if(!S.grinds.length)S.grinds.push({id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()});
   useGrind(S.grinds[0].id);};
 $('gList').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;useGrind(b.dataset.g);$('gDlg').close();};
@@ -902,7 +919,7 @@ $('mapSel').onchange=e=>{S.map=e.target.value;const l=[...(MAPS[S.map]||[])].sor
 $('spIn').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=S.species;return}S.species=v;if(!(MAPS[S.map]||[]).includes(v)){S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),v])];}save();fillSp();render();};
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{S.scope=b.dataset.scope;save();render();});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addEvent(b.dataset.add,false,false));
-$('undoBtn').onclick=()=>{if(S.events.length){S.events.pop();save();render();}};
+$('undoBtn').onclick=()=>{if(S.events.length){forget([S.events.pop().id]);save();render();}};
 $('autoChk').onchange=e=>{S.auto=e.target.checked;save();};
 $('bgSel').onchange=e=>{S.ov.bg=e.target.value;save();};
 $('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
@@ -1568,7 +1585,23 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   const show=v=>{const start=v==='start';document.querySelector('#gate .gtabs').hidden=!start;if(start)tab(g('tabReq').classList.contains('on')?'req':'in');else{g('gIn').hidden=true;g('gReq').hidden=true;}
     g('gSent').hidden=true;g('gWait').hidden=v!=='wait';gate.hidden=false;document.body.classList.add('locked');hidePick();};
   let timer=0;
-  const open=()=>{clearTimeout(timer);gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}};
+  const open=()=>{clearTimeout(timer);gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}cloudStart();};
+  /* cloud save: pull on login and when you come back to the tab, push a few seconds after any change */
+  let cloudOn=false,pushT=0,lastPull=0,pushing=false;const cs=t=>{const el=g('cloudStat');if(el)el.textContent=t;};
+  const me=()=>{try{return localStorage.getItem(LS)||'';}catch(e){return '';}};
+  async function cloudPull(){const email=me();if(!email||!window.DNGL)return;lastPull=Date.now();
+    const {data,error}=await sb.rpc('load_grind',{p_email:email});
+    if(error){cs('Cloud save is not set up yet.');return;}
+    if(data&&data.data)window.DNGL.merge(data.data);else cloudPush(true);
+    cs('Cloud save on ✓');}
+  async function cloudPush(now){clearTimeout(pushT);pushT=setTimeout(async()=>{const email=me();if(!email||!window.DNGL)return;
+    /* combine with what's already in the cloud first, so two devices never overwrite each other */
+    const cur=await sb.rpc('load_grind',{p_email:email});if(!cur.error&&cur.data&&cur.data.data){pushing=true;window.DNGL.merge(cur.data.data);pushing=false;}
+    const {error}=await sb.rpc('save_grind',{p_email:email,p_data:window.DNGL.payload()});
+    cs(error?'Cloud save failed, will try again.':'Saved to cloud ✓ '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+    if(error)pushT=setTimeout(()=>cloudPush(true),30000);},now?50:4000);}
+  function cloudStart(){if(cloudOn)return;cloudOn=true;window.__cloudSave=()=>{if(!pushing)cloudPush(false);};cloudPull().catch(()=>cs('Cloud save is offline.'));
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastPull>60000)cloudPull().catch(()=>{});else if(document.visibilityState==='hidden')cloudPush(true);});}
   const status=async email=>{const {data,error}=await sb.rpc('access_status',{p_email:email});if(error)throw error;return data;};
   /* email NOTIINATE about a new request */
   function notify(email,tag){if(!AUTH.notifyEmail)return;
