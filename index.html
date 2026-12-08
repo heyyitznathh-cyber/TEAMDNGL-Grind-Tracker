@@ -535,7 +535,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-links';
+const VER='2026-12-08-realtime';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -780,20 +780,35 @@ const OVMODE_EARLY=new URLSearchParams(location.search).has('overlay');
 function liveTopics(){const t=liveTopic();const a=[...new Set([t,...(S.lives||[])].filter(Boolean))].slice(0,4);return a;}
 function liveTopic(){if(!S.live){S.live='dngl'+Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}return S.live;}
 let pubT=null,lastPub='';
-let OVLOGO='',lastLogo='';
-function publishLogo(force){const v=S.ov&&S.ov.logo?String(S.ov.logoV||1):'none';if(!force&&v===lastLogo)return;
-  const lg=S.ov&&S.ov.logo||'';
-  /* sharper logos are bigger than one live message, so send them in parts */
+let OVLOGO='';
+/* Live overlay updates go through Supabase Realtime (fast, no daily cap). ntfy.sh is a slow backup:
+   it only allows 250 messages a day per connection, so it gets at most one update every 5 minutes. */
+let lastNtfy=0,ntfyT=null,ntfyBlock=0;
+const NTFY_GAP=5*60000;
+function logoNow(){return{v:S.ov&&S.ov.logo?String(S.ov.logoV||1):'none',logo:S.ov&&S.ov.logo||''};}
+function freshData(){return Object.assign(overlayData(),{ts:Date.now()});}
+function publishLogo(force){const {v,logo:lg}=logoNow();
+  if(window.__rtSend)window.__rtSend('logo',{v,logo:lg});
+  let rec={};try{rec=JSON.parse(localStorage.getItem('dngl-ntfy-logo')||'{}');}catch(e){}
+  const key=liveTopics().join(',');
+  if(rec.v===v&&rec.k===key&&Date.now()-(rec.at||0)<10*3600e3)return;
+  if(Date.now()<ntfyBlock)return;
   (async()=>{let ok=true;for(const t of liveTopics()){const url='https://ntfy.sh/'+t+'-logo';
-    if(lg.length<=3500){try{const r=await fetch(url,{method:'POST',body:JSON.stringify({v,logo:lg})});if(!r.ok)ok=false;}catch(e){ok=false;}continue;}
+    if(lg.length<=3500){try{const r=await fetch(url,{method:'POST',body:JSON.stringify({v,logo:lg})});if(!r.ok){ok=false;if(r.status===429)ntfyBlock=Date.now()+15*60000;}}catch(e){ok=false;}continue;}
     const n=Math.ceil(lg.length/3500);
-    for(let i=0;i<n;i++){try{const r=await fetch(url,{method:'POST',body:JSON.stringify({v,i,n,part:lg.slice(i*3500,(i+1)*3500)})});if(!r.ok)ok=false;}catch(e){ok=false;}await new Promise(r=>setTimeout(r,150));}}
-    if(ok)lastLogo=v;})();}
-function publishLive(force){if(force)publishLogo(true);clearTimeout(pubT);pubT=setTimeout(async()=>{
-  if(typeof overlayData!=='function')return;const body=JSON.stringify(overlayData());if(!force&&body===lastPub)return;
-  let ok=true,lim=false;for(const t of liveTopics()){try{const r=await fetch('https://ntfy.sh/'+t,{method:'POST',body});if(!r.ok){ok=false;if(r.status===429)lim=true;}}catch(e){ok=false;}}
-  if(ok)lastPub=body;else if(lim)setTimeout(()=>publishLive(true),11000);
-},force?100:1200);}
+    for(let i=0;i<n;i++){try{const r=await fetch(url,{method:'POST',body:JSON.stringify({v,i,n,part:lg.slice(i*3500,(i+1)*3500)})});if(!r.ok){ok=false;if(r.status===429){ntfyBlock=Date.now()+15*60000;break;}}}catch(e){ok=false;}await new Promise(r=>setTimeout(r,150));}}
+    if(ok)try{localStorage.setItem('dngl-ntfy-logo',JSON.stringify({v,k:key,at:Date.now()}));}catch(e){}})();}
+async function ntfySend(){lastNtfy=Date.now();if(Date.now()<ntfyBlock)return;const body=JSON.stringify(freshData());
+  for(const t of liveTopics()){try{const r=await fetch('https://ntfy.sh/'+t,{method:'POST',body});if(r.status===429){ntfyBlock=Date.now()+15*60000;break;}}catch(e){}}}
+function ntfySoon(force){const now=Date.now();if(now<ntfyBlock)return;
+  const wait=force&&now-lastNtfy>60000?0:Math.max(0,lastNtfy+NTFY_GAP-now);
+  if(ntfyT&&!force)return;clearTimeout(ntfyT);ntfyT=setTimeout(()=>{ntfyT=null;ntfySend();},wait);}
+function publishLive(force){clearTimeout(pubT);pubT=setTimeout(()=>{
+  if(typeof overlayData!=='function')return;const body=JSON.stringify(overlayData());if(!force&&body===lastPub)return;lastPub=body;
+  if(window.__rtSend)window.__rtSend('data',freshData());
+  ntfySoon(force);if(force)publishLogo(false);
+},force?100:300);}
+if(!OVMODE_EARLY)window.__dngl={topics:()=>liveTopics(),fresh:()=>freshData(),logo:()=>logoNow()};
 load();
 
 /* ---------- stats ---------- */
@@ -880,17 +895,20 @@ if(OVMODE){
   setInterval(fitOverlay,2000);
   if(LIVE){
     /* live link: counts arrive from the tracker through ntfy.sh, works in TikTok LIVE Studio */
-    let first=true;
+    let first=true,lastTs=0,gotLogo=false;
+    const recvData=d=>{if(!d||!d.st)return;if(d.ts&&d.ts<lastTs)return;if(d.ts)lastTs=d.ts;
+      if(first){lastSeen=d.last?d.last.id:'';first=false;}liveData=d;renderOverlay();};
+    const recvLogo=d=>{if(!d)return;gotLogo=true;OVLOGO=d.logo||'';renderOverlay.lastH='';if(liveData)renderOverlay();};
+    window.__dngl={live:LIVE,recvData,recvLogo,needLogo:()=>!gotLogo};
     const listen=()=>{const es=new EventSource(`https://ntfy.sh/${encodeURIComponent(LIVE)}/sse?since=latest`);
-      es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;const d=JSON.parse(m.message);
-        if(first){lastSeen=d.last?d.last.id:'';first=false;}liveData=d;renderOverlay();}catch(x){}};
+      es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;recvData(JSON.parse(m.message));}catch(x){}};
       es.onerror=()=>{if(es.readyState===2){setTimeout(listen,5000);}};};
     listen();
     const parts={};
     const listenLogo=()=>{const es=new EventSource(`https://ntfy.sh/${encodeURIComponent(LIVE)}-logo/sse?since=30m`);
       es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;const d=JSON.parse(m.message);
-        if(d.n){const P=parts[d.v]||(parts[d.v]={n:d.n,a:[]});P.a[d.i]=d.part;if(P.a.filter(x=>x!=null).length<P.n)return;OVLOGO=P.a.join('');}
-        else OVLOGO=d.logo||'';renderOverlay.lastH='';if(liveData)renderOverlay();}catch(x){}};
+        if(d.n){const P=parts[d.v]||(parts[d.v]={n:d.n,a:[]});P.a[d.i]=d.part;if(P.a.filter(x=>x!=null).length<P.n)return;recvLogo({logo:P.a.join('')});}
+        else recvLogo(d);}catch(x){}};
       es.onerror=()=>{if(es.readyState===2)setTimeout(listenLogo,5000);};};
     listenLogo();
   }else{
@@ -1835,6 +1853,27 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   addEventListener('appinstalled',()=>{if(b)b.hidden=true;});
   if(b)b.onclick=async()=>{if(ev){ev.prompt();const r=await ev.userChoice.catch(()=>null);ev=null;if(r&&r.outcome==='accepted')b.hidden=true;return;}d.showModal();};
   document.getElementById('installClose').onclick=()=>d.close();})();
+</script>
+<script>
+/* live overlay over Supabase Realtime broadcast: the tracker sends, the overlay link listens */
+(()=>{const D=window.__dngl;if(!D||!window.supabase)return;
+  let sb;try{sb=window.supabase.createClient('https://haixnzewjzxhinhxonkt.supabase.co','sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx',{auth:{persistSession:false,autoRefreshToken:false}});}catch(e){return;}
+  const send=(ch,event,payload)=>{try{const p=ch.send({type:'broadcast',event,payload});if(p&&p.catch)p.catch(()=>{});}catch(e){}};
+  if(D.live){
+    const ch=sb.channel('dngl-'+D.live,{config:{broadcast:{self:false}}});
+    const hello=()=>send(ch,'hello',{logo:D.needLogo()});
+    ch.on('broadcast',{event:'data'},m=>D.recvData(m.payload)).on('broadcast',{event:'logo'},m=>D.recvLogo(m.payload))
+      .subscribe(st=>{if(st==='SUBSCRIBED')hello();});
+    setInterval(hello,30000);
+  }else{
+    const chans={};
+    const ensure=()=>{for(const t of D.topics()){if(chans[t])continue;
+      const ch=sb.channel('dngl-'+t,{config:{broadcast:{self:false}}});
+      ch.on('broadcast',{event:'hello'},m=>{send(ch,'data',D.fresh());if(!m.payload||m.payload.logo!==false)send(ch,'logo',D.logo());}).subscribe();chans[t]=ch;}};
+    window.__rtSend=(event,payload)=>{ensure();for(const t in chans)send(chans[t],event,payload);};
+    ensure();setTimeout(()=>window.__rtSend('data',D.fresh()),1500);setInterval(()=>window.__rtSend('data',D.fresh()),60000);
+  }
+})();
 </script>
 </body>
 </html>
