@@ -130,7 +130,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <video id="vid" muted playsinline></video>
     <canvas id="ov"></canvas>
     <div class="live" aria-live="polite"><div class="ring"><i></i></div><div class="big" id="liveBig">NOW CAPTURING</div><div class="sub" id="liveSrc"></div><div class="lastk" id="liveLast"></div></div>
-    <div class="empty" id="empty"><p>Pick your capture card next to <b>Start capture</b>, then click <b>Start capture</b>.</p></div>
+    <div class="empty" id="empty"><p>Pick your capture card next to <b>Start capture</b>, then click <b>Start capture</b>.</p><p class="muted" style="font-size:13px">Playing on PC? Pick <b>PC: my game window</b> and choose the game when your browser asks. Run the game in <b>Borderless</b> or <b>Windowed</b> mode so the picture isn't black.</p></div>
   </div>
   <p class="muted" id="shotCap" style="margin:6px 0 0"></p>
   <div class="row" style="justify-content:space-between;margin-top:12px">
@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0600';
+const VER='2026-12-08-0610';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1228,7 +1228,8 @@ if(!OVMODE){
     const sel=$('srcSel');let devs=[];
     try{devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');}catch(e){}
     const want=S.src;
-    sel.innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+'<option value="find">Find my capture card…</option>';
+    const pc=navigator.mediaDevices.getDisplayMedia?'<option value="pc">PC: my game window</option>':'';
+    sel.innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+pc+'<option value="find">Find my capture card…</option>';
     sel.value=[...sel.options].some(o=>o.value===want)?want:sel.options[0].value;
   }
   $('srcSel').onchange=async e=>{
@@ -1245,7 +1246,11 @@ if(!OVMODE){
     if(stream){stopCap();return;}
     let src=$('srcSel').value;cardArea=null;lastBars=0;capInfo='';
     if(src==='find'){await $('srcSel').onchange({target:{value:'find'}});src=$('srcSel').value;if(src==='find'){alert('No capture card found. Check it is plugged in, then try again.');return;}}
-    try{
+    if(src==='pc'){
+      /* PC players: share the game window (or the whole screen) instead of a capture card */
+      try{stream=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
+      catch(e){if(e.name!=='NotAllowedError')alert('Could not share your screen. Try again and pick your game window (or Entire screen).');return;}
+    }else try{
       stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:false});
     }catch(e){
       alert(e.name==='NotReadableError'?'Your capture card is being used by another app. Close it there (or turn on sharing in your capture card software), then try again.'
