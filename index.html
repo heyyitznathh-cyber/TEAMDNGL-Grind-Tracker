@@ -383,7 +383,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
         <label class="row"><input type="checkbox" id="ovHead" style="min-height:0;width:20px;height:20px"> Show title</label>
       </div>
       <div class="ovopts">
-        <label class="row">Title <input type="text" id="ovTitle" maxlength="24" placeholder="#TEAMDNGL"></label>
+        <label class="row">Title <select id="ovTitleMode"><option value="team">#TEAMDNGL</option><option value="own">My own title</option></select></label><input type="text" id="ovTitle" maxlength="24" placeholder="Type your title" aria-label="Your own title">
         <label class="row">Title colour <input type="color" id="ovAcc" value="#ffb066"></label>
         <label class="row">Number colour <input type="color" id="ovNum" value="#ffffff"></label>
         <div class="ovlogo"><img id="ovLogoImg" alt="Your logo" src="logo.png"><label class="btn mini" style="cursor:pointer;padding:6px 10px;font-size:13px;min-height:0">Upload logo<input type="file" id="ovLogoIn" accept="image/*" hidden></label><button type="button" class="mini" id="ovLogoDef">Default</button><button type="button" class="mini" id="ovLogoOff">No logo</button><button type="button" class="mini" id="ovReset">Reset colours</button></div>
@@ -504,7 +504,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-1130';
+const VER='2026-12-08-1140';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -911,7 +911,11 @@ $('ovSize').value=S.ov.size||100;$('ovSizeV').textContent=(S.ov.size||100)+'%';$
 $('ovHead').checked=S.ov.head!==false;$('ovHead').onchange=e=>{S.ov.head=e.target.checked;save();};
 /* your own title, colours and logo */
 const ovLogoShow=()=>{$('ovLogoImg').src=S.ov.logoOff?'noimage.jpg':(S.ov.logo||'logo.png');$('ovLogoImg').style.opacity=S.ov.logoOff?.3:1;};
-$('ovTitle').value=S.ov.title||'';$('ovTitle').oninput=e=>{S.ov.title=e.target.value.slice(0,24);save();};
+const ovTitleShow=()=>{const own=S.ov.titleMode==='own';$('ovTitleMode').value=own?'own':'team';$('ovTitle').hidden=!own;};
+$('ovTitle').value=S.ov.ownTitle||S.ov.title||'';
+$('ovTitleMode').onchange=e=>{S.ov.titleMode=e.target.value;S.ov.title=S.ov.titleMode==='own'?($('ovTitle').value.slice(0,24)):'';ovTitleShow();save();if(S.ov.titleMode==='own')$('ovTitle').focus();};
+$('ovTitle').oninput=e=>{S.ov.ownTitle=e.target.value.slice(0,24);if(S.ov.titleMode==='own'){S.ov.title=S.ov.ownTitle;save();}};
+if(S.ov.title&&!S.ov.titleMode)S.ov.titleMode='own';ovTitleShow();
 $('ovAcc').value=S.ov.accent||'#ffb066';$('ovAcc').oninput=e=>{S.ov.accent=e.target.value;save();};
 $('ovNum').value=S.ov.numc||'#ffffff';$('ovNum').oninput=e=>{S.ov.numc=e.target.value;save();};
 $('ovReset').onclick=()=>{S.ov.accent='';S.ov.numc='';$('ovAcc').value='#ffb066';$('ovNum').value='#ffffff';save();};
