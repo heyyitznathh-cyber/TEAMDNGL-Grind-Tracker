@@ -276,6 +276,17 @@ body.ovmode #ovRoot{display:block;padding:14px}
 .ov.card .rows>*{border-top:.05em solid rgba(255,255,255,.08);display:flex;align-items:center}
 .ov.card .rows span{font-weight:600;padding-right:1.4em}.ov.card .rows b{justify-content:flex-end;min-width:2.2ch;font-size:1.1em;line-height:1.25}
 /* bar */
+.ov.clean{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.35em;font-family:"Barlow Condensed","Bebas Neue",Barlow,sans-serif}
+.ov.clean .tag{display:flex;align-items:center;gap:.4em;font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 2px 6px rgba(0,0,0,.9);padding-left:.9em}
+.ov.clean .tag img{width:1.3em;height:1.3em;border-radius:.25em}
+.ov.clean .row{display:flex;align-items:stretch}
+.ov.clean .st{display:flex;flex-direction:column;align-items:center;min-width:4.2em;padding:0 .9em;position:relative}
+.ov.clean .st+.st::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.28)}
+.ov.clean .st b{display:block;font-size:3.1em;line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 .5em rgba(0,0,0,.7)}
+.ov.clean .st span{font-size:.72em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.95);margin-top:.3em;white-space:nowrap}
+.ov.clean .st i{display:block;width:1.8em;height:.2em;border-radius:1em;margin-top:.4em;box-shadow:0 0 .5em currentColor}
+.ov.clean .st.k i{background:#fff;color:#fff}.ov.clean .st.r i{background:#d19bff;color:#d19bff}.ov.clean .st.s i{background:#ffa040;color:#ffa040}.ov.clean .st.d i{background:#7fd8ff;color:#7fd8ff}.ov.clean .st.g i{background:#ffd34d;color:#ffd34d}
+.ov.clean .st b.c-k,.ov.clean .st b.c-r,.ov.clean .st b.c-s,.ov.clean .st b.c-d,.ov.clean .st b.c-g{color:#fff}
 .ov.strip{display:inline-flex;align-items:stretch;background:rgba(12,10,8,.92);border:.1em solid var(--or);border-radius:.6em;overflow:hidden;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
 .ov.strip .tag{background:var(--or);color:#160a00;font-size:1.25em;padding:.45em .7em;display:flex;align-items:center}
 .ov.strip .it{display:flex;align-items:center;gap:.35em;padding:.45em .9em;font-size:1.25em;border-left:.06em solid rgba(255,255,255,.1)}
@@ -308,7 +319,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
     <h2 id="linkDlgT">Design your overlay</h2>
     <p class="muted" style="margin:0 0 12px">Pick how it looks. The preview updates as you go.</p>
       <div class="row">
-        <label class="row">Style <select id="ovStyle"><option value="card">Card</option><option value="bar">Slim bar</option><option value="tiles">Tiles</option><option value="min">Minimal</option></select></label>
+        <label class="row">Style <select id="ovStyle"><option value="clean">Clean</option><option value="card">Card</option><option value="bar">Slim bar</option><option value="tiles">Tiles</option><option value="min">Minimal</option></select></label>
         <label class="row">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
         <label class="row">Shows <select id="ovScope"><option value="session">Session</option><option value="species">This grind</option><option value="all">All time</option></select></label>
       </div>
@@ -431,7 +442,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0955';
+const VER='2026-12-08-1000';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -705,7 +716,8 @@ function renderOverlay(){
   const head=D.head;
   const num=(v,c)=>`<b class="c-${c}${ovPrev[c]!==undefined&&v>ovPrev[c]?' bump':''}">${v}</b>`;
   let h='';
-  if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
+  if(style==='clean')h=`<div class="ov clean">${head?'<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div>':''}<div class="row">${items.map(([l,v,c])=>`<div class="st ${c}">${num(v,c)}<span>${l}</span><i></i></div>`).join('')}</div></div>`;
+  else if(style==='bar')h=`<div class="ov strip">${head?'<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div>':''}${items.map(([l,v,c])=>`<div class="it"><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
   else if(style==='tiles')h=`<div class="ov tiles">${head?`<div class="head"><div class="tag"><img src="logo.png" alt="">#TEAMDNGL GRIND</div><div class="sub">${sub}</div></div>`:''}<div class="grid">${items.map(([l,v,c])=>`<div class="tl c-${c}">${num(v,c)}<span>${l}</span></div>`).join('')}</div></div>`;
   else if(style==='min')h=`<div class="ov min">${head?`<div class="tag"><img src="logo.png" alt="">#TEAMDNGL</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`${num(v,c)}<span>${l}</span>`).join('')}</div></div>`;
   else h=`<div class="ov card">${head?`<div class="tag"><img src="logo.png" alt="">#TEAMDNGL GRIND</div><div class="sub">${sub}</div>`:''}<div class="rows">${items.map(([l,v,c])=>`<span>${l}</span>${num(v,c)}`).join('')}</div></div>`;
@@ -826,7 +838,7 @@ $('ovStyle').value=S.ov.style||'card';$('ovStyle').onchange=e=>{S.ov.style=e.tar
 $('ovSize').value=S.ov.size||100;$('ovSizeV').textContent=(S.ov.size||100)+'%';$('ovSize').oninput=e=>{S.ov.size=+e.target.value;$('ovSizeV').textContent=S.ov.size+'%';save();};
 $('ovHead').checked=S.ov.head!==false;$('ovHead').onchange=e=>{S.ov.head=e.target.checked;save();};
 $('newSess').onclick=()=>{if(confirm('Start a new session? Session counts go back to 0. Your all-time counts are kept.')){S.session=uid();save();render();}};
-function ovDims(){const st=S.ov.style||'card',sz=(S.ov.size||100)/100,d={card:[360,380],bar:[900,140],tiles:[620,260],min:[320,330]}[st]||[380,360];return [Math.round(d[0]*sz),Math.round(d[1]*sz)];}
+function ovDims(){const st=S.ov.style||'card',sz=(S.ov.size||100)/100,d={clean:[720,150],card:[360,380],bar:[900,140],tiles:[620,260],min:[320,330]}[st]||[380,360];return [Math.round(d[0]*sz),Math.round(d[1]*sz)];}
 function openOverlay(){$('ovStep1').hidden=false;$('ovStep2').hidden=true;$('linkDlg').showModal();const f=$('ovPrev');try{f.contentWindow.location.reload();}catch(e){}}
 $('popBtn').onclick=openOverlay;$('ovSetup').onclick=openOverlay;
 $('ovGetLink').onclick=()=>{const [w,h]=ovDims();$('linkIn').value=`${location.origin}${location.pathname}?overlay&live=${liveTopic()}`;$('linkSize').textContent=`about ${w} × ${h}`;
