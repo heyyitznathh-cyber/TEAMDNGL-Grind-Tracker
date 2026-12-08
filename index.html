@@ -281,7 +281,7 @@ tr.gorow td:first-child{box-shadow:inset 3px 0 0 #ff3b30}.k-diamond{color:var(--
 
 <style>
 /* overlay mode */
-body.ovmode{background:transparent}
+html:has(body.ovmode),body.ovmode{background:transparent!important}
 body.ovmode>*:not(#ovRoot){display:none!important}
 #ovRoot{display:none}
 body.ovmode #ovRoot{display:block;padding:14px}
@@ -535,7 +535,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-crisp';
+const VER='2026-12-08-ovfix';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -826,7 +826,7 @@ function overlayData(){const sc=S.ov.scope,st=statsFor(sc),l=S.events[S.events.l
 let liveData=null;
 function renderOverlay(){
   let D;if(LIVE){if(!liveData)return;D=liveData;}else{load();D=overlayData();}
-  document.documentElement.style.background=D.bg;document.body.style.background=D.bg;
+  document.documentElement.style.setProperty('background',D.bg,'important');document.body.style.setProperty('background',D.bg,'important');
   const st=D.st,style=D.style;
   if(!LIVE)$('ovRoot').style.fontSize=(16*D.size/100)+'px';
   const items=[['Kills',st.h,'k'],['Rares',st.r,'r'],['Super rares',st.sr,'s'],['Diamonds',st.d,'d'],['Great Ones',st.g,'g']];
@@ -863,14 +863,15 @@ const LIVE=OVMODE&&new URLSearchParams(location.search).get('live');
 /* live link: draw the overlay at the full size of the Link source, so it stays sharp instead of being stretched */
 function fitOverlay(){if(!LIVE)return;const r=$('ovRoot'),el=$('ovMain')&&$('ovMain').firstElementChild;if(!el)return;
   r.style.fontSize='16px';const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
-  const k=Math.min((innerWidth-28)/w,(innerHeight-28)/h);r.style.fontSize=(16*Math.max(.25,Math.min(k,12))).toFixed(2)+'px';}
+  if(innerWidth<60||innerHeight<40)return;const k=Math.min((innerWidth-28)/w,(innerHeight-28)/h);r.style.fontSize=(16*Math.max(.25,Math.min(k,12))).toFixed(2)+'px';}
 if(OVMODE){addEventListener('resize',fitOverlay);if(document.fonts)document.fonts.ready.then(fitOverlay);}
 /* designer preview: pretend every number just went up by one, to show the animation */
 if(OVMODE)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.dnglDemo)return;
   for(const c in ovPrev)ovPrev[c]=Math.max(0,ovPrev[c]-1);if(!Object.keys(ovPrev).length)return;
   renderOverlay.lastH='';window.__demoBump=true;renderOverlay();window.__demoBump=false;});
 if(OVMODE){
-  document.body.classList.add('ovmode');document.title='Grind overlay';
+  document.body.classList.add('ovmode');document.title='Grind overlay';document.documentElement.style.background='transparent';
+  setInterval(fitOverlay,2000);
   if(LIVE){
     /* live link: counts arrive from the tracker through ntfy.sh, works in TikTok LIVE Studio */
     let first=true;
