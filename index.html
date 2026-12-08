@@ -491,7 +491,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-1100';
+const VER='2026-12-08-1110';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1225,8 +1225,9 @@ async function wikiFurPic(sp,fur,go){
   }catch(e){return '';}
 }
 let mockSeq=0;
-function pickFur(){const P=anState.P,w=anState.w||{};
-  if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'');else showAnPic('','');}
+/* the big picture is always the wiki picture of the animal you're grinding (never your last harvest) */
+function pickFur(){const w=anState.w||{},sp=anState.sp||S.species;
+  picsP.then(()=>{if((anState.sp||S.species)!==sp)return;const m=PICS&&PICS[sp]&&PICS[sp].main;showAnPic(m||w.img||'noimage.jpg','');});}
 const GO_SPECIES=['Whitetail Deer','Red Deer','Black Bear','Moose','Fallow Deer','Himalayan Tahr','Tahr','Red Fox','Ring-Necked Pheasant','Pheasant','Mule Deer','Wild Boar','Roe Deer','Taruca','Scimitar Horned Oryx','Gray Wolf','Grey Wolf','Jaguar'].map(nSp);
 const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBEAR:['Chestnut','Cream','Glacier','Spirit','Spotted'],MOOSE:['Ashen','Birch','Oak','Speckled','Spruce','Two Tones'],
   ROEDEER:['Kindledawn','Wildfire','Ghostveil','Moonmarked','Mistbound','Rustveil'],REDDEER:['Spotted'],
