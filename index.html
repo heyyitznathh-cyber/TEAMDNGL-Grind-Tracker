@@ -146,6 +146,12 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   </div>
   <div id="manualBox" hidden>
   <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the three markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Box the medal badge <b>and the medal name next to it</b> (like "GREAT ONE" or "DIAMOND") as the <b>Badge marker</b>, and the rare-fur label when one shows.</p>
+  <div class="row tplrow"><span class="muted">Quick setup: open a harvest screen, pick a template, drag the boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</span></div>
+  <div class="row">
+    <button id="preset-ps5" type="button">Template: PlayStation / Xbox</button>
+    <button id="preset-pc" type="button">Template: PC</button>
+    <button id="saveAll" class="pri" type="button" disabled>Save all boxes</button>
+  </div>
   <div class="row">
     <button data-save="marker">Save box: Harvest marker</button>
     <button data-save="badge">Save box: Badge marker</button>
@@ -406,7 +412,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0710';
+const VER='2026-12-08-0720';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -793,7 +799,10 @@ $('clearTpl').onclick=()=>{if(confirm('Clear all four saved boxes?')){S.tpl={};s
 
 /* ---------- capture + detection ---------- */
 const vid=$('vid'),ov=$('ov'),work=document.createElement('canvas'),wx=work.getContext('2d',{willReadFrequently:true});
-let stream=null,drag=null,box=null,scores={},loopT=null;
+let stream=null,drag=null,box=null,scores={},loopT=null,drafts=null,dmove=null;
+/* starting positions of the three boxes on a 16:9 harvest screen, measured from real harvest screens */
+const PRESETS={ps5:{marker:{x:.1,y:.812,w:.19,h:.03},badge:{x:.147,y:.686,w:.095,h:.03},rare:{x:.155,y:.296,w:.14,h:.028}},
+  pc:{marker:{x:.055,y:.848,w:.21,h:.03},badge:{x:.108,y:.708,w:.09,h:.03},rare:{x:.12,y:.275,w:.152,h:.028}}};
 function grab(r,w,h){
   const vw=vid.videoWidth,vh=vid.videoHeight;work.width=w;work.height=h;
   wx.drawImage(vid,r.x*vw,r.y*vh,r.w*vw,r.h*vh,0,0,w,h);
@@ -874,6 +883,8 @@ function drawOv(){
   if(OVMODE)return;const r=ov.getBoundingClientRect();ov.width=r.width;ov.height=r.height;const c=ov.getContext('2d');c.clearRect(0,0,ov.width,ov.height);
   c.lineWidth=2;c.font='13px Barlow, sans-serif';
   for(const k in S.tpl){const b=S.tpl[k].r;c.strokeStyle=TPL[k].c;c.strokeRect(b.x*ov.width,b.y*ov.height,b.w*ov.width,b.h*ov.height);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n,b.x*ov.width,Math.max(12,b.y*ov.height-4));}
+  if(drafts)for(const k in drafts){const b=drafts[k],X=b.x*ov.width,Y=b.y*ov.height,W=b.w*ov.width,H=b.h*ov.height;
+    c.strokeStyle=TPL[k].c;c.setLineDash([6,4]);c.strokeRect(X,Y,W,H);c.setLineDash([]);c.fillStyle=TPL[k].c;c.fillText(TPL[k].n+' (drag me)',X,Math.max(12,Y-4));c.fillRect(X+W-7,Y+H-7,12,12);}
   if(box){c.strokeStyle='#ff7a1a';c.setLineDash([6,4]);c.strokeRect(box.x*ov.width,box.y*ov.height,box.w*ov.width,box.h*ov.height);c.setLineDash([]);}
   if(false){const A=getArea();
 }
@@ -1279,13 +1290,25 @@ if(!OVMODE){
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
   };
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
-  ov.onpointerdown=e=>{if(!stream)return;drag=pos(e);ov.setPointerCapture(e.pointerId);};
-  ov.onpointermove=e=>{if(!drag)return;const p=pos(e);box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
-  ov.onpointerup=()=>{drag=null;};
+  /* template boxes: drag to move, drag the corner square to resize */
+  const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;$('saveAll').disabled=false;drawOv();};
+  $('preset-ps5').onclick=()=>usePreset('ps5');$('preset-pc').onclick=()=>usePreset('pc');
+  const hitDraft=p=>{if(!drafts)return null;const r=ov.getBoundingClientRect(),tx=10/r.width,ty=10/r.height;
+    for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(Math.abs(p.x-(b.x+b.w))<tx&&Math.abs(p.y-(b.y+b.h))<ty)return {k,t:'size'};}
+    for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y-ty&&p.y<=b.y+b.h)return {k,t:'move',dx:p.x-b.x,dy:p.y-b.y};}return null;};
+  ov.onpointerdown=e=>{if(!stream)return;const p=pos(e);ov.setPointerCapture(e.pointerId);dmove=hitDraft(p);if(!dmove)drag=p;};
+  ov.onpointermove=e=>{const p=pos(e);
+    if(dmove){const b=drafts[dmove.k];if(dmove.t==='move'){b.x=Math.min(1-b.w,Math.max(0,p.x-dmove.dx));b.y=Math.min(1-b.h,Math.max(0,p.y-dmove.dy));}else{b.w=Math.max(.01,Math.min(1-b.x,p.x-b.x));b.h=Math.max(.008,Math.min(1-b.y,p.y-b.y));}drawOv();return;}
+    if(!drag){const h=hitDraft(p);ov.style.cursor=h?(h.t==='size'?'nwse-resize':'move'):'crosshair';return;}
+    box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
+  ov.onpointerup=()=>{drag=null;dmove=null;};
+  $('saveAll').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!drafts)return;
+    for(const k in drafts)S.tpl[k]=makeTpl(drafts[k]);drafts=null;$('saveAll').disabled=true;save();drawOv();renderMeters();};
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
     if(!stream){alert('Start capture first.');return;}
-    if(!box||box.w<.005||box.h<.005){alert('Drag a box around it on the preview first.');return;}
-    S.tpl[b.dataset.save]=makeTpl(box);box=null;save();drawOv();renderMeters();
+    const k=b.dataset.save;if((!box||box.w<.005||box.h<.005)&&drafts&&drafts[k]){S.tpl[k]=makeTpl(drafts[k]);delete drafts[k];if(!Object.keys(drafts).length){drafts=null;$('saveAll').disabled=true;}save();drawOv();renderMeters();return;}
+    if(!box||box.w<.005||box.h<.005){alert('Drag a box around it on the preview first, or pick a template.');return;}
+    S.tpl[k]=makeTpl(box);box=null;save();drawOv();renderMeters();
   });
   new ResizeObserver(drawOv).observe($('stage'));
   if(bc)bc.onmessage=()=>{load();render();};
