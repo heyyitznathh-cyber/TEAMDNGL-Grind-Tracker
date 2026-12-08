@@ -406,12 +406,12 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0640';
+const VER='2026-12-08-0645';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
     const m=h.match(/const VER='([^']+)'/);
-    if(m&&m[1]!==VER&&new URLSearchParams(location.search).get('v')!==m[1])location.replace(location.pathname+'?v='+m[1]);
+    if(m&&m[1]!==VER&&new URLSearchParams(location.search).get('v')!==m[1])location.replace(location.pathname+'?v='+m[1]+location.hash);
   }).catch(()=>{});
 }
 const KEY='dngl-grind-v1';
