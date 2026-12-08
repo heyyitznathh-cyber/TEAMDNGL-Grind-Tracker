@@ -316,9 +316,9 @@ body.ovmode #ovRoot{display:block;padding:14px}
 /* bar */
 /* ---- clean family: every style floats over gameplay with white numbers and a coloured marker ---- */
 .ov.cbar,.ov.cgrid,.ov.cmin,.ov.cstack{font-family:"Barlow Condensed","Bebas Neue",Barlow,sans-serif;background:none;border:0;box-shadow:none}
-.ov.cbar b,.ov.cgrid b,.ov.cmin b,.ov.cstack b{color:#fff!important;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 .5em rgba(0,0,0,.7)}
-.ov.cbar span,.ov.cgrid span,.ov.cmin span,.ov.cstack span{font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.95);white-space:nowrap}
-.ov.cbar .tag,.ov.cgrid .tag,.ov.cmin .tag,.ov.cstack .tag{font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 2px 6px rgba(0,0,0,.9);gap:.4em}
+.ov.cbar b,.ov.cgrid b,.ov.cmin b,.ov.cstack b{color:#fff!important;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 .05em 0 rgba(0,0,0,.6),0 0 .25em rgba(0,0,0,.55)}
+.ov.cbar span,.ov.cgrid span,.ov.cmin span,.ov.cstack span{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .12em rgba(0,0,0,.75);white-space:nowrap}
+.ov.cbar .tag,.ov.cgrid .tag,.ov.cmin .tag,.ov.cstack .tag{font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.7);gap:.4em}
 .ov.cgrid .tag em,.ov.cstack .tag em{font-style:normal;color:rgba(255,255,255,.75);letter-spacing:.12em;font-weight:600;margin-left:.6em;font-size:.9em}
 .ov .k i{background:#fff;color:#fff}.ov .r i{background:#d19bff;color:#d19bff}.ov .s i{background:#ffa040;color:#ffa040}.ov .d i{background:#7fd8ff;color:#7fd8ff}.ov .g i{background:#ffd34d;color:#ffd34d}
 /* Slim bar: one line */
@@ -327,13 +327,13 @@ body.ovmode #ovRoot{display:block;padding:14px}
 .ov.cbar .it{display:flex;align-items:baseline;gap:.4em;padding:0 .9em;position:relative}
 .ov.cbar .it+.it::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(255,255,255,.28)}
 .ov.cbar .it i{width:.45em;height:.45em;border-radius:50%;align-self:center;box-shadow:0 0 .4em currentColor}
-.ov.cbar .it b{font-size:1.9em;line-height:1}.ov.cbar .it span{font-size:.72em}
+.ov.cbar .it b{font-size:1.9em;line-height:1}.ov.cbar .it span{font-size:.8em}
 /* Tiles: 3 + 2 grid */
 .ov.cgrid{display:inline-flex;flex-direction:column;gap:.5em}
 .ov.cgrid .grid{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;row-gap:.7em}
 .ov.cgrid .st{display:flex;flex-direction:column;align-items:center;min-width:5.2em;padding:0 .8em;position:relative}
 .ov.cgrid .st:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.28)}
-.ov.cgrid .st b{font-size:2.7em;line-height:1}.ov.cgrid .st span{font-size:.7em;margin-top:.3em}
+.ov.cgrid .st b{font-size:2.7em;line-height:1}.ov.cgrid .st span{font-size:.8em;margin-top:.3em}
 .ov.cgrid .st i{display:block;width:1.8em;height:.2em;border-radius:1em;margin-top:.4em;box-shadow:0 0 .5em currentColor}
 /* Card: a stacked list */
 .ov.cstack{display:inline-flex;flex-direction:column;min-width:14em}
@@ -347,16 +347,16 @@ body.ovmode #ovRoot{display:block;padding:14px}
 .ov.cmin .tag{grid-column:1/-1;margin-bottom:.25em;font-size:.75em}
 .ov.cmin .it{display:contents}
 .ov.cmin .it b{font-size:1.45em;line-height:1.15;text-align:left}
-.ov.cmin .it span{font-size:.68em;display:flex;align-items:center;gap:.45em}
+.ov.cmin .it span{font-size:.78em;display:flex;align-items:center;gap:.45em}
 .ov.cmin .it i{display:inline-block;width:.4em;height:.4em;border-radius:50%;box-shadow:0 0 .35em currentColor}
 .ov.clean{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.35em;font-family:"Barlow Condensed","Bebas Neue",Barlow,sans-serif}
-.ov.clean .tag{display:flex;align-items:center;gap:.4em;font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 2px 6px rgba(0,0,0,.9);padding-left:.9em}
+.ov.clean .tag{display:flex;align-items:center;gap:.4em;font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.7);padding-left:.9em}
 .ov.clean .tag img{width:1.3em;height:1.3em;border-radius:.25em}
 .ov.clean .row{display:flex;align-items:stretch}
 .ov.clean .st{display:flex;flex-direction:column;align-items:center;min-width:4.2em;padding:0 .9em;position:relative}
 .ov.clean .st+.st::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.28)}
-.ov.clean .st b{display:block;font-size:3.1em;line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 .5em rgba(0,0,0,.7)}
-.ov.clean .st span{font-size:.72em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.95);margin-top:.3em;white-space:nowrap}
+.ov.clean .st b{display:block;font-size:3.1em;line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 .05em 0 rgba(0,0,0,.6),0 0 .25em rgba(0,0,0,.55)}
+.ov.clean .st span{font-size:.8em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .12em rgba(0,0,0,.75);margin-top:.3em;white-space:nowrap}
 .ov.clean .st i{display:block;width:1.8em;height:.2em;border-radius:1em;margin-top:.4em;box-shadow:0 0 .5em currentColor}
 .ov.clean .st.k i{background:#fff;color:#fff}.ov.clean .st.r i{background:#d19bff;color:#d19bff}.ov.clean .st.s i{background:#ffa040;color:#ffa040}.ov.clean .st.d i{background:#7fd8ff;color:#7fd8ff}.ov.clean .st.g i{background:#ffd34d;color:#ffd34d}
 .ov.clean .st b.c-k,.ov.clean .st b.c-r,.ov.clean .st b.c-s,.ov.clean .st b.c-d,.ov.clean .st b.c-g{color:#fff}
@@ -535,7 +535,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-sharp';
+const VER='2026-12-08-crisp';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
