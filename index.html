@@ -156,6 +156,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted">Auto-read finds the harvest screen by itself and reads the medal, trophy rating, species, reserve and fur type. No setup needed: pick your capture card and it checks the card's picture size and aspect ratio by itself, including any black bars.</p>
     <div class="row">
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map</label>
+      <label class="row" title="Starts your capture card as soon as the tracker opens, so you can't forget"><input type="checkbox" id="autoStartChk" style="min-height:0;width:20px;height:20px"> Start capture when the tracker opens</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
   </div>
@@ -532,7 +533,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-pip';
+const VER='2026-12-08-autostart';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1524,6 +1525,7 @@ if(!OVMODE){
   $('anPic').addEventListener('click',()=>{if(cyc&&cyc.sp===anState.sp&&cyc.list.length>1){cyc.i=(cyc.i+1)%cyc.list.length;showCyc();}});
   $('anRare').onclick=tileTap;$('anGO').onclick=tileTap;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
+  $('autoStartChk').checked=!!S.autoStart;$('autoStartChk').onchange=e=>{S.autoStart=e.target.checked;save();if(S.autoStart&&$('srcSel').value==='pc')alert('Heads up: "PC: my game window" always needs you to click Start capture and pick the window. Your browser doesn\'t allow that to start by itself. It works automatically with a capture card.');};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));drawOv();};window.__applyPv=applyPv;
   setMode('auto');applyPv();
@@ -1536,15 +1538,17 @@ if(!OVMODE){
     const want=S.src;
     const pc=navigator.mediaDevices.getDisplayMedia?'<option value="pc">PC: my game window</option>':'';
     sel.innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+pc+'<option value="find">Find my capture card…</option>';
-    sel.value=[...sel.options].some(o=>o.value===want)?want:sel.options[0].value;
+    let pickV=[...sel.options].some(o=>o.value===want)?want:null;
+    if(!pickV&&S.srcLabel){const o=[...sel.options].find(o=>o.textContent===S.srcLabel);if(o){pickV=o.value;S.src=o.value;}}
+    sel.value=pickV||sel.options[0].value;
   }
   $('srcSel').onchange=async e=>{
     if(e.target.value==='find'){
       try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop());}
       catch(x){alert('Your browser blocked camera access. Click the camera icon in the address bar, allow it, then try again.');}
-      await listDevices();if($('srcSel').value!=='find'){S.src=$('srcSel').value;save();}return;
+      await listDevices();if($('srcSel').value!=='find'){S.src=$('srcSel').value;S.srcLabel=(($('srcSel').selectedOptions||[])[0]||{}).textContent||'';save();}return;
     }
-    S.src=e.target.value;save();
+    S.src=e.target.value;S.srcLabel=(($('srcSel').selectedOptions||[])[0]||{}).textContent||'';save();
   };
   if(navigator.mediaDevices){listDevices();navigator.mediaDevices.addEventListener?.('devicechange',listDevices);}
   function stopCap(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;capIC=null;if(capBmp&&capBmp.close)capBmp.close();capBmp=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
@@ -1568,6 +1572,17 @@ if(!OVMODE){
     listDevices();
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
   };
+  /* warn before closing while capturing: closing stops the counting and the overlay */
+  window.addEventListener('beforeunload',e=>{if(stream){e.preventDefault();e.returnValue='';}});
+  /* start capture by itself when the tracker opens (capture cards only; browsers need a click for screen sharing) */
+  (async()=>{if(!S.autoStart||!S.src||S.src==='pc'||S.src==='find')return;const was=S.src;
+    try{const pm=await navigator.permissions.query({name:'camera'});if(pm.state!=='granted')return;}catch(e){}
+    await new Promise(r=>setTimeout(r,1500));
+    for(let i=0;i<600&&document.body.classList.contains('locked');i++)await new Promise(r=>setTimeout(r,1000));
+    if(document.body.classList.contains('locked'))return;
+    try{await listDevices();}catch(e){}
+    const v=$('srcSel').value;if(!stream&&v&&v!=='pc'&&v!=='find'&&(v===was||v===S.src))$('capBtn').onclick();
+  })();
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
   /* template boxes: drag to move, drag the corner square to resize */
   const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;($('saveAll')||{}).disabled=false;window.__applyPv();};
