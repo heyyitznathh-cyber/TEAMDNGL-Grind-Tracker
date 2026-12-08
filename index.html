@@ -417,7 +417,8 @@ dialog h2{font-size:28px;margin-bottom:4px}
     <div class="row" style="margin:14px 0"><input id="linkIn" readonly style="flex:1 1 260px;font-size:14px"><button class="pri" id="linkCopy" type="button">Copy link</button></div>
     <ol style="margin:0 0 6px;padding-left:20px;line-height:1.7">
       <li>In TikTok LIVE Studio, click <b>Add source</b> and choose <b>Link</b>.</li>
-      <li>Paste the link and set the size to <b id="linkSize">about 360 × 380</b>.</li>
+      <li>Paste the link and set the size to <b id="linkSize">about 720 × 760</b>. The overlay fills whatever size you set, so bigger is sharper.</li>
+      <li>To make it smaller on stream, shrink it in your scene. Don't stretch a small one bigger, that makes it blurry.</li>
       <li>Place it where you want it on your stream.</li>
       <li>Keep this tracker open while you're live. It sends your counts to the overlay.</li>
     </ol>
@@ -534,7 +535,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-mini';
+const VER='2026-12-08-sharp';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -777,7 +778,12 @@ function liveTopic(){if(!S.live){S.live='dngl'+Array.from(crypto.getRandomValues
 let pubT=null,lastPub='';
 let OVLOGO='',lastLogo='';
 function publishLogo(force){const v=S.ov&&S.ov.logo?String(S.ov.logoV||1):'none';if(!force&&v===lastLogo)return;
-  fetch('https://ntfy.sh/'+liveTopic()+'-logo',{method:'POST',body:JSON.stringify({v,logo:S.ov&&S.ov.logo||''})}).then(r=>{if(r.ok)lastLogo=v;}).catch(()=>{});}
+  const lg=S.ov&&S.ov.logo||'',url='https://ntfy.sh/'+liveTopic()+'-logo';
+  if(lg.length<=3500){fetch(url,{method:'POST',body:JSON.stringify({v,logo:lg})}).then(r=>{if(r.ok)lastLogo=v;}).catch(()=>{});return;}
+  /* sharper logos are bigger than one live message, so send them in parts */
+  (async()=>{const n=Math.ceil(lg.length/3500);let ok=true;
+    for(let i=0;i<n;i++){try{const r=await fetch(url,{method:'POST',body:JSON.stringify({v,i,n,part:lg.slice(i*3500,(i+1)*3500)})});if(!r.ok)ok=false;}catch(e){ok=false;}await new Promise(r=>setTimeout(r,150));}
+    if(ok)lastLogo=v;})();}
 function publishLive(force){if(force)publishLogo(true);clearTimeout(pubT);pubT=setTimeout(async()=>{
   if(typeof overlayData!=='function')return;const body=JSON.stringify(overlayData());if(!force&&body===lastPub)return;
   try{const r=await fetch('https://ntfy.sh/'+liveTopic(),{method:'POST',body});if(r.ok)lastPub=body;else if(r.status===429)setTimeout(()=>publishLive(true),11000);}catch(e){}
@@ -822,7 +828,7 @@ function renderOverlay(){
   let D;if(LIVE){if(!liveData)return;D=liveData;}else{load();D=overlayData();}
   document.documentElement.style.background=D.bg;document.body.style.background=D.bg;
   const st=D.st,style=D.style;
-  $('ovRoot').style.fontSize=(16*D.size/100)+'px';
+  if(!LIVE)$('ovRoot').style.fontSize=(16*D.size/100)+'px';
   const items=[['Kills',st.h,'k'],['Rares',st.r,'r'],['Super rares',st.sr,'s'],['Diamonds',st.d,'d'],['Great Ones',st.g,'g']];
   const sub=esc(D.sub);
   const head=D.head;
@@ -838,7 +844,7 @@ function renderOverlay(){
   else if(style==='min')h=`<div class="ov cmin">${head?`<div class="tag">${lg?`<img src="${lg}" alt="">`:''}${ttl}</div>`:''}${items.map(([l,v,c])=>`<div class="it ${c}">${num(v,c)}<span><i></i>${l}</span></div>`).join('')}</div>`;
   else h=`<div class="ov cstack">${head?`<div class="tag">${lg?`<img src="${lg}" alt="">`:''}${ttl}<em>${sub}</em></div>`:''}${items.map(([l,v,c])=>`<div class="it ${c}"><i></i><span>${l}</span>${num(v,c)}</div>`).join('')}</div>`;
   if(!$('ovMain'))$('ovRoot').innerHTML='<div id="ovMain"></div><div id="ovFlash"></div>';
-  if(renderOverlay.lastH!==h){$('ovMain').innerHTML=h;renderOverlay.lastH=h;
+  if(renderOverlay.lastH!==h){$('ovMain').innerHTML=h;renderOverlay.lastH=h;fitOverlay();
     /* count-up: roll the number from the old value to the new one */
     $('ovMain').querySelectorAll('b[data-to]').forEach(b=>{const a=+b.dataset.from,z=+b.dataset.to,t0=performance.now(),T=Math.min(1400,400+(z-a)*120);
       const step=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);b.textContent=Math.round(a+(z-a)*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
@@ -854,6 +860,11 @@ function renderOverlay(){
   }
 }
 const LIVE=OVMODE&&new URLSearchParams(location.search).get('live');
+/* live link: draw the overlay at the full size of the Link source, so it stays sharp instead of being stretched */
+function fitOverlay(){if(!LIVE)return;const r=$('ovRoot'),el=$('ovMain')&&$('ovMain').firstElementChild;if(!el)return;
+  r.style.fontSize='16px';const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+  const k=Math.min((innerWidth-28)/w,(innerHeight-28)/h);r.style.fontSize=(16*Math.max(.25,Math.min(k,12))).toFixed(2)+'px';}
+if(OVMODE){addEventListener('resize',fitOverlay);if(document.fonts)document.fonts.ready.then(fitOverlay);}
 /* designer preview: pretend every number just went up by one, to show the animation */
 if(OVMODE)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.dnglDemo)return;
   for(const c in ovPrev)ovPrev[c]=Math.max(0,ovPrev[c]-1);if(!Object.keys(ovPrev).length)return;
@@ -868,8 +879,11 @@ if(OVMODE){
         if(first){lastSeen=d.last?d.last.id:'';first=false;}liveData=d;renderOverlay();}catch(x){}};
       es.onerror=()=>{if(es.readyState===2){setTimeout(listen,5000);}};};
     listen();
-    const listenLogo=()=>{const es=new EventSource(`https://ntfy.sh/${encodeURIComponent(LIVE)}-logo/sse?since=latest`);
-      es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;const d=JSON.parse(m.message);OVLOGO=d.logo||'';if(liveData)renderOverlay();}catch(x){}};
+    const parts={};
+    const listenLogo=()=>{const es=new EventSource(`https://ntfy.sh/${encodeURIComponent(LIVE)}-logo/sse?since=30m`);
+      es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;const d=JSON.parse(m.message);
+        if(d.n){const P=parts[d.v]||(parts[d.v]={n:d.n,a:[]});P.a[d.i]=d.part;if(P.a.filter(x=>x!=null).length<P.n)return;OVLOGO=P.a.join('');}
+        else OVLOGO=d.logo||'';renderOverlay.lastH='';if(liveData)renderOverlay();}catch(x){}};
       es.onerror=()=>{if(es.readyState===2)setTimeout(listenLogo,5000);};};
     listenLogo();
   }else{
@@ -1041,14 +1055,14 @@ $('ovLogoDef').onclick=()=>{S.ov.logo='';S.ov.logoOff=false;S.ov.logoV=Date.now(
 $('ovLogoOff').onclick=()=>{S.ov.logoOff=true;save();ovLogoShow();};
 $('ovLogoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{/* shrink it so it fits in the live link's small messages */
-    let out='';for(const [px,q] of [[128,.85],[96,.8],[80,.75],[64,.7],[48,.7]]){const k=px/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
-      c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/webp',q);if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/png');if(out.length<3600)break;}
-    URL.revokeObjectURL(u);if(out.length>=3600){alert('That logo is too detailed to send live. Try a simpler or smaller image.');return;}
+    let out='';for(const [px,q] of [[320,.9],[256,.88],[200,.85],[160,.82],[128,.8],[96,.8],[64,.7]]){const k=px/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/webp',q);if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/png');if(out.length<24000)break;}
+    URL.revokeObjectURL(u);if(out.length>=24000){alert('That logo is too detailed to send live. Try a simpler or smaller image.');return;}
     S.ov.logo=out;S.ov.logoOff=false;S.ov.logoV=Date.now();save();ovLogoShow();publishLogo(true);};
   im.onerror=()=>alert('Could not read that image.');im.src=u;};
 ovLogoShow();
 $('newSess').onclick=()=>{if(confirm('Start a new session? Session counts go back to 0. Your all-time counts are kept.')){S.session=uid();save();render();}};
-function ovDims(){const st=S.ov.style||'card',sz=(S.ov.size||100)/100,d={clean:[720,150],card:[340,300],bar:[1000,80],tiles:[480,230],min:[230,190]}[st]||[380,360];return [Math.round(d[0]*sz),Math.round(d[1]*sz)];}
+function ovDims(){const st=S.ov.style||'card',sz=(S.ov.size||100)/100,d={clean:[720,150],card:[340,300],bar:[1000,80],tiles:[480,230],min:[230,190]}[st]||[380,360];return [Math.round(d[0]*sz*2),Math.round(d[1]*sz*2)];}
 function openOverlay(){$('ovStep1').hidden=false;$('ovStep2').hidden=true;$('linkDlg').showModal();const f=$('ovPrev');try{f.contentWindow.location.reload();}catch(e){}}
 $('popBtn').onclick=openOverlay;$('ovSetup').onclick=openOverlay;
 $('ovGetLink').onclick=()=>{const [w,h]=ovDims();$('linkIn').value=`${location.origin}${location.pathname}?overlay&live=${liveTopic()}`;$('linkSize').textContent=`about ${w} × ${h}`;
