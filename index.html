@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0230';
+const VER='2026-12-08-0250';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -960,10 +960,11 @@ const wikiP={};
 function wikiInfoOnce(sp){return wikiP[sp]||(wikiP[sp]=wikiInfo(sp).then(w=>{if(!w)delete wikiP[sp];return w;}));}
 const DBG={};function dbg(sp,k,v){(DBG[sp]=DBG[sp]||{})[k]=v;if(anState&&anState.sp===sp&&$('anDbg'))$('anDbg').textContent=JSON.stringify(DBG[sp],null,1);}
 async function wikiInfo(sp){
-  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===4&&Date.now()-W[sp].t<7*864e5){dbg(sp,'galleryPics(saved)',(W[sp].gal||[]).length);dbg(sp,'galleryCaptions',(W[sp].gal||[]).slice(0,12).map(g=>`${g.go?'GO ':''}${g.sex||'?'} ${g.fur} v${g.v} ${g.side}`));return W[sp];}
+  const W=loadJ(WIKIKEY);if(W[sp]&&W[sp].v===5&&(wikiP[sp+'#title']=W[sp].title)&&Date.now()-W[sp].t<7*864e5){dbg(sp,'galleryPics(saved)',(W[sp].gal||[]).length);dbg(sp,'galleryCaptions',(W[sp].gal||[]).slice(0,12).map(g=>`${g.go?'GO ':''}${g.sex||'?'} ${g.fur} v${g.v} ${g.side}`));return W[sp];}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json&redirects=1';
   try{
     let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
+    for(const al of (WIKI_ALIAS[nSp(sp)]||[])){if(!r.error)break;r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(al.replace(/ /g,'_'))}`).then(x=>x.json());}
     if(r.error){const q=await fetch(`${api}&action=opensearch&limit=1&search=${encodeURIComponent(sp)}`).then(x=>x.json());if(q[1]&&q[1][0])r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(q[1][0])}`).then(x=>x.json());}
     if(!r.parse)return null;
     const doc=new DOMParser().parseFromString(r.parse.text['*'],'text/html'),box=doc.querySelector('.portable-infobox');
@@ -983,7 +984,7 @@ async function wikiInfo(sp){
     const gal=[];let sect='',sex='';
     doc.body.querySelectorAll('h2,h3,h4,img').forEach(el=>{
       if(/^H[234]$/.test(el.tagName)){const t=el.textContent.replace(/\s+/g,' ').trim();
-        if(el.tagName==='H2'){sect=/fur variant/i.test(t)?(/great one/i.test(t)?'go':'fur'):'';sex='';}
+        if(el.tagName==='H2'){sect=/great one/i.test(t)?'go':(/variant|plumage|^furs?$/i.test(t)&&!/rarity/i.test(t)?'fur':'');sex='';}
         else if(/great one/i.test(t))sect='go';else if(/^female/i.test(t))sex='F';else if(/^male/i.test(t))sex='M';return;}
       if(!sect||(box&&box.contains(el)))return;
       const item=el.closest('.wikia-gallery-item,.gallerybox,figure,li,.gallery-image-wrapper,div');
@@ -993,38 +994,45 @@ async function wikiInfo(sp){
       const u=srcOf(el);if(!u||!fur)return;
       gal.push({go:sect==='go'||/^fabled/i.test(fur),sex,fur,v:m&&m[2]?+m[2]:1,side:m?m[3].toLowerCase():'right',u});});
     dbg(sp,'page',r.parse.title);dbg(sp,'galleryPics',gal.length);dbg(sp,'galleryCaptions',gal.slice(0,12).map(g=>`${g.go?'GO ':''}${g.sex||'?'} ${g.fur} v${g.v} ${g.side}`));dbg(sp,'imgsOnPage',doc.querySelectorAll('img').length);dbg(sp,'firstImgs',[...doc.querySelectorAll('img')].slice(0,6).map(i=>(i.getAttribute('data-image-name')||i.getAttribute('alt')||'')+' | '+(i.getAttribute('data-src')||i.getAttribute('src')||'').slice(0,90)));
-    const out={v:4,t:Date.now(),title:r.parse.title,rows,img,furs,gal};W[sp]=out;saveJ(WIKIKEY,W);return out;
+    wikiP[sp+'#title']=r.parse.title;const out={v:5,t:Date.now(),title:r.parse.title,rows,img,furs,gal};W[sp]=out;saveJ(WIKIKEY,W);return out;
   }catch(e){dbg(sp,'wikiError',String(e&&e.message||e));return null;}
 }
 let anSeq=0,anState={sp:'',P:{},w:null};
 function showAnPic(src,cap){if(!src){$('anPic').innerHTML='<span class="muted">No picture of this fur yet. Harvest one and yours will show here.</span>';$('anPicCap').textContent=cap||'';return;}
   $('anPic').innerHTML='';const im=new Image();im.alt=anState.sp;im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;im.onerror=()=>{$('anPic').innerHTML='<span class="muted">Picture could not be loaded</span>';};$('anPic').appendChild(im);$('anPicCap').textContent=cap||'';}
 /* ---------- fur pictures from the COTW wiki's file library ---------- */
-const WFKEY='dngl-wikifur4';try{['dngl-wikifur','dngl-wikifur2','dngl-wikifur3'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+const WFKEY='dngl-wikifur5';try{['dngl-wikifur','dngl-wikifur2','dngl-wikifur3','dngl-wikifur4'].forEach(k=>localStorage.removeItem(k));}catch(e){}
 const cmp=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
 /* every picture file the wiki has for an animal (file names can be "FallowDeerPiebald.png", "Fallow_Deer_Piebald.png", "Fallow deer piebald male.png"...) */
 const filesP={};
+/* other names the wiki uses for an animal (its page is "Tahr", not "Himalayan Tahr", and so on) */
+const WIKI_ALIAS={HIMALAYANTAHR:['Tahr'],TAHR:['Himalayan Tahr'],RINGNECKEDPHEASANT:['Pheasant','Ringed-Neck Pheasant'],GRAYWOLF:['Grey Wolf'],GREYWOLF:['Gray Wolf'],
+  WHITETAILDEER:['Whitetail'],SCIMITARHORNEDOXYX:['Oryx'],SCIMITARHORNEDORYX:['Scimitar-Horned Oryx','Oryx'],PEREDAVIDSDEER:["Pere David's Deer"],ANKOLEWATUSI:['Ankole Watusi','Watusi'],
+  VICUNA:['Vicuna'],EURASIANLYNX:['Lynx'],ROCKYMOUNTAINELK:['Elk'],ROOSEVELTELK:['Elk'],AMERICANALLIGATOR:['Alligator'],SALTWATERCROCODILE:['Crocodile']};
+function spNames(sp){const w=wikiP[sp+'#title'];return [...new Set([sp,...(WIKI_ALIAS[nSp(sp)]||[]),...(w?[w]:[])])];}
 function wikiSpeciesFiles(sp){
   if(filesP[sp])return filesP[sp];
   return filesP[sp]=(async()=>{
-    const key='FILES|'+nSp(sp),C=loadJ(WFKEY);if(C[key]&&Date.now()-C[key].t<7*864e5){dbg(sp,'libraryFiles(saved)',C[key].u.length);dbg(sp,'libraryNames',C[key].u.slice(0,15).map(o=>o.n));return C[key].u;}
-    const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json',w=sp.split(' '),spc=cmp(sp);
-    const prefixes=[...new Set([w.join('_'),w.join(''),w[0]+(w.length>1?'_'+w.slice(1).join('_').toLowerCase():''),w[0]+(w.length>1?w.slice(1).join('').toLowerCase():'')])];
+    const key='FILES|'+nSp(sp),C=loadJ(WFKEY);if(C[key]&&C[key].u.length&&Date.now()-C[key].t<7*864e5){dbg(sp,'libraryFiles(saved)',C[key].u.length);dbg(sp,'libraryNames',C[key].u.slice(0,15).map(o=>o.n));return C[key].u;}
+    await wikiInfoOnce(sp).catch(()=>null);
+    const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json';
     const out=[];let ok=false;
-    for(const pre of prefixes){
-      try{const r=await fetch(`${api}&action=query&list=allimages&aiprop=url|size&ailimit=500&aiprefix=${encodeURIComponent(pre)}`).then(x=>x.json());ok=true;
-        for(const im of (r.query&&r.query.allimages||[])){const n=cmp(im.name.replace(/\.(png|jpe?g|webp|gif)$/i,''));if(n.startsWith(spc)&&!out.some(o=>o.n===n))out.push({n,u:im.url,r:im.width&&im.height?im.width/im.height:1});}}catch(e){}
-    }
-    dbg(sp,'libraryFiles',out.length);dbg(sp,'libraryNames',out.slice(0,15).map(o=>o.n));dbg(sp,'libraryOK',ok);
-    if(ok){C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);}else delete filesP[sp];
+    for(const nm of spNames(sp)){const w=nm.replace(/['’]/g,'').split(/[\s-]+/).filter(Boolean),spc=cmp(nm);if(!w.length)continue;
+      const prefixes=[...new Set([w.join('_'),w.join(''),w[0]+(w.length>1?'_'+w.slice(1).join('_').toLowerCase():''),w[0]+(w.length>1?w.slice(1).join('').toLowerCase():''),w.join('_').toLowerCase().replace(/^./,c=>c.toUpperCase())])];
+      for(const pre of prefixes){
+        try{const r=await fetch(`${api}&action=query&list=allimages&aiprop=url|size&ailimit=500&aiprefix=${encodeURIComponent(pre)}`).then(x=>x.json());ok=true;
+          for(const im of (r.query&&r.query.allimages||[])){const n=cmp(im.name.replace(/\.(png|jpe?g|webp|gif)$/i,''));if(n.startsWith(spc)&&!out.some(o=>o.n===n))out.push({n,rest:n.slice(spc.length),u:im.url,r:im.width&&im.height?im.width/im.height:1});}}catch(e){}
+      }}
+    dbg(sp,'namesTried',spNames(sp));dbg(sp,'libraryFiles',out.length);dbg(sp,'libraryNames',out.slice(0,15).map(o=>o.n));dbg(sp,'libraryOK',ok);
+    if(ok&&out.length){C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);}else delete filesP[sp];
     return out;})();
 }
 const BADPIC=/ICON|SHOTSCHEME|SCHEME|MAP|TRACK|CALL|SOUND|LOGO|BADGE|LODGE|NEEDZONE|ZONE|DISTRIBUTION|SKULL|PELT/;
 async function pickFile(sp,fur,go){
   const files=await wikiSpeciesFiles(sp),fc=cmp(String(fur).replace(/^fabled\s+/i,'')),spc=cmp(sp);
-  let c=files.filter(f=>{const rest=f.n.slice(spc.length);return !BADPIC.test(rest)&&rest.includes(fc);});
-  if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test(f.n.slice(spc.length)));else c=c.filter(f=>!/GREATONE|FABLED/.test(f.n.slice(spc.length)));
-  const fem=f=>/FEMALE|DOE|HIND|COW|HEN|SOW|EWE|NANNY|VIXEN|JENNY|JILL/.test(f.n.slice(spc.length));
+  let c=files.filter(f=>{const rest=(f.rest!=null?f.rest:f.n.slice(spc.length));return !BADPIC.test(rest)&&rest.includes(fc);});
+  if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));else c=c.filter(f=>!/GREATONE|FABLED/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));
+  const fem=f=>/FEMALE|DOE|HIND|COW|HEN|SOW|EWE|NANNY|VIXEN|JENNY|JILL/.test((f.rest!=null?f.rest:f.n.slice(spc.length)));
   if(go)c=c.filter(f=>!fem(f));else if(c.some(f=>!fem(f)))c=c.filter(f=>!fem(f));
   c.sort((a,b)=>(b.r||1)-(a.r||1)||a.n.length-b.n.length);
   return c.map(x=>x.u);
@@ -1036,11 +1044,12 @@ async function wikiFurPic(sp,fur,go){
   const libs=await pickFile(sp,fur,go);if(libs.length){ALTS[key]=libs;const C2=loadJ(WFKEY);C2[key]={u:libs[0],alts:libs,t:Date.now()};saveJ(WFKEY,C2);return libs[0];}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json';
   const spW=nFur(sp).split(' ').filter(w=>w.length>2),fW=nFur(fur).split(' ').filter(w=>!(go&&w==='FABLED'));
+  const spWs=spNames(sp).map(x=>nFur(x).split(' ').filter(w=>w.length>2));
   const good=t=>{const n=nFur(t.replace(/^File:/i,'').replace(/\.(png|jpe?g|webp|gif)$/i,''));const words=n.split(' ');
-    return spW.every(w=>n.includes(w))&&fW.every(w=>words.includes(w))&&!/ICON|MAP|LOGO|BADGE|TROPHY|LODGE/.test(n);};
+    return spWs.some(ws=>ws.length&&ws.every(w=>n.includes(w)))&&fW.every(w=>words.includes(w))&&!/ICON|MAP|LOGO|BADGE|TROPHY|LODGE/.test(n);};
   try{
     let titles=[];
-    const fq=String(fur).replace(/^fabled\s+/i,'');for(const q of (go?[`${sp} great one ${fq}`,`${sp} fabled ${fq}`,`${sp} ${fq}`]:[`${sp} ${fur}`,`${sp.split(' ').slice(-2).join(' ')} ${fur}`])){
+    const fq=String(fur).replace(/^fabled\s+/i,'');for(const q of spNames(sp).flatMap(nm=>go?[`${nm} fabled ${fq}`,`${nm} great one ${fq}`]:[`${nm} ${fur}`])){
       const r=await fetch(`${api}&action=query&list=search&srnamespace=6&srlimit=20&srsearch=${encodeURIComponent(q)}`).then(x=>x.json());
       titles=(r.query&&r.query.search||[]).map(x=>x.title).filter(good);if(titles.length)break;}
     let u='';
@@ -1069,14 +1078,14 @@ const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBE
   JAGUAR:['Giltdusk','Ivorybark','Porcelain','Rosewash','Tapestry','Umbrafade','Vellum']};
 async function wikiGOFind(sp){
   const key=nSp(sp)+'|GOLIST',C=loadJ(WFKEY);if(C[key]&&C[key].u&&C[key].u.length&&Date.now()-C[key].t<14*864e5)return C[key].u;
-  {const spc=cmp(sp),files=(await wikiSpeciesFiles(sp)).filter(f=>/GREATONE|FABLED/.test(f.n.slice(spc.length))&&!BADPIC.test(f.n.slice(spc.length))&&!/FEMALE|DOE|HIND|COW|HEN|SOW|EWE/.test(f.n.slice(spc.length)));
-   if(files.length){const out=[];for(const f of files.slice(0,10)){let lab=f.n.slice(spc.length).replace(/GREATONE|FABLED|MALE|FEMALE/g,'');lab=lab?title(lab.replace(/([a-z])([A-Z])/g,'$1 $2')):'Great One';if(!out.some(o=>o[0]===lab))out.push([lab,f.u]);}
+  {const spc=cmp(sp),files=(await wikiSpeciesFiles(sp)).filter(f=>/GREATONE|FABLED/.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!BADPIC.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!/FEMALE|DOE|HIND|COW|HEN|SOW|EWE/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));
+   if(files.length){const out=[];for(const f of files.slice(0,10)){let lab=(f.rest!=null?f.rest:f.n.slice(spc.length)).replace(/GREATONE|FABLED|MALE|FEMALE/g,'');lab=lab?title(lab.replace(/([a-z])([A-Z])/g,'$1 $2')):'Great One';if(!out.some(o=>o[0]===lab))out.push([lab,f.u]);}
      C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);return out;}}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json',spW=nFur(sp).split(' ').filter(w=>w.length>2);
   try{const seen=new Map();
-    for(const q of [`${sp} great one`,`${sp} fabled`]){const r=await fetch(`${api}&action=query&list=search&srnamespace=6&srlimit=30&srsearch=${encodeURIComponent(q)}`).then(x=>x.json());
+    for(const q of spNames(sp).flatMap(nm=>[`${nm} great one`,`${nm} fabled`])){const r=await fetch(`${api}&action=query&list=search&srnamespace=6&srlimit=30&srsearch=${encodeURIComponent(q)}`).then(x=>x.json());
       for(const x of (r.query&&r.query.search||[])){const n=nFur(x.title.replace(/^File:/i,'').replace(/\.(png|jpe?g|webp|gif)$/i,''));
-        if(!spW.every(w=>n.includes(w))||!/GREAT ONE|FABLED|\bGO\b/.test(n)||/ICON|MAP|LOGO|BADGE|LODGE/.test(n))continue;
+        if(!spNames(sp).some(x=>{const ws=nFur(x).split(' ').filter(w=>w.length>2);return ws.length&&ws.every(w=>n.includes(w));})||!/GREAT ONE|FABLED|\bGO\b/.test(n)||/ICON|MAP|LOGO|BADGE|LODGE/.test(n))continue;
         let lab=n;for(const w of [...spW,'GREAT','ONE','FABLED','GO','MALE','FEMALE','COTW','THEHUNTER'])lab=lab.replace(new RegExp('\\b'+w+'\\b','g'),' ');lab=title(lab.replace(/\s+/g,' ').trim())||'Great One';
         if(!seen.has(lab))seen.set(lab,x.title);if(seen.size>=8)break;}}
     const out=[];for(const [lab,t] of seen){const r=await fetch(`${api}&action=query&prop=imageinfo&iiprop=url&iiurlwidth=900&titles=${encodeURIComponent(t)}`).then(x=>x.json());
