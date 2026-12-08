@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0440';
+const VER='2026-12-08-0500';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1268,6 +1268,76 @@ if(!OVMODE){
   });
   new ResizeObserver(drawOv).observe($('stage'));
   if(bc)bc.onmessage=()=>{load();render();};
+}
+}
+</script>
+
+<!-- ===== Login: people request access, you approve them in Supabase ===== -->
+<div id="gate" hidden>
+  <div class="gbox">
+    <img src="wordmark.png" alt="#TEAMDNGL Grind Tracker" class="glogo">
+    <div id="gReq">
+      <h2>Request access</h2>
+      <p class="muted">The Grind Tracker is invite only. Enter your email and gamer tag. Once NOTIINATE approves you, you can log in.</p>
+      <label>Email<input id="gEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Gamer tag<input id="gTag" type="text" maxlength="40" placeholder="Your PSN / Xbox / Steam name"></label>
+      <button class="btn pri" id="gSend" type="button">Send me a login link</button>
+      <p class="muted gsmall">Already approved? Just enter your email above and press the button to get a login link.</p>
+    </div>
+    <div id="gSent" hidden><h2>Check your email</h2><p class="muted">We sent a login link to <b id="gSentTo"></b>. Open it on this device to carry on.</p><button class="btn" id="gBack" type="button">Use a different email</button></div>
+    <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. You'll be able to use the tracker as soon as you're approved. Check back later.</p><button class="btn" id="gOut" type="button">Log out</button></div>
+    <p class="gmsg" id="gMsg"></p>
+    <p class="muted gpriv">We only keep your email and gamer tag, to log you in and approve your access. Nothing else. To have them deleted, ask in the Discord.</p>
+  </div>
+</div>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 30%,rgba(255,122,26,.18),transparent 60%),#0d0a08;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .gbox{width:min(440px,100%);background:#1a1512;border:1px solid rgba(255,122,26,.45);border-radius:16px;padding:26px;box-shadow:0 0 40px rgba(255,122,26,.15)}
+#gate .glogo{display:block;max-width:240px;margin:0 auto 14px}
+#gate label{display:block;margin:12px 0 0;font-size:14px;color:var(--dim)}
+#gate input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--ink);font-size:16px;box-sizing:border-box}
+#gate .btn{margin-top:16px;width:100%}
+#gate .gsmall{font-size:12px;margin-top:10px}#gate .gpriv{font-size:11px;opacity:.7;margin-top:16px}
+#gate .gmsg{color:var(--bad);min-height:1em;margin:10px 0 0;font-size:14px}
+body.locked{overflow:hidden}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+/* ---- fill these in from your Supabase project (Settings > API). Leave url empty to switch the login off. ---- */
+const AUTH={url:'',key:'',notifyEmail:''};
+const isOverlay=new URLSearchParams(location.search).has('overlay');
+if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
+  const sb=window.supabase.createClient(AUTH.url,AUTH.key,{auth:{persistSession:true,detectSessionInUrl:true}});
+  const g=id=>document.getElementById(id),gate=g('gate');
+  const show=v=>{['gReq','gSent','gWait'].forEach(x=>g(x).hidden=x!==v);gate.hidden=false;document.body.classList.add('locked');hidePick();};
+  /* the "Pick your grind" box opens at start-up; hide it behind the login and bring it back once they're in */
+  const pick=g('gDlg');let reopen=false;const hidePick=()=>{if(pick&&pick.open){pick.close();reopen=true;}};
+  const open=()=>{gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}};
+  const msg=t=>g('gMsg').textContent=t||'';
+  gate.hidden=false;document.body.classList.add('locked');hidePick();
+  async function check(){
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session){show('gReq');return;}
+    const u=session.user;let {data:p}=await sb.from('profiles').select('approved,gamer_tag').eq('id',u.id).maybeSingle();
+    if(!p){const tag=(localStorage.getItem('dngl-gate-tag')||'').slice(0,40);
+      const {error}=await sb.from('profiles').insert({id:u.id,email:u.email,gamer_tag:tag});
+      if(!error&&AUTH.notifyEmail){fetch('https://formsubmit.co/ajax/'+encodeURIComponent(AUTH.notifyEmail),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:'New #TEAMDNGL Grind Tracker access request',email:u.email,gamer_tag:tag||'(none)',approve_at:'Supabase > Table Editor > profiles > tick "approved"'})}).catch(()=>{});}
+      p={approved:false,gamer_tag:tag};}
+    if(p.approved){open();return;}
+    g('gWaitTag').textContent=p.gamer_tag||u.email;show('gWait');
+  }
+  g('gSend').onclick=async()=>{msg('');const email=g('gEmail').value.trim(),tag=g('gTag').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please enter a valid email.');return;}
+    try{localStorage.setItem('dngl-gate-tag',tag);}catch(e){}
+    g('gSend').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});g('gSend').disabled=false;
+    if(error){msg(error.message);return;}g('gSentTo').textContent=email;show('gSent');};
+  g('gBack').onclick=()=>show('gReq');
+  g('gOut').onclick=async()=>{await sb.auth.signOut();show('gReq');};
+  sb.auth.onAuthStateChange(()=>check());
+  check().catch(e=>{show('gReq');msg('Could not reach the login service. Try again in a moment.');});
 }
 }
 </script>
