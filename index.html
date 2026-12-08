@@ -145,20 +145,14 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
   </div>
   <div id="manualBox" hidden>
-  <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the three markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Box the medal badge <b>and the medal name next to it</b> (like "GREAT ONE" or "DIAMOND") as the <b>Badge marker</b>, and the rare-fur label when one shows.</p>
-  <div class="row tplrow"><span class="muted">Quick setup: open a harvest screen, pick a template, drag the boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</span></div>
+  <p class="muted">Backup setup: open a harvest screen in the game, pick your template, drag the three boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</p>
   <div class="row">
     <button id="preset-ps5" type="button">Template: PlayStation / Xbox</button>
     <button id="preset-pc" type="button">Template: PC</button>
     <button id="saveAll" class="pri" type="button" disabled>Save all boxes</button>
-  </div>
-  <div class="row">
-    <button data-save="marker">Save box: Harvest marker</button>
-    <button data-save="badge">Save box: Badge marker</button>
-    <button data-save="rare">Save box: Fur label</button>
+    <button id="clearTpl" type="button">Reset</button>
   </div>
   <div class="meters" id="meters"></div>
-  <div class="row" style="margin-top:12px"><button id="clearTpl">Clear setup</button></div>
   </div>
 </section>
 
@@ -374,6 +368,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 <div id="ovRoot"></div>
 <style id="theme">
 dialog#linkDlg{width:min(760px,95vw)}
+button:disabled{opacity:.45;cursor:not-allowed}
 .basegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.basegrid label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.basegrid input{width:100%;box-sizing:border-box}
 /* Theme from the #TEAMDNGL banner: sunset orange through smoke, pine treeline, brushed orange lettering */
 :root{--bg:#0d0a08;--panel:rgba(20,14,10,.84);--line:rgba(255,122,26,.22);--ink:#f6efe6;--dim:#bcae9e;--or:#ff7a1a;--or2:#ffa040}
@@ -426,7 +421,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0740';
+const VER='2026-12-08-0750';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -824,7 +819,7 @@ $('linkClose').onclick=()=>$('linkDlg').close();
 publishLive(true);setInterval(()=>publishLive(true),10*60*1000);
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
-$('clearTpl').onclick=()=>{if(confirm('Clear all four saved boxes?')){S.tpl={};save();drawOv();renderMeters();}};
+$('clearTpl').onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;$('saveAll').disabled=true;save();drawOv();renderMeters();};
 }
 
 /* ---------- capture + detection ---------- */
@@ -1326,10 +1321,10 @@ if(!OVMODE){
   const hitDraft=p=>{if(!drafts)return null;const r=ov.getBoundingClientRect(),tx=10/r.width,ty=10/r.height;
     for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(Math.abs(p.x-(b.x+b.w))<tx&&Math.abs(p.y-(b.y+b.h))<ty)return {k,t:'size'};}
     for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y-ty&&p.y<=b.y+b.h)return {k,t:'move',dx:p.x-b.x,dy:p.y-b.y};}return null;};
-  ov.onpointerdown=e=>{if(!stream)return;const p=pos(e);ov.setPointerCapture(e.pointerId);dmove=hitDraft(p);if(!dmove)drag=p;};
+  ov.onpointerdown=e=>{if(!stream)return;const p=pos(e);dmove=hitDraft(p);if(dmove)ov.setPointerCapture(e.pointerId);};
   ov.onpointermove=e=>{const p=pos(e);
     if(dmove){const b=drafts[dmove.k];if(dmove.t==='move'){b.x=Math.min(1-b.w,Math.max(0,p.x-dmove.dx));b.y=Math.min(1-b.h,Math.max(0,p.y-dmove.dy));}else{b.w=Math.max(.01,Math.min(1-b.x,p.x-b.x));b.h=Math.max(.008,Math.min(1-b.y,p.y-b.y));}drawOv();return;}
-    if(!drag){const h=hitDraft(p);ov.style.cursor=h?(h.t==='size'?'nwse-resize':'move'):'crosshair';return;}
+    if(!drag){const h=hitDraft(p);ov.style.cursor=h?(h.t==='size'?'nwse-resize':'move'):'default';return;}
     box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
   ov.onpointerup=()=>{drag=null;dmove=null;};
   $('saveAll').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!drafts)return;
