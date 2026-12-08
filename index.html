@@ -134,7 +134,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   </div>
   <p class="muted" id="shotCap" style="margin:6px 0 0"></p>
   <div class="row" style="justify-content:space-between;margin-top:12px">
-    <div class="seg" role="group" aria-label="Detection mode"><button data-mode="auto">Auto-read</button><button data-mode="manual">Manual boxes</button></div>
+    <span></span>
     <label class="row"><input type="checkbox" id="autoChk" style="min-height:0;width:20px;height:20px"> Auto-count harvests</label>
   </div>
   <div id="autoBox">
@@ -144,19 +144,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
   </div>
-  <div id="manualBox" hidden>
-  <p class="muted">Backup setup: open a harvest screen in the game, pick your template, drag the six boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</p>
-  <div class="row">
-    <button id="preset-ps5" type="button">Template: PlayStation / Xbox</button>
-    <button id="preset-pc" type="button">Template: PC</button>
-    <button id="saveAll" class="pri" type="button" disabled>Save all boxes</button>
-    <button id="editTpl" type="button">Move my boxes</button>
-    <button id="clearTpl" type="button">Reset</button>
-    <button id="guideBtn" type="button">Setup guide</button>
-  </div>
-  <div class="meters" id="meters"></div>
-  </div>
-</section>
+  </section>
 
 <style>
 .side,.leftcol{display:grid;gap:16px;align-content:start}
@@ -344,29 +332,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
     <div class="row" style="justify-content:space-between;margin-top:10px"><button id="ovBack" type="button">Back to design</button><button id="linkClose2" type="button">Done</button></div>
   </div>
 </dialog>
-<dialog id="guideDlg" aria-labelledby="guideT">
-  <h2 id="guideT">Manual boxes: setup guide</h2>
-  <p class="muted" style="margin:0 0 10px">Only needed if Auto-read keeps missing harvests. Takes about a minute.</p>
-  <div class="seg" role="group" aria-label="Platform"><button type="button" data-gp="ps5" aria-pressed="true">PlayStation / Xbox</button><button type="button" data-gp="pc" aria-pressed="false">PC</button></div>
-  <img id="guideImg" src="guide-ps5.jpg" alt="Where the three boxes go on the harvest screen" style="width:100%;border-radius:10px;margin:10px 0;border:1px solid var(--line)">
-  <ol class="guide">
-    <li><b>Start capture</b> and switch to <b>Manual boxes</b>.</li>
-    <li>In the game, harvest an animal and stay on the <b>harvest screen</b>, so it's showing on the tracker.</li>
-    <li>Press <b>Template: PlayStation / Xbox</b> or <b>Template: PC</b>. Six dashed boxes appear on the screen.</li>
-    <li>Drag each box so it sits like the picture above:
-      <ul><li><b style="color:#7fd8ff">1. Animal name</b>: around the big animal name at the top. Make it wide enough for long names like "Scimitar Horned Oryx". Only harvests of the animal you're grinding are counted.</li>
-      <li><b style="color:#d19bff">2. Fur label</b>: around the fur name on the <b>FUR TYPE</b> line. Leave room on the left for long names like "Erythristic Isabelline".</li>
-      <li><b style="color:#8cff8c">3. Level</b>: around the value on the <b>DIFFICULTY</b> line, e.g. "4 – EASY" or "10 – FABLED".</li>
-      <li><b style="color:#ffd34d">4. Badge marker</b>: around the medal name next to the badge (SILVER, DIAMOND, GREAT ONE…). Leave room for "GREAT ONE".</li>
-      <li><b style="color:#ff9db0">5. Score</b>: around the number on the <b>TROPHY RATING</b> line.</li>
-      <li><b>6. Harvest marker</b>: around the <b>XP · CASH · SESSION SCORE</b> row at the bottom. Just the words, not the numbers under them.</li></ul>
-      Drag the middle of a box to move it, and the little square on its corner to resize it.</li>
-    <li>Press <b>Save all boxes</b> while the harvest screen is still showing. The preview goes away and you get the same <b>NOW CAPTURING</b> screen as Auto-read. To adjust later, press <b>Move my boxes</b>. Only harvests of the animal you've picked in the Species box are counted.</li>
-    <li>Make sure <b>Auto-count harvests</b> is ticked. Each harvest is counted and the reader line shows what it saw, e.g. "counted Diamond: Fallow Deer, Piebald (rare), level 5 – Medium, rating 249.99". The harvest picture shows behind NOW CAPTURING, just like Auto-read.</li>
-  </ol>
-  <p class="muted" style="font-size:13px">Something wrong? Press <b>Reset</b> to clear everything and start again from step 3.</p>
-  <div class="row" style="justify-content:flex-end"><button type="button" id="guideClose" class="pri">Got it</button></div>
-</dialog>
+
 <dialog id="gDlg" aria-labelledby="gDlgT">
   <h2 id="gDlgT">Pick your grind</h2>
   <p class="muted" style="margin:0">Carry on where you left off, or start a new one.</p>
@@ -447,7 +413,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0850';
+const VER='2026-12-08-0900';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -854,9 +820,9 @@ $('linkClose').onclick=()=>$('linkDlg').close();
 publishLive(true);setInterval(()=>publishLive(true),10*60*1000);
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
-$('guideBtn').onclick=()=>$('guideDlg').showModal();$('guideClose').onclick=()=>$('guideDlg').close();
-document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('guideImg').src='guide-'+b.dataset.gp+'.jpg';});
-$('clearTpl').onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;$('saveAll').disabled=true;save();renderMeters();if(window.__applyPv)window.__applyPv();else drawOv();};
+($('guideBtn')||{}).onclick=()=>($('guideDlg')||{}).showModal();($('guideClose')||{}).onclick=()=>($('guideDlg')||{}).close();
+document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));($('guideImg')||{}).src='guide-'+b.dataset.gp+'.jpg';});
+($('clearTpl')||{}).onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;($('saveAll')||{}).disabled=true;save();renderMeters();if(window.__applyPv)window.__applyPv();else drawOv();};
 }
 
 /* ---------- capture + detection ---------- */
@@ -942,7 +908,7 @@ function setStatus(c,t){$('status').className='pill '+c;$('statusTxt').textConte
   $('liveSrc').textContent=stream?`Watching: ${($('srcSel').selectedOptions[0]||{}).textContent||'capture card'}${capInfo?' · '+capInfo:''}`:'';
   const l=S.events[S.events.length-1];$('liveLast').textContent=l?`Last: ${KIND[l.k]} · ${l.sp}${l.fur?' · '+l.fur:''}`:'';}
 function buildMeters(){
-  $('meters').innerHTML=Object.keys(TPL).map(k=>TPL[k].read?`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span><span class="muted" style="grid-column:2/-1" id="mr-${k}"></span></div>`:`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
+  ($('meters')||{}).innerHTML=Object.keys(TPL).map(k=>TPL[k].read?`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span><span class="muted" style="grid-column:2/-1" id="mr-${k}"></span></div>`:`<div class="meter" id="m-${k}"><span class="tpl"><i class="dot" style="background:${TPL[k].c}"></i>${TPL[k].n}</span>
     <div class="bar"><i></i><b style="left:${(S.thr[k]||.85)*100}%"></b></div><span class="pct"></span>
     <input class="thr" type="range" min="0.5" max="0.99" step="0.01" value="${S.thr[k]||.85}" data-thr="${k}" aria-label="${TPL[k].n} match needed"></div>`).join('');
   renderMeters();
@@ -1299,13 +1265,13 @@ async function autoLoop(){
       if(on){miss=0;if(!inHarvest){inHarvest=true;pending=grabFrame();showShot(pending.toDataURL('image/jpeg',.85),'Reading this harvest…');setStatus('hit','Harvest screen');if(S.auto)await readHarvest();else{takeShot('Harvest screen (auto-count is off)');$('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
-  }catch(e){$('readOut').textContent='Text reader could not start ('+e.message+'). Check your internet, or switch to Manual boxes.';return;}
+  }catch(e){$('readOut').textContent='Text reader could not start ('+e.message+'). Check your internet connection, then refresh the page.';return;}
   if(stream&&S.mode==='auto')autoT=setTimeout(autoLoop,500);
 }
 function isHarvestText(t){return [/TR[O0]PHY/,/RAT[I1L]NG/,/HARVEST/,/CHECK/,/SESSION/,/SCORE/,/CASH/].filter(r=>r.test(t)).length>=2;}
 function startAuto(){if(!autoT&&stream&&S.mode==='auto')autoT=setTimeout(autoLoop,50);}
 function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
-  $('autoBox').hidden=m!=='auto';$('manualBox').hidden=m==='auto';inHarvest=false;drawOv();startAuto();}
+  $('autoBox').hidden=m!=='auto';($('manualBox')||{}).hidden=m==='auto';inHarvest=false;drawOv();startAuto();}
 
 if(!OVMODE){
   buildMeters();
@@ -1322,9 +1288,9 @@ if(!OVMODE){
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));drawOv();};window.__applyPv=applyPv;
-  setMode(S.mode);applyPv();
+  setMode('auto');applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
-  $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
+  ($('meters')||{}).oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
   /* capture card picker */
   async function listDevices(){
     const sel=$('srcSel');let devs=[];
@@ -1366,9 +1332,9 @@ if(!OVMODE){
   };
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
   /* template boxes: drag to move, drag the corner square to resize */
-  const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;$('saveAll').disabled=false;window.__applyPv();};
-  $('editTpl').onclick=()=>{if(!Object.keys(S.tpl).length)return;drafts={};for(const k in S.tpl)drafts[k]={...S.tpl[k].r};$('saveAll').disabled=false;window.__applyPv();};
-  $('preset-ps5').onclick=()=>usePreset('ps5');$('preset-pc').onclick=()=>usePreset('pc');
+  const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;($('saveAll')||{}).disabled=false;window.__applyPv();};
+  ($('editTpl')||{}).onclick=()=>{if(!Object.keys(S.tpl).length)return;drafts={};for(const k in S.tpl)drafts[k]={...S.tpl[k].r};($('saveAll')||{}).disabled=false;window.__applyPv();};
+  ($('preset-ps5')||{}).onclick=()=>usePreset('ps5');($('preset-pc')||{}).onclick=()=>usePreset('pc');
   const hitDraft=p=>{if(!drafts)return null;const r=ov.getBoundingClientRect(),tx=10/r.width,ty=10/r.height;
     for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(Math.abs(p.x-(b.x+b.w))<tx&&Math.abs(p.y-(b.y+b.h))<ty)return {k,t:'size'};}
     for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y-ty&&p.y<=b.y+b.h)return {k,t:'move',dx:p.x-b.x,dy:p.y-b.y};}return null;};
@@ -1378,11 +1344,11 @@ if(!OVMODE){
     if(!drag){const h=hitDraft(p);ov.style.cursor=h?(h.t==='size'?'nwse-resize':'move'):'default';return;}
     box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
   ov.onpointerup=()=>{drag=null;dmove=null;};
-  $('saveAll').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!drafts)return;
-    for(const k in drafts)S.tpl[k]=makeTpl(drafts[k]);drafts=null;$('saveAll').disabled=true;save();renderMeters();window.__applyPv();};
+  ($('saveAll')||{}).onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!drafts)return;
+    for(const k in drafts)S.tpl[k]=makeTpl(drafts[k]);drafts=null;($('saveAll')||{}).disabled=true;save();renderMeters();window.__applyPv();};
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
     if(!stream){alert('Start capture first.');return;}
-    const k=b.dataset.save;if((!box||box.w<.005||box.h<.005)&&drafts&&drafts[k]){S.tpl[k]=makeTpl(drafts[k]);delete drafts[k];if(!Object.keys(drafts).length){drafts=null;$('saveAll').disabled=true;}save();drawOv();renderMeters();return;}
+    const k=b.dataset.save;if((!box||box.w<.005||box.h<.005)&&drafts&&drafts[k]){S.tpl[k]=makeTpl(drafts[k]);delete drafts[k];if(!Object.keys(drafts).length){drafts=null;($('saveAll')||{}).disabled=true;}save();drawOv();renderMeters();return;}
     if(!box||box.w<.005||box.h<.005){alert('Drag a box around it on the preview first, or pick a template.');return;}
     S.tpl[k]=makeTpl(box);box=null;save();drawOv();renderMeters();
   });
