@@ -2,7 +2,7 @@
 
 Auto kill tracker for theHunter: Call of the Wild. It counts your harvests, diamonds, Great Ones, rares and super rares, and shows them on a stream overlay.
 
-**Use it here:** https://heyyitznathh-cyber.github.io/TEAMDNGL-Grind-Tracker/
+**Use it here:** https://teamdngltracker.com
 
 ## What you need
 - A PC with Chrome or Edge
