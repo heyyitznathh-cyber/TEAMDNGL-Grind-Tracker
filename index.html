@@ -231,7 +231,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <div class="row" style="margin-bottom:12px"><button id="grindNew">New grind</button><button id="grindRen">Rename</button><button id="grindDel">Delete</button><button id="grindPick">All grinds</button></div>
     <div class="pick">
       <label>Map<select id="mapSel"></select></label>
-      <label>Species<input id="spIn" list="spList" autocomplete="off" placeholder="Type or pick"><datalist id="spList"></datalist></label>
+      <label>Species<select id="spIn" aria-label="Species"></select></label>
     </div>
   </section>
   <section class="panel" aria-label="Animal">
@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0645';
+const VER='2026-12-08-0700';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -706,9 +706,10 @@ if(OVMODE){
 /* ---------- tracker UI ---------- */
 function fillMaps(){$('mapSel').innerHTML=Object.keys(MAPS).map(m=>`<option${m===S.map?' selected':''}>${esc(m)}</option>`).join('');fillSp();}
 function fillSp(){
-  const own=[...(MAPS[S.map]||[]),...(S.custom[S.map]||[])];
-  const list=[...new Set([...own,...ALL])];
-  $('spList').innerHTML=list.map(s=>`<option value="${esc(s)}">`).join('');
+  /* only the animals on the chosen map (plus any the reader found there) */
+  const list=[...new Set([...(MAPS[S.map]||[]),...(S.custom[S.map]||[])])].sort((a,b)=>a.localeCompare(b));
+  if(S.species&&!list.includes(S.species))list.unshift(S.species);
+  $('spIn').innerHTML=list.map(s=>`<option${s===S.species?' selected':''}>${esc(s)}</option>`).join('');
   $('spIn').value=S.species;
 }
 let anLast='';
@@ -755,7 +756,7 @@ $('gList').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;useGrin
 $('gForm').onsubmit=e=>{e.preventDefault();newGrind($('gName').value.trim().slice(0,60));$('gDlg').close();};
 $('gClose').onclick=()=>$('gDlg').close();
 openPicker();
-$('mapSel').onchange=e=>{S.map=e.target.value;const l=MAPS[S.map]||[];if(l.length&&!l.includes(S.species)&&!(S.custom[S.map]||[]).includes(S.species))S.species=l[0];save();fillSp();render();};
+$('mapSel').onchange=e=>{S.map=e.target.value;const l=[...(MAPS[S.map]||[])].sort((a,b)=>a.localeCompare(b));if(l.length&&!l.includes(S.species)&&!(S.custom[S.map]||[]).includes(S.species))S.species=l[0];save();fillSp();render();};
 $('spIn').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=S.species;return}S.species=v;if(!(MAPS[S.map]||[]).includes(v)){S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),v])];}save();fillSp();render();};
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{S.scope=b.dataset.scope;save();render();});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addEvent(b.dataset.add,false,false));
