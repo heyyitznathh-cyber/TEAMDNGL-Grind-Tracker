@@ -142,7 +142,6 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
       <label class="row"><input type="checkbox" id="followChk" style="min-height:0;width:20px;height:20px"> Follow the game's map and species</label>
     </div>
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
-    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">What the reader saw last (for fixing problems)</summary><pre id="rawOut" class="muted" style="white-space:pre-wrap;font-size:13px;background:#141210;padding:10px;border-radius:8px;margin:6px 0 0">Nothing yet</pre></details>
   </div>
   <div id="manualBox" hidden>
   <p class="muted">Backup setup: open a harvest screen, drag a box on the preview, then save it as one of the three markers below. Box something that is always on the harvest screen as the <b>Harvest marker</b>. Box the medal badge <b>and the medal name next to it</b> (like "GREAT ONE" or "DIAMOND") as the <b>Badge marker</b>, and the rare-fur label when one shows.</p>
@@ -243,12 +242,12 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <dl class="aninfo" id="anInfo"></dl>
     <p class="muted" id="anRareFurs" style="margin:8px 0 0"></p>
     <p class="muted" id="anGOFurs" style="margin:4px 0 0" hidden></p>
-    <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px"></p>
-    <details style="margin-top:6px"><summary class="muted" style="cursor:pointer;font-size:12px">Picture finder details (for fixing problems)</summary><pre id="anDbg" class="muted" style="white-space:pre-wrap;font-size:11px;background:#141210;padding:8px;border-radius:8px;margin:6px 0 0;max-height:260px;overflow:auto">Nothing yet</pre></details>
+    <p class="muted" id="anSrc" style="margin:8px 0 0;font-size:12px" hidden></p>
   </section>
 
 </div>
 </main>
+<p class="muted" style="text-align:center;font-size:11px;opacity:.6;margin:4px 0 18px">Animal info and pictures: theHunter: COTW Wiki (CC BY-SA)</p>
 
 <style>
 .bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
@@ -406,7 +405,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0250';
+const VER='2026-12-08-0320';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -912,7 +911,7 @@ function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Ob
   return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
 /* read the whole left panel once and pick values by their labels, so small layout shifts don't matter */
-async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));const t=String(r.data.text||'').toUpperCase();$('rawOut').textContent=`Picture: ${vid.videoWidth}×${vid.videoHeight}${cardArea?' (inside black bars)':''}\n\n`+t;return t;}
+async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));const t=String(r.data.text||'').toUpperCase();($('rawOut')||{}).textContent=`Picture: ${vid.videoWidth}×${vid.videoHeight}${cardArea?' (inside black bars)':''}\n\n`+t;return t;}
 function parsePanel(txt){
   const L=txt.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>/[A-Z0-9]/.test(l));
   const get=re=>{for(const l of L){const m=l.match(re);if(m)return m;}return null;};
@@ -965,6 +964,7 @@ async function wikiInfo(sp){
   try{
     let r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(sp.replace(/ /g,'_'))}`).then(x=>x.json());
     for(const al of (WIKI_ALIAS[nSp(sp)]||[])){if(!r.error)break;r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(al.replace(/ /g,'_'))}`).then(x=>x.json());}
+    {const w=sp.replace(/['’]/g,'').split(/\s+/);for(let k=1;k<w.length&&r.error;k++){r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(w.slice(k).join('_'))}`).then(x=>x.json());}}
     if(r.error){const q=await fetch(`${api}&action=opensearch&limit=1&search=${encodeURIComponent(sp)}`).then(x=>x.json());if(q[1]&&q[1][0])r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(q[1][0])}`).then(x=>x.json());}
     if(!r.parse)return null;
     const doc=new DOMParser().parseFromString(r.parse.text['*'],'text/html'),box=doc.querySelector('.portable-infobox');
@@ -1030,9 +1030,11 @@ function wikiSpeciesFiles(sp){
 const BADPIC=/ICON|SHOTSCHEME|SCHEME|MAP|TRACK|CALL|SOUND|LOGO|BADGE|LODGE|NEEDZONE|ZONE|DISTRIBUTION|SKULL|PELT/;
 async function pickFile(sp,fur,go){
   const files=await wikiSpeciesFiles(sp),fc=cmp(String(fur).replace(/^fabled\s+/i,'')),spc=cmp(sp);
-  let c=files.filter(f=>{const rest=(f.rest!=null?f.rest:f.n.slice(spc.length));return !BADPIC.test(rest)&&rest.includes(fc);});
-  if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));else c=c.filter(f=>!/GREATONE|FABLED/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));
-  const fem=f=>/FEMALE|DOE|HIND|COW|HEN|SOW|EWE|NANNY|VIXEN|JENNY|JILL/.test((f.rest!=null?f.rest:f.n.slice(spc.length)));
+  /* look at the file name with the fur itself taken out, so furs like "Ashen" or "Skull" aren't mistaken for "hen" or a skull picture */
+  const other=f=>(f.rest!=null?f.rest:f.n.slice(spc.length)).replace(fc,'|');
+  let c=files.filter(f=>{const rest=(f.rest!=null?f.rest:f.n.slice(spc.length));return rest.includes(fc)&&!BADPIC.test(other(f));});
+  if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test(other(f)));else c=c.filter(f=>!/GREATONE|FABLED/.test(other(f)));
+  const fem=f=>/FEMALE|DOE|HIND|COW|HEN|SOW|EWE|NANNY|VIXEN|JENNY|JILL/.test(other(f));
   if(go)c=c.filter(f=>!fem(f));else if(c.some(f=>!fem(f)))c=c.filter(f=>!fem(f));
   c.sort((a,b)=>(b.r||1)-(a.r||1)||a.n.length-b.n.length);
   return c.map(x=>x.u);
@@ -1078,7 +1080,7 @@ const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBE
   JAGUAR:['Giltdusk','Ivorybark','Porcelain','Rosewash','Tapestry','Umbrafade','Vellum']};
 async function wikiGOFind(sp){
   const key=nSp(sp)+'|GOLIST',C=loadJ(WFKEY);if(C[key]&&C[key].u&&C[key].u.length&&Date.now()-C[key].t<14*864e5)return C[key].u;
-  {const spc=cmp(sp),files=(await wikiSpeciesFiles(sp)).filter(f=>/GREATONE|FABLED/.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!BADPIC.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!/FEMALE|DOE|HIND|COW|HEN|SOW|EWE/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));
+  {const spc=cmp(sp),files=(await wikiSpeciesFiles(sp)).filter(f=>/GREATONE|FABLED/.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!BADPIC.test((f.rest!=null?f.rest:f.n.slice(spc.length)))&&!/FEMALE|DOE|HIND|COW|SOW|EWE/.test((f.rest!=null?f.rest:f.n.slice(spc.length))));
    if(files.length){const out=[];for(const f of files.slice(0,10)){let lab=(f.rest!=null?f.rest:f.n.slice(spc.length)).replace(/GREATONE|FABLED|MALE|FEMALE/g,'');lab=lab?title(lab.replace(/([a-z])([A-Z])/g,'$1 $2')):'Great One';if(!out.some(o=>o[0]===lab))out.push([lab,f.u]);}
      C[key]={u:out,t:Date.now()};saveJ(WFKEY,C);return out;}}
   const api='https://thehuntercotw.fandom.com/api.php?origin=*&format=json',spW=nFur(sp).split(' ').filter(w=>w.length>2);
@@ -1145,12 +1147,12 @@ async function renderAnimal(){
   const rareL=RARE[nSp(sp)];$('anRareFurs').innerHTML=`<b style="color:var(--rare)">Rare furs:</b> ${esc(rareL?rareL.map(title).join(', '):'Albino, Melanistic, Leucistic, Piebald and other rare morphs')}`;
   renderRareGrid(sp,P,seq);renderGOGrid(sp,seq);
   pickFur();
-  $('anInfo').innerHTML='';$('anSrc').textContent='';
+  $('anInfo').innerHTML='';$('anSrc').textContent='';$('anSrc').hidden=true;
   const w=await wikiInfoOnce(sp);if(seq!==anSeq)return;anState.w=w;pickFur();
-  if(!w){$('anSrc').textContent='Animal info could not be loaded from theHunter: COTW Wiki right now.';return;}
+  if(!w){$('anSrc').hidden=false;$('anSrc').textContent='Animal info could not be loaded right now.';return;}
   $('anInfo').innerHTML=w.rows.map(([l,v])=>`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join('');
   const url='https://thehuntercotw.fandom.com/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'));
-  $('anSrc').innerHTML=`Info from <a href="${url}" target="_blank" rel="noopener" style="color:var(--or2)">theHunter: COTW Wiki</a>, CC BY-SA.`;
+
 }
 async function readHarvest(){
   const P=parsePanel(await readPanel());
@@ -1176,7 +1178,7 @@ async function autoLoop(){
       if(Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
       let t=await readRg('detect');
       let on=isHarvestText(t);
-      if(!on&&!inHarvest)$('rawOut').textContent=`Watching (no harvest screen). Bottom-left of screen reads:\n${t||'(nothing)'}`;
+      if(!on&&!inHarvest)($('rawOut')||{}).textContent=`Watching (no harvest screen). Bottom-left of screen reads:\n${t||'(nothing)'}`;
       if(on){miss=0;if(!inHarvest){inHarvest=true;pending=grabFrame();showShot(pending.toDataURL('image/jpeg',.85),'Reading this harvest…');setStatus('hit','Harvest screen');if(S.auto)await readHarvest();else{takeShot('Harvest screen (auto-count is off)');$('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}}
       else if(inHarvest&&++miss>=3){inHarvest=false;setStatus('on','Watching');}
     }
