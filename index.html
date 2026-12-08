@@ -151,6 +151,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <button id="preset-pc" type="button">Template: PC</button>
     <button id="saveAll" class="pri" type="button" disabled>Save all boxes</button>
     <button id="clearTpl" type="button">Reset</button>
+    <button id="guideBtn" type="button">Setup guide</button>
   </div>
   <div class="meters" id="meters"></div>
   </div>
@@ -342,6 +343,26 @@ dialog h2{font-size:28px;margin-bottom:4px}
     <div class="row" style="justify-content:space-between;margin-top:10px"><button id="ovBack" type="button">Back to design</button><button id="linkClose2" type="button">Done</button></div>
   </div>
 </dialog>
+<dialog id="guideDlg" aria-labelledby="guideT">
+  <h2 id="guideT">Manual boxes: setup guide</h2>
+  <p class="muted" style="margin:0 0 10px">Only needed if Auto-read keeps missing harvests. Takes about a minute.</p>
+  <div class="seg" role="group" aria-label="Platform"><button type="button" data-gp="ps5" aria-pressed="true">PlayStation / Xbox</button><button type="button" data-gp="pc" aria-pressed="false">PC</button></div>
+  <img id="guideImg" src="guide-ps5.jpg" alt="Where the three boxes go on the harvest screen" style="width:100%;border-radius:10px;margin:10px 0;border:1px solid var(--line)">
+  <ol class="guide">
+    <li><b>Start capture</b> and switch to <b>Manual boxes</b>.</li>
+    <li>In the game, harvest an animal and stay on the <b>harvest screen</b>, so it's showing on the tracker.</li>
+    <li>Press <b>Template: PlayStation / Xbox</b> or <b>Template: PC</b>. Three dashed boxes appear on the screen.</li>
+    <li>Drag each box so it sits like the picture above:
+      <ul><li><b style="color:#d19bff">1. Fur label</b>: around the fur name on the <b>FUR TYPE</b> line. Leave room on the left for long names like "Erythristic Isabelline".</li>
+      <li><b style="color:#ffd34d">2. Badge marker</b>: around the medal name next to the badge (SILVER, DIAMOND, GREAT ONE…). Leave room for "GREAT ONE".</li>
+      <li><b>3. Harvest marker</b>: around the <b>XP · CASH · SESSION SCORE</b> row at the bottom. Just the words, not the numbers under them.</li></ul>
+      Drag the middle of a box to move it, and the little square on its corner to resize it.</li>
+    <li>Press <b>Save all boxes</b> while the harvest screen is still showing. The Harvest marker bar should jump to about 100%.</li>
+    <li>Make sure <b>Auto-count harvests</b> is ticked. Each harvest is counted and the reader line shows what it saw, e.g. "Diamond · fur Piebald (rare)".</li>
+  </ol>
+  <p class="muted" style="font-size:13px">Something wrong? Press <b>Reset</b> to clear everything and start again from step 3.</p>
+  <div class="row" style="justify-content:flex-end"><button type="button" id="guideClose" class="pri">Got it</button></div>
+</dialog>
 <dialog id="gDlg" aria-labelledby="gDlgT">
   <h2 id="gDlgT">Pick your grind</h2>
   <p class="muted" style="margin:0">Carry on where you left off, or start a new one.</p>
@@ -368,6 +389,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 <div id="ovRoot"></div>
 <style id="theme">
 dialog#linkDlg{width:min(760px,95vw)}
+dialog#guideDlg{width:min(680px,95vw);max-height:92vh;overflow:auto}ol.guide{padding-left:20px;line-height:1.5}ol.guide li{margin:0 0 8px}ol.guide ul{margin:6px 0;padding-left:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .basegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.basegrid label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.basegrid input{width:100%;box-sizing:border-box}
 /* Theme from the #TEAMDNGL banner: sunset orange through smoke, pine treeline, brushed orange lettering */
@@ -421,7 +443,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0750';
+const VER='2026-12-08-0800';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -819,6 +841,8 @@ $('linkClose').onclick=()=>$('linkDlg').close();
 publishLive(true);setInterval(()=>publishLive(true),10*60*1000);
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
+$('guideBtn').onclick=()=>$('guideDlg').showModal();$('guideClose').onclick=()=>$('guideDlg').close();
+document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('guideImg').src='guide-'+b.dataset.gp+'.jpg';});
 $('clearTpl').onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;$('saveAll').disabled=true;save();drawOv();renderMeters();};
 }
 
