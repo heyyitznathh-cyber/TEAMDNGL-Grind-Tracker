@@ -85,8 +85,11 @@ header h1 span{color:var(--ink)}
   <section class="panel cbar" aria-label="Counters">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <h2 style="margin:0" id="scopeTitle">This session</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="seg" role="group" aria-label="Show counts for">
         <button data-scope="session">Session</button><button data-scope="species">This grind</button><button data-scope="all">All time</button>
+      </div>
+      <button id="pipBtn" hidden title="Opens a small counter window that stays on top of everything, even your game">⧉ Pop out</button>
       </div>
     </div>
     <div class="tally" id="tally"></div>
@@ -529,7 +532,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-1250';
+const VER='2026-12-08-pip';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -906,7 +909,48 @@ function render(){
     return `<tr${e.k==='go'?' class="gorow"':''}><td>${new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.sp)}</td><td>${esc(e.lv||'')}</td><td>${esc(e.sc||'')}</td><td class="${mc}">${esc(m)}</td><td${rare?' class="k-rare"':''}>${esc(e.fur||(rare?'Rare':''))}</td></tr>`}).join(''):'<tr><td colspan="6" class="muted">No harvests yet. Start capture, or use the Add buttons.</td></tr>';
   $('logCount').textContent=`${S.events.length} total`;
   $('autoChk').checked=S.auto;$('bgSel').value=S.ov.bg;$('ovScope').value=S.ov.scope;
+  pipRender();
 }
+/* ---------- pop-out counter (always on top) ---------- */
+var pipWin=null;
+const PIPCSS=`*{box-sizing:border-box}body{margin:0;background:#120c08;color:#fff;font:600 13px system-ui,Segoe UI,sans-serif;padding:10px 12px;display:flex;flex-direction:column;gap:8px;height:100vh;user-select:none}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px}.h b{color:#ff8a2b;letter-spacing:.06em;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h span{font-size:10px;color:#a98f7c;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1}.t{background:#1d140e;border:1px solid #3a2617;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.n{font-size:clamp(18px,13vmin,90px);font-weight:800;line-height:1.05}.t small{font-size:9px;color:#b9a08c;text-transform:uppercase;letter-spacing:.1em;text-align:center}
+.dia .n{color:#7fd3ff}.go .n{color:#ffd54a}.rare .n{color:#c79bff}.sr .n{color:#ff8a2b}
+.b{display:flex;gap:6px}.b button{flex:1;background:#24180f;color:#fff;border:1px solid #4a3020;border-radius:7px;padding:6px 4px;font:700 11px inherit;cursor:pointer}.b button:hover{border-color:#ff8a2b}
+.bump{animation:bp .5s}@keyframes bp{40%{transform:scale(1.25)}}`;
+var pipPrev={};
+function pipRender(){
+  if(!pipWin||pipWin.closed){pipWin=null;return;}
+  const d=pipWin.document,sc=S.scope,st=statsFor(sc);
+  const ttl=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
+  d.getElementById('pt').textContent=ttl;
+  d.getElementById('ps').textContent=($('statusTxt')&&$('statusTxt').textContent)||'';
+  const items=[['h','Kills',st.h,''],['d','Diamonds',st.d,'dia'],['g','Great Ones',st.g,'go'],['r','Rares',st.r,'rare'],['sr','Super rares',st.sr,'sr'],['sinceG','Since GO',st.sinceG,'']];
+  const g=d.getElementById('pg');
+  if(!g.children.length)g.innerHTML=items.map(([k,l,v,c])=>`<div class="t ${c}"><div class="n" data-k="${k}">${v}</div><small>${l}</small></div>`).join('');
+  for(const [k,,v] of items){const el=g.querySelector(`[data-k="${k}"]`);if(el.textContent!=String(v)){el.textContent=v;if(pipPrev.sc===sc){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}}}
+  pipPrev.sc=sc;
+}
+async function openPip(){
+  if(pipWin&&!pipWin.closed){pipWin.focus();return;}
+  try{
+    pipWin=await documentPictureInPicture.requestWindow({width:340,height:210});
+    const d=pipWin.document;d.title='#TEAMDNGL counter';
+    const st=d.createElement('style');st.textContent=PIPCSS;d.head.appendChild(st);
+    d.body.innerHTML=`<div class="h"><b id="pt"></b><span id="ps"></span></div><div class="g" id="pg"></div>
+      <div class="b"><button data-a="harvest">+ Kill</button><button data-a="diamond">+ Diamond</button><button data-a="rare">+ Rare</button><button data-a="undo">Undo</button></div>`;
+    d.body.addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;
+      const t=a.dataset.a==='undo'?$('undoBtn'):document.querySelector(`[data-add="${a.dataset.a}"]`);if(t)t.click();});
+    pipWin.addEventListener('pagehide',()=>{pipWin=null;$('pipBtn').textContent='⧉ Pop out';});
+    $('pipBtn').textContent='⧉ Popped out';
+    pipPrev={};pipRender();
+  }catch(e){pipWin=null;}
+}
+if(!OVMODE&&'documentPictureInPicture' in window){$('pipBtn').hidden=false;$('pipBtn').onclick=openPip;
+  setInterval(()=>{if(pipWin&&!pipWin.closed){const s2=pipWin.document.getElementById('ps');if(s2)s2.textContent=($('statusTxt')&&$('statusTxt').textContent)||'';}},1000);}
 function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,g:S.grind,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));const g=curGrind();if(g){g.map=S.map;g.sp=S.species;g.t=Date.now();}save();render();if(stream&&$('liveLast'))setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
 
 if(!OVMODE){
