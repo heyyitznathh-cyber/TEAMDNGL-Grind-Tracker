@@ -149,7 +149,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
   <div class="row">
     <button data-save="marker">Save box: Harvest marker</button>
     <button data-save="badge">Save box: Badge marker</button>
-    <button data-save="rare">Save box: Rare fur label</button>
+    <button data-save="rare">Save box: Fur label</button>
   </div>
   <div class="meters" id="meters"></div>
   <div class="row" style="margin-top:12px"><button id="clearTpl">Clear setup</button></div>
@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0700';
+const VER='2026-12-08-0710';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -438,7 +438,7 @@ const MAPS={
  'Texas':['Scimitar Horned Oryx','Père David\'s Deer','Ankole-Watusi','Sambar Deer','Blackbuck','Nilgai','Rio Grande Turkey','Desert Bighorn Sheep','Plains Bison','Pronghorn','Rocky Mountain Elk','Whitetail Deer','Wild Hog','Axis Deer','Fallow Deer','Barasingha']
 };
 const ALL=[...new Set(Object.values(MAPS).flat())].sort();
-const TPL={marker:{n:'Harvest marker',c:'#ffffff'},badge:{n:'Badge marker',c:'#ffd34d',read:1},rare:{n:'Rare fur label',c:'#d19bff'}};
+const TPL={marker:{n:'Harvest marker',c:'#ffffff'},badge:{n:'Badge marker',c:'#ffd34d',read:1},rare:{n:'Fur label',c:'#d19bff',read:1}};
 const KIND={harvest:'Harvest',diamond:'Diamond',go:'Great One',rare:'Rare fur',sr:'Super rare'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -602,6 +602,14 @@ const FURS_RAW={
 'Wild Yak':'Dark Red Brown,Dark Red,Dark Brown,Jet Brown,Jet Black,Gold,Leucistic,Albino'};
 const FURS={};for(const k in FURS_RAW)for(const sp of k.split('|'))FURS[nSp(sp)]=FURS_RAW[k].split(',');
 const UNIVERSAL=['ALBINO','MELANISTIC','LEUCISTIC','PIEBALD','CRESTED','SPIRIT'];
+/* turn what the text reader saw into the animal's real fur name (fixes small misreads like "PIEBAID"), so common and rare are told apart correctly */
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let pr=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu;}return pr[n];}
+function snapFur(raw,sp){const r=nFur(raw).replace(/^FUR\s*TYPE\s*/,'').trim();if(!r)return '';const k=nSp(sp||S.species);
+  const cand=[...new Set([...(FURS[k]||[]),...(RARE[k]||[]).map(title),...(GO_FURS[k]||[]).map(f=>'Fabled '+f),...UNIVERSAL.map(title)])];
+  const nn=cand.map(c=>[c,nFur(c)]);const ex=nn.find(([,n])=>n===r);if(ex)return ex[0];
+  const inside=nn.filter(([,n])=>(' '+r+' ').includes(' '+n+' ')).sort((a,b)=>b[1].length-a[1].length)[0];if(inside)return inside[0];
+  let best=null,bd=99;for(const [c,n] of nn){const d=lev(r,n);if(d<bd){bd=d;best=c;}}
+  return best&&bd<=Math.max(1,Math.floor(nFur(best).length*.25))?best:title(r);}
 function isRare(fur,sp){const f=nFur(fur);if(!f||/FABLED/.test(f))return false;const L=RARE[nSp(sp||S.species)];return L?L.includes(f):UNIVERSAL.some(w=>f.includes(w));}
 /* re-check saved auto harvests with the rare list */
 function recheckRares(){for(const e of S.events){if(!e.a||!e.fur||e.md===undefined)continue;const r=isRare(e.fur,e.sp);
@@ -824,13 +832,20 @@ function tick(){
   if(seen)lastMarker=now;
   if(S.auto&&S.tpl.marker){
     if(seen&&!inHarvest){inHarvest=true;winEnd=now+1200;maxS={};setStatus('hit','Harvest screen');}
-    if(inHarvest&&winEnd){if('rare' in scores)maxS.rare=Math.max(maxS.rare||0,scores.rare);
-      if(now>=winEnd){winEnd=0;const rare=maxS.rare>=S.thr.rare;readBadge().then(md=>{
-        addEvent(md==='go'?'go':md==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest',true,rare&&md==='go',{md});
-        if(S.tpl.badge)$('readOut').textContent=`Text reader: badge read as ${md?({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[md]:'no medal'}`;});}}
+    if(inHarvest&&winEnd){
+      if(now>=winEnd){winEnd=0;(async()=>{const md=await readBadge(),fur=await readFurBox(),rare=!!fur&&isRare(fur,S.species);
+        addEvent(md==='go'?'go':md==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest',true,rare&&md==='go',{md,fur:fur||undefined});
+        const mdT=md?({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[md]:'no medal';
+        if(S.tpl.badge||S.tpl.rare)$('readOut').textContent=`Text reader: ${mdT}${S.tpl.rare?' · fur '+(fur||'not read')+(fur?(rare?' (rare)':' (common)'):''):''}`;})();}}
     if(inHarvest&&!winEnd&&now-lastMarker>1500){inHarvest=false;setStatus('on','Watching');}
   }
 }
+/* manual mode: read the fur name inside the Fur label box */
+async function readFurBox(){const t=S.tpl.rare;if(!t)return '';try{const w=await getOcr();
+  const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,k=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*k);oc.height=Math.round(sh*k);
+  ox.drawImage(vid,r.x*vw,r.y*vh,sw,sh,0,0,oc.width,oc.height);const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}ox.putImageData(im,0,0);
+  return snapFur(String((await w.recognize(oc)).data.text||''),S.species);}catch(e){return '';}}
 /* manual mode: read the medal name inside the Badge marker box */
 async function readBadge(){const t=S.tpl.badge;if(!t)return '';try{const w=await getOcr();
   const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,k=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*k);oc.height=Math.round(sh*k);
@@ -851,7 +866,7 @@ function buildMeters(){
 }
 function renderMeters(){
   for(const k in TPL){const m=$('m-'+k);if(!m)continue;const has=!!S.tpl[k],v=Math.max(0,scores[k]||0),th=S.thr[k]||.85;
-    if(TPL[k].read){$('mr-'+k).textContent=has?'Set: reads the medal name inside this box':'Not set';continue;}
+    if(TPL[k].read){$('mr-'+k).textContent=has?(k==='rare'?'Set: reads the fur name and checks if it is common or rare':'Set: reads the medal name inside this box'):'Not set';continue;}
     m.classList.toggle('ok',has&&v>=th);m.querySelector('.bar i').style.width=(has?v*100:0).toFixed(0)+'%';
     m.querySelector('.bar b').style.left=th*100+'%';m.querySelector('.pct').textContent=has?(v*100).toFixed(0)+'%':'not set';}
 }
@@ -1178,7 +1193,7 @@ async function readHarvest(){
     if(m&&m!==S.map){S.map=m;ch=true;}
     if(sp&&sp!==S.species){S.species=sp;if(!(MAPS[S.map]||[]).includes(sp))S.custom[S.map]=[...new Set([...(S.custom[S.map]||[]),sp])];ch=true;}
     if(ch){fillMaps();}}
-  const fur=P.fur,furT=fur?title(fur):'',sc=P.sc,medal=P.medal,lv=P.lv;
+  const fur=P.fur?snapFur(P.fur,S.species):'',furT=fur?title(fur):'',sc=P.sc,medal=P.medal,lv=P.lv;
   const last=[...S.events].reverse().find(e=>e.a);
   if(last&&last.sc&&last.sc===sc&&last.fur===furT&&Date.now()-last.t<10*60e3){$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;takeShot(`${S.species} · ${[lv,sc,furT].filter(Boolean).join(' · ')} · already counted`);return;}
   const rare=isRare(fur,S.species),k=medal==='go'?'go':medal==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
