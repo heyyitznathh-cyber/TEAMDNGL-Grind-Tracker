@@ -405,7 +405,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0320';
+const VER='2026-12-08-0330';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1033,6 +1033,7 @@ async function pickFile(sp,fur,go){
   /* look at the file name with the fur itself taken out, so furs like "Ashen" or "Skull" aren't mistaken for "hen" or a skull picture */
   const other=f=>(f.rest!=null?f.rest:f.n.slice(spc.length)).replace(fc,'|');
   let c=files.filter(f=>{const rest=(f.rest!=null?f.rest:f.n.slice(spc.length));return rest.includes(fc)&&!BADPIC.test(other(f));});
+  if(!c.length&&/GR[AE]Y/.test(fc)){const alt=fc.replace(/GREY/,'GRAY')===fc?fc.replace(/GRAY/,'GREY'):fc.replace(/GREY/,'GRAY');c=files.filter(f=>(f.rest||'').includes(alt));}
   if(go)c=c.filter(f=>/GREATONE|FABLED|GO/.test(other(f)));else c=c.filter(f=>!/GREATONE|FABLED/.test(other(f)));
   const fem=f=>/FEMALE|DOE|HIND|COW|HEN|SOW|EWE|NANNY|VIXEN|JENNY|JILL/.test(other(f));
   if(go)c=c.filter(f=>!fem(f));else if(c.some(f=>!fem(f)))c=c.filter(f=>!fem(f));
@@ -1100,8 +1101,11 @@ function tileImg(el,urls,alt,onOk,onFail){urls=[...new Set(urls.filter(Boolean))
   const next=()=>{if(k>=urls.length){onFail&&onFail();return;}const u=urls[k++],im=new Image();im.alt=alt;im.referrerPolicy='no-referrer';im.decoding='async';
     im.onload=()=>{el.innerHTML='';el.appendChild(im);onOk&&onOk(u);};im.onerror=next;im.src=u;};next();}
 function tileDbg(sp,f,v){const t=(DBG[sp]&&DBG[sp].tiles)||{};t[f]=v;dbg(sp,'tiles',t);}
-function galAll(w,fur,go){if(!w||!w.gal)return [];const f=cmp(String(fur).replace(/^fabled\s+/i,''));
-  let c=w.gal.filter(g=>!!g.go===!!go&&cmp(String(g.fur).replace(/^fabled\s+/i,''))===f&&g.u);if(c.some(g=>g.sex!=='F'))c=c.filter(g=>g.sex!=='F');
+/* fur names written slightly differently on the wiki still count: Grey/Gray, "Two Tone"/"Two Tones", "Pseudo-Melanistic", "(Quest Exclusive)" */
+const furKey=x=>cmp(String(x).replace(/^fabled\s+/i,'').replace(/\(.*?\)/g,'').replace(/\bvariation\s*\d+/i,'')).replace(/GREY/g,'GRAY').replace(/S$/,'');
+const furSame=(a,b)=>{const x=furKey(a),y=furKey(b);return !!x&&(x===y);};
+function galAll(w,fur,go){if(!w||!w.gal)return [];
+  let c=w.gal.filter(g=>!!g.go===!!go&&furSame(g.fur,fur)&&g.u);if(c.some(g=>g.sex!=='F'))c=c.filter(g=>g.sex!=='F');
   const score=g=>(g.side==='right'?2:0)+(g.v===1?1:0);c.sort((a,b)=>score(b)-score(a));return [...new Set(c.map(g=>g.u))];}
 function galPick(w,fur,go){if(!w||!w.gal)return '';const f=cmp(String(fur).replace(/^fabled\s+/i,''));
   const c=w.gal.filter(g=>g.go===!!go&&cmp(g.fur.replace(/^fabled\s+/i,''))===f);if(!c.length)return '';
