@@ -28,6 +28,7 @@ button.pri{background:var(--or);border-color:var(--or);color:#1a0d00}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .muted{color:var(--dim);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rtile .ph.stand img{filter:saturate(.35) brightness(.8)}.rtile small{display:block;font-size:10px;opacity:.75}
 </style>
 </head>
 <body>
@@ -405,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0330';
+const VER='2026-12-08-0400';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -450,7 +451,7 @@ const RARE_RAW={
 'Gemsbok':'Beige,Dark,Gold',
 'Blue Wildebeest|Wildebeest':'Crowned,Crested,Albino',
 'Cape Buffalo':'Albino,Melanistic',
-'Lion':'Blond,Blonde,Dark Brown,Albino',
+'Lion':'Blonde,Dark Brown,Albino',
 'Side-Striped Jackal':'Albino,Melanistic',
 'Scrub Hare':'Light Grey',
 'Springbok':'Albino',
@@ -478,18 +479,18 @@ const RARE_RAW={
 'European Badger':'Dilute,Erythristic Red,Albino,Leucistic,Melanistic,Piebald',
 'Western Mountain Coati':'Piebald,Albino,Melanistic,Leucistic',
 'Greater Grison':'Piebald,Melanistic,Albino,Leucistic,Erythristic Chocolate',
-'Ocelot':'Pseudo Melan,Piebald,Melanistic Char,Melanistic,Leucistic,Erythristic Red,Albino',
+'Ocelot':'Pseudo Melanistic,Piebald,Melanistic Charcoal,Melanistic,Leucistic,Erythristic Red,Albino',
 'Taruca':'Piebald,Leucistic,Erythristic,Albino',
 'Capybara':'Piebald,Albino,Melanistic,Leucistic',
 'South American Tapir':'Piebald,Leucistic,Melanistic,Erythristic,Albino',
 'Spectacled Bear':'No Markings,Blond Faced,Piebald,Melanistic,Leucistic,Erythristic Red,Erythristic,Isabelline,Albino',
-'Jaguar':'Pseudo Melan,Piebald,Leucistic,Albino',
+'Jaguar':'Pseudo Melanistic,Piebald,Leucistic,Albino',
 'Black Caiman':'Piebald,Leucistic,Melanistic,Albino',
 'Jackrabbit':'Albino','Mallard':'Melanistic,Leucistic,Blonde','Wild Turkey|Eastern Wild Turkey':'Leucistic,Melanistic,Albino',
 'Coyote':'Piebald,Melanistic,Albino','Blacktail Deer|Black-tailed Deer':'Piebald,Melanistic,Albino','Whitetail Deer':'Piebald,Melanistic,Albino',
 'Roosevelt Elk':'Piebald,Melanistic,Albino','Moose':'Piebald,Mosaic,Melanistic,Albino,Acromelanistic','Black Bear':'Cinnamon,Brown,Blonde',
 'European Rabbit':'Melanistic,Light Grey,Leucistic,Albino','Chamois':'Leucistic,Melanistic,Albino','Feral Goat':'Mixed,Black,Albino',
-'Sika Deer':'Spotted Red,Albino','Fallow Deer':'Piebald,Melanistic,Albino,Leucistic,Erythristic,Acromelanistic','Feral Pig':'Pink,Albino','Red Deer':'Piebald,Melanistic,Albino',
+'Sika Deer':'Red Spotted,Albino','Fallow Deer':'Piebald,Melanistic,Albino,Leucistic,Erythristic,Acromelanistic','Feral Pig':'Pink,Albino','Red Deer':'Piebald,Melanistic,Albino',
 'European Hare':'Melanistic,Albino','Ring-Necked Pheasant|Pheasant':'Melanistic,Leucistic,Albino','Roe Deer':'Piebald,Melanistic,Albino',
 'Iberian Mouflon':'Grey,Melanistic,Albino','Ronda Ibex|Beceite Ibex|Gredos Ibex|Southeastern Spanish Ibex|Southeastern Ibex':'Melanistic,Albino',
 'Wild Boar':'Blackgold,Black Gold,Melanistic,Albino','Iberian Wolf':'Winter,Pristine,Olive,Melanistic,Albino',
@@ -500,7 +501,7 @@ const RARE_RAW={
 'Mule Deer':'Dilute,Piebald,Melanistic,Albino,Leucistic,Erythristic Red,Erythristic Isabelline,Mosaic','Water Buffalo':'Orange,Albino','Eurasian Wigeon':'Eclipse,Leucistic,Hybrid,Dark',
 'Tundra Bean Goose|Bean Goose':'Leucistic','Eurasian Teal':'Leucistic,Hybrid Green,Hybrid Blue','Black Grouse':'Melanistic,Leucistic,Orange,Gold',
 'Goldeneye':'Eclipse,Leucistic,Hybrid,Dark','Hazel Grouse':'Pale,Hybrid,Dark','Tufted Duck':'Eclipse,Leucistic,Albino,Cream',
-'Rock Ptarmigan':'White','Canada Goose':'White Hybrid,Melanistic,Leucistic,Light Grey Leucistic,LG Leucistic,Brown Hybrid,Albino,Grey,Bald Leucistic',
+'Rock Ptarmigan':'White','Canada Goose':'White Hybrid,Melanistic,Leucistic,Light Grey Leucistic,Brown Hybrid,Albino,Grey,Bald Leucistic',
 'Willow Ptarmigan':'White,Red','Greylag Goose':'Leucistic,Hybrid','Mountain Hare':'Albino,White,Molting','Raccoon Dog':'Orange,Dark Brown,Piebald,Albino',
 'Northern Bobwhite Quail|Bobwhite Quail':'Albino','Green-Winged Teal':'Piebald,Albino','Eastern Cottontail Rabbit|Eastern Cottontail':'Leucistic,Melanistic,Albino',
 'Red Fox':'Piebald,Melanistic,Albino','Gray Fox|Grey Fox':'Piebald,Leucistic,Melanistic,Albino','Raccoon':'Piebald Grey,Piebald Blonde,Melanistic,Albino',
@@ -967,6 +968,7 @@ async function wikiInfo(sp){
     {const w=sp.replace(/['’]/g,'').split(/\s+/);for(let k=1;k<w.length&&r.error;k++){r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(w.slice(k).join('_'))}`).then(x=>x.json());}}
     if(r.error){const q=await fetch(`${api}&action=opensearch&limit=1&search=${encodeURIComponent(sp)}`).then(x=>x.json());if(q[1]&&q[1][0])r=await fetch(`${api}&action=parse&prop=text&page=${encodeURIComponent(q[1][0])}`).then(x=>x.json());}
     if(!r.parse)return null;
+    {const T=nFur(r.parse.title),ok=spNames(sp).some(n=>nFur(n).split(' ').some(w=>w.length>=3&&!['DEER','BEAR','THE'].includes(w)&&T.split(' ').includes(w)));if(!ok){dbg(sp,'wrongPage',r.parse.title);return null;}}
     const doc=new DOMParser().parseFromString(r.parse.text['*'],'text/html'),box=doc.querySelector('.portable-infobox');
     const rows=[];if(box)box.querySelectorAll('.pi-data').forEach(d=>{const l=d.querySelector('.pi-data-label'),v=d.querySelector('.pi-data-value');if(l&&v){const t=v.textContent.replace(/\s+/g,' ').trim();if(t)rows.push([l.textContent.trim(),t.slice(0,160)]);}});
     const srcOf=im=>{let u=im.getAttribute('data-src')||im.getAttribute('src')||'';return u.startsWith('data:')?'':hiRes(u);};
@@ -1041,6 +1043,9 @@ async function pickFile(sp,fur,go){
   return c.map(x=>x.u);
 }
 const ALTS={};
+/* ready-made list of the best wiki picture for every rare fur and Great One (wiki-pics.json, built from the COTW wiki) */
+let PICS=null;const picsP=fetch('wiki-pics.json?v='+VER,{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(j=>PICS=j).catch(()=>null);
+function picsFor(sp,fur,go){const e=PICS&&PICS[sp];if(!e)return null;const m=go?e.go:e.rare;const k=Object.keys(m).find(x=>nFur(x)===nFur(String(fur).replace(/^fabled\s+/i,'')));return k?m[k]:null;}
 function altsFor(sp,fur,go){const key=nSp(sp)+'|'+nFur(fur)+(go?'|GO':'');return ALTS[key]||(loadJ(WFKEY)[key]||{}).alts||[];}
 async function wikiFurPic(sp,fur,go){
   const key=nSp(sp)+'|'+nFur(fur)+(go?'|GO':''),C=loadJ(WFKEY);if(C[key]&&C[key].u&&Date.now()-C[key].t<14*864e5)return C[key].u;
@@ -1124,7 +1129,11 @@ function renderGOGrid(sp,seq){
       tileImg(el,urls,`Great One ${sp}`,u=>{$('gs'+i).textContent='COTW Wiki';tileDbg(sp,'GO '+lab,u===src?'gallery':'library');},()=>{el.textContent='Picture would not load';tileDbg(sp,'GO '+lab,'load failed: '+urls[0].slice(0,90));});});};
   const head=`<h3><img src="logo.png" alt="">Great Ones</h3>`;
   box.innerHTML=`<div class="ggrid">${head}<p class="muted" style="margin:0" id="goNote">Loading Great Ones from the COTW wiki…</p><div class="rtiles" id="goTiles"></div></div>`;
-  wikiInfoOnce(sp).then(async w=>{if(seq!==anSeq)return;let list=galGO(w);
+  const pe=()=>PICS&&PICS[sp]&&Object.keys(PICS[sp].go).length?Object.entries(PICS[sp].go):null;
+  picsP.then(()=>pe()?null:wikiInfoOnce(sp)).then(async w=>{if(seq!==anSeq)return;const pg=pe();
+    if(pg){$('goNote').remove();$('goTiles').innerHTML=pg.map(([lab],i)=>tile('Fabled '+lab,i)).join('');
+      pg.forEach(([lab,o],i)=>{const el=$('gt'+i);ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=o.u;tileImg(el,o.u,`Great One ${sp}`,()=>{$('gs'+i).textContent=o.stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(o.stand)el.classList.add('stand');},()=>{el.textContent='Picture would not load';});});return;}
+    let list=galGO(w);
     if(!list.length&&known){list=await Promise.all(known.map(async f=>[f,await wikiFurPic(sp,'Fabled '+f,true)]));}
     if(!list.length)list=await wikiGOFind(sp);
     if(seq!==anSeq)return;if(!list.length){$('goNote').textContent='No Great One pictures for this animal on the COTW wiki yet.';return;}
@@ -1137,11 +1146,12 @@ function renderRareGrid(sp,P,seq){
   const list=(RARE[nSp(sp)]||['Albino','Melanistic','Leucistic','Piebald']).map(title).filter((f,i,a)=>a.findIndex(x=>nFur(x)===nFur(f))===i);
   $('anRare').innerHTML=`<div class="rgrid"><h3>Rare furs for ${esc(sp)}</h3><div class="rtiles">${list.map((f,i)=>`<button class="rtile" data-rf="${esc(f)}" type="button"><span class="ph" id="rt${i}">Loading…</span><b>${esc(f)}</b><small id="rs${i}"></small></button>`).join('')}</div></div>`;
   list.forEach((f,i)=>{
-    wikiInfoOnce(sp).then(async w=>{const g=galAll(w,f,false);let lib=[];try{lib=await pickFile(sp,f,false);}catch(e){}
-      let urls=[...g,...lib];if(!urls.length){const u=await wikiFurPic(sp,f);if(u)urls=[u];}
+    picsP.then(()=>{const pk=picsFor(sp,f,false);if(pk)return {g:pk.stand?[]:pk.u,urls:pk.u,stand:pk.stand};
+      return wikiInfoOnce(sp).then(async w=>{const g=galAll(w,f,false);let lib=[];try{lib=await pickFile(sp,f,false);}catch(e){}
+      let urls=[...g,...lib];if(!urls.length){const u=await wikiFurPic(sp,f);if(u)urls=[u];}return {g,urls,stand:false};});}).then(({g,urls,stand})=>{
       const el=$('rt'+i);if(!el||seq!==anSeq)return;ALTS[nSp(sp)+'|'+nFur(f)]=urls;
       if(!urls.length){el.textContent='No wiki picture yet';tileDbg(sp,f,'none found');return;}
-      tileImg(el,urls,`${f} ${sp}`,u=>{$('rs'+i).textContent='COTW Wiki';tileDbg(sp,f,g.includes(u)?'gallery':'library');},()=>{el.textContent='Picture would not load';tileDbg(sp,f,'load failed: '+urls[0].slice(0,90));});});
+      tileImg(el,urls,`${f} ${sp}`,u=>{$('rs'+i).textContent=stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(stand)el.classList.add('stand');},()=>{el.textContent='Picture would not load';});});
   });
 }
 async function renderAnimal(){
