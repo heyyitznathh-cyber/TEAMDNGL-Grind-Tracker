@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0400';
+const VER='2026-12-08-0420';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1105,6 +1105,7 @@ async function wikiGOFind(sp){
 function tileImg(el,urls,alt,onOk,onFail){urls=[...new Set(urls.filter(Boolean))];let k=0;
   const next=()=>{if(k>=urls.length){onFail&&onFail();return;}const u=urls[k++],im=new Image();im.alt=alt;im.referrerPolicy='no-referrer';im.decoding='async';
     im.onload=()=>{el.innerHTML='';el.appendChild(im);onOk&&onOk(u);};im.onerror=next;im.src=u;};next();}
+function noPic(el,sm){if(!el)return;el.classList.remove('stand');el.innerHTML='<img src="noimage.jpg" alt="No image available yet">';if(sm)sm.textContent='';}
 function tileDbg(sp,f,v){const t=(DBG[sp]&&DBG[sp].tiles)||{};t[f]=v;dbg(sp,'tiles',t);}
 /* fur names written slightly differently on the wiki still count: Grey/Gray, "Two Tone"/"Two Tones", "Pseudo-Melanistic", "(Quest Exclusive)" */
 const furKey=x=>cmp(String(x).replace(/^fabled\s+/i,'').replace(/\(.*?\)/g,'').replace(/\bvariation\s*\d+/i,'')).replace(/GREY/g,'GRAY').replace(/S$/,'');
@@ -1125,14 +1126,14 @@ function renderGOGrid(sp,seq){
   const tile=(lab,i)=>`<button type="button" class="rtile gt"><span class="ph" id="gt${i}">Loading…</span><b>${esc(lab)}</b><small id="gs${i}"></small></button>`;
   const put=(i,src,lab)=>{const el=$('gt'+i);if(!el||seq!==anSeq)return;
     pickFile(sp,'Fabled '+lab,true).catch(()=>[]).then(lib=>{if(seq!==anSeq)return;const urls=[src,...lib].filter(Boolean);ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=urls;
-      if(!urls.length){el.textContent='No wiki picture yet';tileDbg(sp,'GO '+lab,'none found');return;}
-      tileImg(el,urls,`Great One ${sp}`,u=>{$('gs'+i).textContent='COTW Wiki';tileDbg(sp,'GO '+lab,u===src?'gallery':'library');},()=>{el.textContent='Picture would not load';tileDbg(sp,'GO '+lab,'load failed: '+urls[0].slice(0,90));});});};
+      if(!urls.length){noPic(el,$('gs'+i));return;}
+      tileImg(el,urls,`Great One ${sp}`,u=>{$('gs'+i).textContent='COTW Wiki';tileDbg(sp,'GO '+lab,u===src?'gallery':'library');},()=>noPic(el,$('gs'+i)));});};
   const head=`<h3><img src="logo.png" alt="">Great Ones</h3>`;
   box.innerHTML=`<div class="ggrid">${head}<p class="muted" style="margin:0" id="goNote">Loading Great Ones from the COTW wiki…</p><div class="rtiles" id="goTiles"></div></div>`;
   const pe=()=>PICS&&PICS[sp]&&Object.keys(PICS[sp].go).length?Object.entries(PICS[sp].go):null;
   picsP.then(()=>pe()?null:wikiInfoOnce(sp)).then(async w=>{if(seq!==anSeq)return;const pg=pe();
     if(pg){$('goNote').remove();$('goTiles').innerHTML=pg.map(([lab],i)=>tile('Fabled '+lab,i)).join('');
-      pg.forEach(([lab,o],i)=>{const el=$('gt'+i);ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=o.u;tileImg(el,o.u,`Great One ${sp}`,()=>{$('gs'+i).textContent=o.stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(o.stand)el.classList.add('stand');},()=>{el.textContent='Picture would not load';});});return;}
+      pg.forEach(([lab,o],i)=>{const el=$('gt'+i);ALTS[nSp(sp)+'|'+nFur('Fabled '+lab)+'|GO']=o.stand?[]:o.u;if(o.stand||!o.u.length){noPic(el,$('gs'+i));return;}tileImg(el,o.u,`Great One ${sp}`,()=>{$('gs'+i).textContent=o.stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(o.stand)el.classList.add('stand');},()=>noPic(el));});return;}
     let list=galGO(w);
     if(!list.length&&known){list=await Promise.all(known.map(async f=>[f,await wikiFurPic(sp,'Fabled '+f,true)]));}
     if(!list.length)list=await wikiGOFind(sp);
@@ -1149,9 +1150,9 @@ function renderRareGrid(sp,P,seq){
     picsP.then(()=>{const pk=picsFor(sp,f,false);if(pk)return {g:pk.stand?[]:pk.u,urls:pk.u,stand:pk.stand};
       return wikiInfoOnce(sp).then(async w=>{const g=galAll(w,f,false);let lib=[];try{lib=await pickFile(sp,f,false);}catch(e){}
       let urls=[...g,...lib];if(!urls.length){const u=await wikiFurPic(sp,f);if(u)urls=[u];}return {g,urls,stand:false};});}).then(({g,urls,stand})=>{
-      const el=$('rt'+i);if(!el||seq!==anSeq)return;ALTS[nSp(sp)+'|'+nFur(f)]=urls;
-      if(!urls.length){el.textContent='No wiki picture yet';tileDbg(sp,f,'none found');return;}
-      tileImg(el,urls,`${f} ${sp}`,u=>{$('rs'+i).textContent=stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(stand)el.classList.add('stand');},()=>{el.textContent='Picture would not load';});});
+      const el=$('rt'+i);if(!el||seq!==anSeq)return;ALTS[nSp(sp)+'|'+nFur(f)]=stand?[]:urls;
+      if(!urls.length||stand){noPic(el,$('rs'+i));return;}
+      tileImg(el,urls,`${f} ${sp}`,u=>{$('rs'+i).textContent=stand?'Wiki has no picture of this fur yet':'COTW Wiki';if(stand)el.classList.add('stand');},()=>noPic(el));});
   });
 }
 async function renderAnimal(){
