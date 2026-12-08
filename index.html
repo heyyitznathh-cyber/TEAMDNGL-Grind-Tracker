@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0550';
+const VER='2026-12-08-0600';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1279,9 +1279,9 @@ if(!OVMODE){
     <div class="gtabs"><button type="button" id="tabIn" class="on">Log in</button><button type="button" id="tabReq">Request access</button></div>
     <div id="gIn">
       <h2>Welcome back</h2>
-      <p class="muted">Already approved? Enter your email and we'll send you a login link.</p>
+      <p class="muted">Already approved? Enter the email you requested access with.</p>
       <label>Email<input id="gEmailIn" type="email" autocomplete="email" placeholder="you@example.com"></label>
-      <button class="btn pri" id="gSendIn" type="button">Send my login link</button>
+      <button class="btn pri" id="gSendIn" type="button">Log in</button>
       <p class="muted gsmall">New here? Tap <b>Request access</b> above.</p>
     </div>
     <div id="gReq" hidden>
@@ -1292,7 +1292,7 @@ if(!OVMODE){
       <button class="btn pri" id="gSend" type="button">Request access</button>
     </div>
     <div id="gSent" hidden><h2>Check your email</h2><p class="muted">We sent a login link to <b id="gSentTo"></b>. Open it on this device to carry on.</p><button class="btn" id="gBack" type="button">Use a different email</button></div>
-    <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. Keep this page open and it will let you in automatically as soon as you're approved, or come back later.</p><button class="btn" id="gOut" type="button">Log out</button></div>
+    <div id="gWait" hidden><h2>Waiting for approval</h2><p class="muted">Thanks <b id="gWaitTag"></b>! Your request has been sent to NOTIINATE. Keep this page open and it will let you in automatically as soon as you're approved, or come back later and log in with your email.</p><button class="btn" id="gOut" type="button">Use a different email</button></div>
     <p class="gmsg" id="gMsg"></p>
     <p class="muted gpriv">We only keep your email and gamer tag, to log you in and approve your access. Nothing else. To have them deleted, ask in the Discord.</p>
   </div>
@@ -1313,57 +1313,55 @@ body.locked{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
-/* ---- fill these in from your Supabase project (Settings > API). Leave url empty to switch the login off. ---- */
+/* ---- your Supabase project (Settings > API). Leave url empty to switch the login off. ---- */
 const AUTH={url:'https://haixnzewjzxhinhxonkt.supabase.co',key:'sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx',notifyEmail:'heyyitznathh@gmail.com'};
 const isOverlay=new URLSearchParams(location.search).has('overlay');
 if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
-  const sb=window.supabase.createClient(AUTH.url,AUTH.key,{auth:{persistSession:true,detectSessionInUrl:true}});
-  const g=id=>document.getElementById(id),gate=g('gate');
-  const tab=t=>{g('gIn').hidden=t!=='in';g('gReq').hidden=t!=='req';g('tabIn').classList.toggle('on',t==='in');g('tabReq').classList.toggle('on',t==='req');msg('');};
-  const show=v=>{const start=v==='gReq';g('gIn').hidden=!start||!g('tabIn').classList.contains('on');g('gReq').hidden=!start||g('tabIn').classList.contains('on');document.querySelector('#gate .gtabs').hidden=!start;['gSent','gWait'].forEach(x=>g(x).hidden=x!==v);gate.hidden=false;document.body.classList.add('locked');hidePick();};
-  /* the "Pick your grind" box opens at start-up; hide it behind the login and bring it back once they're in */
-  const pick=g('gDlg');let reopen=false;const hidePick=()=>{if(pick&&pick.open){pick.close();reopen=true;}};
-  const open=()=>{clearTimeout(check.t);gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}};
+  const sb=window.supabase.createClient(AUTH.url,AUTH.key,{auth:{persistSession:false}});
+  const g=id=>document.getElementById(id),gate=g('gate'),LS='dngl-gate-email';
   const msg=t=>g('gMsg').textContent=t||'';
-  gate.hidden=false;document.body.classList.add('locked');hidePick();
-  /* email NOTIINATE about a request. Sent as soon as someone presses the button, so it doesn't wait for their login email */
-  function notify(email,tag){if(!AUTH.notifyEmail)return;let sent={};try{sent=JSON.parse(localStorage.getItem('dngl-gate-sent')||'{}');}catch(e){}
-    if(sent[email]&&Date.now()-sent[email]<12*36e5)return;sent[email]=Date.now();try{localStorage.setItem('dngl-gate-sent',JSON.stringify(sent));}catch(e){}
+  const okEmail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+  const pick=g('gDlg');let reopen=false;const hidePick=()=>{if(pick&&pick.open){pick.close();reopen=true;}};
+  const tab=t=>{g('gIn').hidden=t!=='in';g('gReq').hidden=t!=='req';g('tabIn').classList.toggle('on',t==='in');g('tabReq').classList.toggle('on',t==='req');msg('');};
+  const show=v=>{const start=v==='start';document.querySelector('#gate .gtabs').hidden=!start;if(start)tab(g('tabReq').classList.contains('on')?'req':'in');else{g('gIn').hidden=true;g('gReq').hidden=true;}
+    g('gSent').hidden=true;g('gWait').hidden=v!=='wait';gate.hidden=false;document.body.classList.add('locked');hidePick();};
+  let timer=0;
+  const open=()=>{clearTimeout(timer);gate.hidden=true;document.body.classList.remove('locked');if(reopen&&pick&&pick.showModal){reopen=false;pick.showModal();}};
+  const status=async email=>{const {data,error}=await sb.rpc('access_status',{p_email:email});if(error)throw error;return data;};
+  /* email NOTIINATE about a new request */
+  function notify(email,tag){if(!AUTH.notifyEmail)return;
     fetch('https://formsubmit.co/ajax/'+encodeURIComponent(AUTH.notifyEmail),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:'#TEAMDNGL Grind Tracker: access request from '+(tag||email),_template:'table',email,gamer_tag:tag||'(none)',
-        what_to_do:'Open Supabase > Table Editor > profiles and tick approved once they have opened their login link. If they are already approved, ignore this.'})}).catch(()=>{});}
-  async function check(){
-    const {data:{session}}=await sb.auth.getSession();
-    if(!session){show('gReq');return;}
-    const u=session.user;let {data:p}=await sb.from('profiles').select('approved,gamer_tag').eq('id',u.id).maybeSingle();
-    if(!p){const tag=(localStorage.getItem('dngl-gate-tag')||'').slice(0,40);
-      const {error}=await sb.from('profiles').insert({id:u.id,email:u.email,gamer_tag:tag});
-      if(error){show('gWait');g('gWaitTag').textContent=u.email;msg('Your request could not be saved ('+error.message+'). Tell NOTIINATE in the Discord.');clearTimeout(check.t);check.t=setTimeout(()=>check().catch(()=>{}),20000);return;}
-      notify(u.email,tag);
-      p={approved:false,gamer_tag:tag};}
-    msg('');if(p.approved){open();return;}
-    g('gWaitTag').textContent=p.gamer_tag||u.email;show('gWait');
-    /* keep checking every 20 seconds, so they're let in as soon as you tick "approved" */
-    clearTimeout(check.t);check.t=setTimeout(()=>{if(!g('gWait').hidden)check().catch(()=>{});},20000);
-  }
-  g('gSend').onclick=async()=>{msg('');const email=g('gEmail').value.trim(),tag=g('gTag').value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please enter a valid email.');return;}
-    try{localStorage.setItem('dngl-gate-tag',tag);localStorage.setItem('dngl-gate-email',email);}catch(e){}
-    notify(email,tag);
-    g('gSend').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});g('gSend').disabled=false;
-    if(error){msg(error.message);return;}g('gSentTo').textContent=email;show('gSent');};
-  g('gBack').onclick=()=>show('gReq');
+        what_to_do:'Open Supabase > Table Editor > access and set approved to TRUE.'})}).catch(()=>{});}
+  /* waiting screen: check every 20 seconds and let them in as soon as they're approved */
+  function waitFor(email,tag){g('gWaitTag').textContent=tag||email;show('wait');clearTimeout(timer);
+    const poll=async()=>{try{const st=await status(email);if(st==='approved'){open();return;}if(st==='none'){try{localStorage.removeItem(LS);}catch(e){}show('start');msg('Your request was removed. You can request access again.');return;}}catch(e){}
+      if(!g('gWait').hidden)timer=setTimeout(poll,20000);};
+    timer=setTimeout(poll,20000);}
+  async function start(){
+    let email='';try{email=localStorage.getItem(LS)||'';}catch(e){}
+    if(!email){show('start');return;}
+    g('gEmailIn').value=email;
+    try{const st=await status(email);if(st==='approved'){open();return;}if(st==='pending'){waitFor(email);return;}}catch(e){show('start');msg('Could not reach the login service. Try again in a moment.');return;}
+    show('start');}
   g('tabIn').onclick=()=>tab('in');g('tabReq').onclick=()=>tab('req');
-  g('gSendIn').onclick=async()=>{msg('');const email=g('gEmailIn').value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('Please enter a valid email.');return;}
-    try{localStorage.setItem('dngl-gate-email',email);}catch(e){}g('gSendIn').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});g('gSendIn').disabled=false;
-    if(error){msg(/not found|signups not allowed|not allowed/i.test(error.message)?"We couldn't find that email. Tap Request access to ask NOTIINATE for access.":error.message);return;}
-    g('gSentTo').textContent=email;show('gSent');};
-  try{const le=localStorage.getItem('dngl-gate-email');if(le)g('gEmailIn').value=le;}catch(e){}
+  g('gSendIn').onclick=async()=>{msg('');const email=g('gEmailIn').value.trim().toLowerCase();if(!okEmail(email)){msg('Please enter a valid email.');return;}
+    g('gSendIn').disabled=true;let st;try{st=await status(email);}catch(e){msg('Could not reach the login service. Try again in a moment.');}g('gSendIn').disabled=false;if(!st)return;
+    if(st==='approved'){try{localStorage.setItem(LS,email);}catch(e){}open();}
+    else if(st==='pending'){try{localStorage.setItem(LS,email);}catch(e){}waitFor(email);}
+    else msg("We couldn't find that email. Tap Request access to ask NOTIINATE for access.");};
+  g('gSend').onclick=async()=>{msg('');const email=g('gEmail').value.trim().toLowerCase(),tag=g('gTag').value.trim().slice(0,40);
+    if(!okEmail(email)){msg('Please enter a valid email.');return;}
+    g('gSend').disabled=true;const {data:st,error}=await sb.rpc('request_access',{p_email:email,p_tag:tag});g('gSend').disabled=false;
+    if(error){msg('Your request could not be sent ('+error.message+'). Tell NOTIINATE in the Discord.');return;}
+    try{localStorage.setItem(LS,email);}catch(e){}
+    if(st==='approved'){open();return;}
+    if(st==='new')notify(email,tag);
+    waitFor(email,tag);};
   g('gEmailIn').onkeydown=e=>{if(e.key==='Enter')g('gSendIn').click();};
-  g('gOut').onclick=async()=>{await sb.auth.signOut();show('gReq');};
-  sb.auth.onAuthStateChange(()=>check());
-  check().catch(e=>{show('gReq');msg('Could not reach the login service. Try again in a moment.');});
+  g('gOut').onclick=()=>{clearTimeout(timer);try{localStorage.removeItem(LS);}catch(e){}g('gEmailIn').value='';show('start');};
+  gate.hidden=false;document.body.classList.add('locked');hidePick();
+  start();
 }
 }
 </script>
