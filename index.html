@@ -248,7 +248,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
 
 </div>
 </main>
-<p class="muted" style="text-align:center;font-size:11px;opacity:.6;margin:4px 0 18px">&copy; 2026 NOTIINATE &middot; #TEAMDNGL. All rights reserved.</p>
+<p class="muted" style="text-align:center;font-size:11px;opacity:.6;margin:4px 0 18px">&copy; 2026 NOTIINATE &middot; #TEAMDNGL. All rights reserved. &middot; <a href="#" id="admLink" style="color:inherit">Admin</a></p>
 
 <style>
 .bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0620';
+const VER='2026-12-08-0630';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1277,6 +1277,28 @@ if(!OVMODE){
 }
 </script>
 
+
+<dialog id="admDlg" aria-labelledby="admT">
+  <h2 id="admT">Admin: access requests</h2>
+  <div id="admLogin"><p class="muted">Enter your admin passcode.</p><input id="admPass" type="password" autocomplete="current-password" placeholder="Admin passcode"><div class="row"><button class="btn pri" id="admGo" type="button">Unlock</button><button class="btn" type="button" data-close>Close</button></div></div>
+  <div id="admMain" hidden>
+    <div class="row admbar"><button class="btn" id="admRefresh" type="button">Refresh</button><label class="muted"><input type="checkbox" id="admPend"> Waiting only</label><button class="btn" id="admLock" type="button">Lock</button><button class="btn" type="button" data-close>Close</button></div>
+    <div id="admList" class="admlist"></div>
+  </div>
+  <p class="gmsg" id="admMsg"></p>
+</dialog>
+<style>
+#admDlg{width:min(720px,94vw);background:#1a1512;color:var(--ink);border:1px solid rgba(255,122,26,.45);border-radius:16px;padding:20px}
+#admDlg::backdrop{background:rgba(0,0,0,.7)}
+#admDlg input[type=password]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#100d0b;color:var(--ink);font-size:16px;box-sizing:border-box;margin:6px 0 12px}
+#admDlg .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.admbar{margin-bottom:10px}
+.admlist{max-height:60vh;overflow:auto;display:grid;gap:8px}
+.admrow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#100d0b;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.admrow b{display:block}.admrow small{color:var(--dim)}.admrow .st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+.admrow .st.ok{background:rgba(80,200,120,.18);color:#7be3a0}.admrow .st.wait{background:rgba(255,122,26,.18);color:var(--or2)}
+.admrow .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.admrow .st{line-height:1.4;height:auto}#admDlg label{display:flex;align-items:center;gap:6px}.admrow .btn{padding:6px 10px;font-size:13px}
+#admDlg .gmsg{color:var(--bad);min-height:1em;margin:10px 0 0;font-size:14px}
+</style>
 <!-- ===== Login: people request access, you approve them in Supabase ===== -->
 <div id="gate" hidden>
   <div class="gbox">
@@ -1368,6 +1390,29 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   g('gEmailIn').onkeydown=e=>{if(e.key==='Enter')g('gSendIn').click();};
   g('gOut').onclick=()=>{clearTimeout(timer);try{localStorage.removeItem(LS);}catch(e){}g('gEmailIn').value='';show('start');};
   gate.hidden=false;document.body.classList.add('locked');hidePick();
+
+  /* ---- admin panel: approve or remove people from inside the tracker (needs the admin passcode) ---- */
+  const A=id=>document.getElementById(id),adm=A('admDlg');let pass='';try{pass=sessionStorage.getItem('dngl-adm')||'';}catch(e){}
+  const amsg=t=>A('admMsg').textContent=t||'';
+  const esc2=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function admLoad(){amsg('');const {data,error}=await sb.rpc('admin_list',{p_pass:pass});
+    if(error){pass='';try{sessionStorage.removeItem('dngl-adm');}catch(e){}A('admMain').hidden=true;A('admLogin').hidden=false;amsg(/passcode/i.test(error.message)?'Wrong passcode.':'Could not load: '+error.message);return;}
+    try{sessionStorage.setItem('dngl-adm',pass);}catch(e){}A('admLogin').hidden=true;A('admMain').hidden=false;
+    let rows=(data||[]).sort((a,b)=>(a.approved-b.approved)||new Date(b.created_at)-new Date(a.created_at));if(A('admPend').checked)rows=rows.filter(r=>!r.approved);
+    A('admList').innerHTML=rows.length?rows.map(r=>`<div class="admrow"><div><b>${esc2(r.gamer_tag||'(no gamer tag)')}</b><small>${esc2(r.email)} · ${new Date(r.created_at).toLocaleString()}</small></div>
+      <div class="acts"><span class="st ${r.approved?'ok':'wait'}">${r.approved?'Approved':'Waiting'}</span>
+      ${r.approved?`<button class="btn" data-e="${esc2(r.email)}" data-a="off">Unapprove</button>`:`<button class="btn pri" data-e="${esc2(r.email)}" data-a="on">Approve</button>`}
+      <button class="btn" data-e="${esc2(r.email)}" data-a="del">Remove</button></div></div>`).join(''):'<p class="muted">Nobody here yet.</p>';}
+  A('admLink').onclick=e=>{e.preventDefault();amsg('');A('admLogin').hidden=!!pass;A('admMain').hidden=!pass;adm.showModal();if(pass)admLoad();else A('admPass').focus();};
+  A('admGo').onclick=()=>{pass=A('admPass').value;A('admPass').value='';if(pass)admLoad();};
+  A('admPass').onkeydown=e=>{if(e.key==='Enter')A('admGo').click();};
+  A('admRefresh').onclick=admLoad;A('admPend').onchange=admLoad;
+  A('admLock').onclick=()=>{pass='';try{sessionStorage.removeItem('dngl-adm');}catch(e){}A('admMain').hidden=true;A('admLogin').hidden=false;};
+  adm.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>adm.close());
+  A('admList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const email=b.dataset.e,a=b.dataset.a;
+    if(a==='del'&&!confirm('Remove '+email+'? They will need to request access again.'))return;
+    b.disabled=true;const {error}=a==='del'?await sb.rpc('admin_remove',{p_pass:pass,p_email:email}):await sb.rpc('admin_set',{p_pass:pass,p_email:email,p_approved:a==='on'});
+    if(error){amsg(error.message);b.disabled=false;return;}admLoad();};
   start();
 }
 }
