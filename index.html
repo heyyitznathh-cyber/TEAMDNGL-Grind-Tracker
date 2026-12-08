@@ -356,11 +356,25 @@ dialog h2{font-size:28px;margin-bottom:4px}
     <label style="display:grid;gap:4px;font-size:14px;color:var(--dim);flex:1 1 240px">New grind name<input id="gName" maxlength="60" placeholder="e.g. Oryx Great One – Texas"></label>
     <button class="pri" type="submit">Start new grind</button>
   </form>
+  <div id="gBase" hidden>
+    <h3 style="margin:14px 0 4px;color:var(--or2)">Already been grinding this one?</h3>
+    <p class="muted" style="margin:0 0 8px">If you've already got stats for this grind from before, enter them here so your counters start from the right numbers. Leave a box empty for 0.</p>
+    <div class="basegrid">
+      <label>Kills<input type="number" min="0" inputmode="numeric" data-b="h"></label>
+      <label>Diamonds<input type="number" min="0" inputmode="numeric" data-b="d"></label>
+      <label>Great Ones<input type="number" min="0" inputmode="numeric" data-b="g"></label>
+      <label>Rares<input type="number" min="0" inputmode="numeric" data-b="r"></label>
+      <label>Super rares<input type="number" min="0" inputmode="numeric" data-b="sr"></label>
+      <label>Kills since last Great One<input type="number" min="0" inputmode="numeric" data-b="sinceG"></label>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" id="gBaseNo">No, start from 0</button><button type="button" class="pri" id="gBaseYes">Start with these stats</button></div>
+  </div>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button id="gClose" type="button">Close</button></div>
 </dialog>
 <div id="ovRoot"></div>
 <style id="theme">
 dialog#linkDlg{width:min(760px,95vw)}
+.basegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.basegrid label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.basegrid input{width:100%;box-sizing:border-box}
 /* Theme from the #TEAMDNGL banner: sunset orange through smoke, pine treeline, brushed orange lettering */
 :root{--bg:#0d0a08;--panel:rgba(20,14,10,.84);--line:rgba(255,122,26,.22);--ink:#f6efe6;--dim:#bcae9e;--or:#ff7a1a;--or2:#ffa040}
 html{background:#0b0807}
@@ -412,7 +426,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0720';
+const VER='2026-12-08-0730';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -661,12 +675,18 @@ function stats(ev){
   return o;
 }
 
+/* stats plus any starting numbers entered when the grind was made */
+function addBase(o,b,evs){if(!b)return o;for(const k of ['h','d','g','r','sr'])o[k]+=+b[k]||0;if(!evs.some(e=>e.k==='go'))o.sinceG+=+b.sinceG||0;return o;}
+function statsFor(scope){const ev=filt(scope),o=stats(ev);
+  if(scope==='species'){const g=curGrind();return g?addBase(o,g.base,ev):o;}
+  if(scope==='all'){for(const g of S.grinds)if(g.base)addBase(o,g.base,S.events.filter(e=>e.g===g.id));}
+  return o;}
 /* ---------- overlay mode ---------- */
 const OVMODE=new URLSearchParams(location.search).has('overlay');
 let lastSeen=null;
 let ovPrev={};
 /* everything the overlay needs, so it can also be sent to the live link */
-function overlayData(){const sc=S.ov.scope,st=stats(filt(sc)),l=S.events[S.events.length-1];
+function overlayData(){const sc=S.ov.scope,st=statsFor(sc),l=S.events[S.events.length-1];
   return{st:{h:st.h,r:st.r,sr:st.sr,d:st.d,g:st.g},sub:sc==='species'&&curGrind()?curGrind().name:sc==='all'?'All time':S.species+' · '+S.map,
     style:S.ov.style||'card',size:S.ov.size||100,head:S.ov.head!==false,bg:S.ov.bg,last:l?{id:l.id,k:l.k,t:l.t}:null};}
 let liveData=null;
@@ -730,7 +750,7 @@ let anLast='';
 function render(){
   if(!OVMODE&&anLast!==S.species){anLast=S.species;setTimeout(renderAnimal,0);}
   if(OVMODE)return;
-  const sc=S.scope, st=stats(filt(sc));
+  const sc=S.scope, st=statsFor(sc);
   $('scopeTitle').textContent=sc==='session'?'This session':sc==='species'?(curGrind()||{}).name||'This grind':'All time';
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===sc));
   $('tally').innerHTML=[['Kills',st.h,''],['Diamonds',st.d,'dia'],['Great Ones',st.g,'go'],['Rares',st.r,'rare'],['Super rares',st.sr,'sr'],['Since last GO',st.sinceG,'']]
@@ -752,7 +772,7 @@ function useGrind(id){const g=S.grinds.find(x=>x.id===id);if(!g)return;S.grind=g
 function newGrind(name){const g={id:uid(),name:name||`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()};S.grinds.push(g);useGrind(g.id);}
 function openPicker(){
   const list=[...S.grinds].sort((a,b)=>b.t-a.t);
-  $('gList').innerHTML=list.map(g=>{const st=stats(S.events.filter(e=>e.g===g.id));
+  $('gList').innerHTML=list.map(g=>{const ev=S.events.filter(e=>e.g===g.id),st=addBase(stats(ev),g.base,ev);
     return `<button class="gitem${g.id===S.grind?' on':''}" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><span>${esc(g.sp)} · ${esc(g.map)} · ${st.h} kills · last played ${new Date(g.t).toLocaleDateString()}</span><em>${st.g} GO · ${st.d} diamonds<br>${st.sinceG} since last GO</em></button>`}).join('');
   $('gName').value='';$('gName').placeholder=`e.g. ${S.species} Great One – ${S.map}`;
   if($('gDlg').showModal)$('gDlg').showModal();
@@ -767,7 +787,13 @@ $('grindDel').onclick=()=>{const g=curGrind(),n=S.events.filter(e=>e.g===g.id).l
   if(!S.grinds.length)S.grinds.push({id:uid(),name:`${S.species} – ${S.map}`,map:S.map,sp:S.species,t:Date.now()});
   useGrind(S.grinds[0].id);};
 $('gList').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;useGrind(b.dataset.g);$('gDlg').close();};
-$('gForm').onsubmit=e=>{e.preventDefault();newGrind($('gName').value.trim().slice(0,60));$('gDlg').close();};
+let gPend='';
+const gStep=b=>{$('gBase').hidden=!b;$('gForm').style.display=b?'none':'';$('gList').style.display=b?'none':'';$('gDlg').querySelector('p.muted').style.display=b?'none':'';$('gDlgT').textContent=b?'New grind':'Pick your grind';};
+$('gForm').onsubmit=e=>{e.preventDefault();gPend=$('gName').value.trim().slice(0,60);$('gBase').querySelectorAll('input').forEach(i=>i.value='');gStep(true);$('gBase').querySelector('input').focus();};
+$('gBaseNo').onclick=()=>{newGrind(gPend);gStep(false);$('gDlg').close();};
+$('gBaseYes').onclick=()=>{const b={};$('gBase').querySelectorAll('[data-b]').forEach(i=>{const v=Math.max(0,Math.floor(+i.value||0));if(v)b[i.dataset.b]=v;});
+  newGrind(gPend);const g=curGrind();if(g&&Object.keys(b).length){g.base=b;save();render();}gStep(false);$('gDlg').close();};
+$('gDlg').addEventListener('close',()=>gStep(false));
 $('gClose').onclick=()=>$('gDlg').close();
 openPicker();
 $('mapSel').onchange=e=>{S.map=e.target.value;const l=[...(MAPS[S.map]||[])].sort((a,b)=>a.localeCompare(b));if(l.length&&!l.includes(S.species)&&!(S.custom[S.map]||[]).includes(S.species))S.species=l[0];save();fillSp();render();};
