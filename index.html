@@ -533,7 +533,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-autostart';
+const VER='2026-12-08-popfallback';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -938,7 +938,9 @@ function pipRender(){
 async function openPip(){
   if(pipWin&&!pipWin.closed){pipWin.focus();return;}
   try{
-    pipWin=await documentPictureInPicture.requestWindow({width:340,height:210});
+    if(window.documentPictureInPicture)pipWin=await documentPictureInPicture.requestWindow({width:340,height:210});
+    else{pipWin=window.open('','dnglcounter','popup=yes,width=360,height=240');if(!pipWin){alert('Your browser blocked the pop-up. Allow pop-ups for this site, then try again.');return;}
+      pipWin.document.open();pipWin.document.write('<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>');pipWin.document.close();}
     const d=pipWin.document;d.title='#TEAMDNGL counter';
     const st=d.createElement('style');st.textContent=PIPCSS;d.head.appendChild(st);
     d.body.innerHTML=`<div class="h"><b id="pt"></b><span id="ps"></span></div><div class="g" id="pg"></div>
@@ -950,7 +952,8 @@ async function openPip(){
     pipPrev={};pipRender();
   }catch(e){pipWin=null;}
 }
-if(!OVMODE&&'documentPictureInPicture' in window){$('pipBtn').hidden=false;$('pipBtn').onclick=openPip;
+if(!OVMODE&&!/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)){$('pipBtn').hidden=false;$('pipBtn').onclick=openPip;
+  if(!window.documentPictureInPicture)$('pipBtn').title='Opens a small counter window. To keep it on top of your game, use Windows PowerToys Always On Top (Win+Ctrl+T)';
   setInterval(()=>{if(pipWin&&!pipWin.closed){const s2=pipWin.document.getElementById('ps');if(s2)s2.textContent=($('statusTxt')&&$('statusTxt').textContent)||'';}},1000);}
 function addEvent(k,auto,rare,extra){S.events.push(Object.assign({id:uid(),t:Date.now(),s:S.session,g:S.grind,map:S.map,sp:S.species,k,r:!!rare,a:!!auto},extra||{}));const g=curGrind();if(g){g.map=S.map;g.sp=S.species;g.t=Date.now();}save();render();if(stream&&$('liveLast'))setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
 
