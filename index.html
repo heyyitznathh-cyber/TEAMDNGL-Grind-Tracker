@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0420';
+const VER='2026-12-08-0430';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1070,7 +1070,7 @@ async function wikiFurPic(sp,fur,go){
 }
 let mockSeq=0;
 function pickFur(){const P=anState.P,w=anState.w||{};
-  if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'Picture: theHunter: COTW Wiki');else showAnPic('','');}
+  if(P.last)showAnPic(P.last.img,`Your last harvest${P.last.fur?' · '+P.last.fur:''}`);else if(w.img)showAnPic(w.img,'');else showAnPic('','');}
 const GO_SPECIES=['Whitetail Deer','Red Deer','Black Bear','Moose','Fallow Deer','Himalayan Tahr','Tahr','Red Fox','Ring-Necked Pheasant','Pheasant','Mule Deer','Wild Boar','Roe Deer','Taruca','Scimitar Horned Oryx','Gray Wolf','Grey Wolf','Jaguar'].map(nSp);
 const GO_FURS={FALLOWDEER:['Painted','Hooded','Silver','Golden','Mocha'],BLACKBEAR:['Chestnut','Cream','Glacier','Spirit','Spotted'],MOOSE:['Ashen','Birch','Oak','Speckled','Spruce','Two Tones'],
   ROEDEER:['Kindledawn','Wildfire','Ghostveil','Moonmarked','Mistbound','Rustveil'],REDDEER:['Spotted'],
