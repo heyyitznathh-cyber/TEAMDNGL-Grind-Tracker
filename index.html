@@ -369,6 +369,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 <div id="ovRoot"></div>
 <style id="theme">
 dialog#linkDlg{width:min(760px,95vw)}
+[hidden]{display:none!important}
 dialog#installDlg{width:min(560px,94vw)}ol.guide,ul.guide{padding-left:20px;line-height:1.5}ul.guide li{margin:0 0 8px}
 dialog#guideDlg{width:min(680px,95vw);max-height:92vh;overflow:auto}ol.guide{padding-left:20px;line-height:1.5}ol.guide li{margin:0 0 8px}ol.guide ul{margin:6px 0;padding-left:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -424,7 +425,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0930';
+const VER='2026-12-08-0940';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
