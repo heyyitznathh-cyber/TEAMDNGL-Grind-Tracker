@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0500';
+const VER='2026-12-08-0510';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1306,7 +1306,7 @@ body.locked{overflow:hidden}
 <script>
 {
 /* ---- fill these in from your Supabase project (Settings > API). Leave url empty to switch the login off. ---- */
-const AUTH={url:'',key:'',notifyEmail:''};
+const AUTH={url:'https://haixnzewjzxhinhxonkt.supabase.co',key:'sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx',notifyEmail:'heyyitznathh@gmail.com'};
 const isOverlay=new URLSearchParams(location.search).has('overlay');
 if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
   const sb=window.supabase.createClient(AUTH.url,AUTH.key,{auth:{persistSession:true,detectSessionInUrl:true}});
