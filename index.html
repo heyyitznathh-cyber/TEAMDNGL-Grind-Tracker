@@ -68,6 +68,7 @@ header h1 span{color:var(--ink)}
     <div class="setgrp">
       <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
       <select id="srcSel" aria-label="Capture card"><option value="find">Find my capture card…</option></select>
+      <select id="resSel" aria-label="Capture resolution" title="The tracker asks your capture card for this size. Pick the one your card is already running at so it doesn't switch modes."><option value="720-30">720p · 30fps</option><option value="720-60">720p · 60fps</option><option value="1080-30">1080p · 30fps</option><option value="1080-60">1080p · 60fps</option><option value="1440-60">1440p · 60fps</option><option value="2160-30">4K · 30fps</option><option value="2160-60">4K · 60fps</option></select>
       <button class="pri" id="capBtn">Start capture</button>
       <button id="popBtn">Overlay link</button>
     </div>
@@ -743,7 +744,7 @@ function isRare(fur,sp){const f=nFur(fur);if(!f||/FABLED/.test(f))return false;c
 /* re-check saved auto harvests with the rare list */
 function recheckRares(){for(const e of S.events){if(!e.a||!e.fur||e.md===undefined)continue;const r=isRare(e.fur,e.sp);
   e.k=e.md==='go'?'go':e.md==='diamond'?(r?'sr':'diamond'):r?'rare':'harvest';e.r=r&&e.k==='go';}}
-const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled',furs:{}};
+const DEF={events:[],session:uid(),map:'Texas',species:'Scimitar Horned Oryx',custom:{},tpl:{},thr:{marker:.8,diamond:.85,go:.85,rare:.85},auto:true,scope:'session',ov:{bg:'transparent',scope:'species'},mode:'auto',follow:true,res:'1080-30',preview:false,grinds:[],grind:null,area:null,rareWords:'Albino, Melanistic, Leucistic, Piebald, Crested, Spirit, Dilute, Spotted, Mottled',furs:{}};
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S=Object.assign({},DEF,d);S.thr=Object.assign({},DEF.thr,d.thr);S.ov=Object.assign({},DEF.ov,d.ov);if(!Array.isArray(S.events))S.events=[];
   if(!Array.isArray(S.grinds))S.grinds=[];
@@ -1591,6 +1592,11 @@ if(!OVMODE){
   setMode('auto');applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   ($('meters')||{}).oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
+  /* capture resolution: ask the card for the size it already runs at, so the tracker doesn't force it into another mode */
+  const RES={'720':[1280,720],'1080':[1920,1080],'1440':[2560,1440],'2160':[3840,2160]};
+  const resC=()=>{const [h,f]=String(S.res||'1080-30').split('-');const wh=RES[h]||RES['1080'];return{width:{ideal:wh[0]},height:{ideal:wh[1]},frameRate:{ideal:+f||30}};};
+  if($('resSel')){if(![...$('resSel').options].some(o=>o.value===S.res))S.res='1080-30';$('resSel').value=S.res;
+    $('resSel').onchange=async e=>{S.res=e.target.value;save();if(stream){stopCap();await $('capBtn').onclick();}};}
   /* capture card picker */
   async function listDevices(){
     const sel=$('srcSel');let devs=[];
@@ -1619,10 +1625,10 @@ if(!OVMODE){
     if(src==='find'){await $('srcSel').onchange({target:{value:'find'}});src=$('srcSel').value;if(src==='find'){alert('No capture card found. Check it is plugged in, then try again.');return;}}
     if(src==='pc'){
       /* PC players: share the game window (or the whole screen) instead of a capture card */
-      try{stream=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
+      try{stream=await navigator.mediaDevices.getDisplayMedia({video:{...resC(),frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
       catch(e){if(e.name!=='NotAllowedError')alert('Could not share your screen. Try again and pick your game window (or Entire screen).');return;}
     }else try{
-      stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:false});
+      stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:src},...resC(),aspectRatio:{ideal:16/9}},audio:false});
     }catch(e){
       alert(e.name==='NotReadableError'?'Your capture card is being used by another app. Close it there (or turn on sharing in your capture card software), then try again.'
         :'Could not open that device. Check it is plugged in, allow camera access in the address bar, and try again.');
