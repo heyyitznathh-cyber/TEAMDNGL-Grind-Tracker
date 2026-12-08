@@ -406,7 +406,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0630';
+const VER='2026-12-08-0640';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -1413,6 +1413,8 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
     if(a==='del'&&!confirm('Remove '+email+'? They will need to request access again.'))return;
     b.disabled=true;const {error}=a==='del'?await sb.rpc('admin_remove',{p_pass:pass,p_email:email}):await sb.rpc('admin_set',{p_pass:pass,p_email:email,p_approved:a==='on'});
     if(error){amsg(error.message);b.disabled=false;return;}admLoad();};
+  /* open straight to the admin panel with …/TEAMDNGL-Grind-Tracker/#admin */
+  const admHash=()=>{if(location.hash==='#admin')A('admLink').click();};window.addEventListener('hashchange',admHash);setTimeout(admHash,300);
   start();
 }
 }
