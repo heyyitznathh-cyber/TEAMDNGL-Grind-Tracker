@@ -447,7 +447,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0840';
+const VER='2026-12-08-0850';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -763,7 +763,7 @@ function fillMaps(){$('mapSel').innerHTML=Object.keys(MAPS).map(m=>`<option${m==
 function fillSp(){
   /* only the animals on the chosen map (plus any the reader found there) */
   /* never list a map name as an animal (old saves could have one typed into the species box) */
-  const isMap=x=>Object.keys(MAPS).some(m=>nSp(m)===nSp(x));
+  const isMap=isMapName;
   for(const m in S.custom)S.custom[m]=(S.custom[m]||[]).filter(x=>x&&!isMap(x));
   const list=[...new Set([...(MAPS[S.map]||[]),...(S.custom[S.map]||[])])].sort((a,b)=>a.localeCompare(b));
   if(!S.species||isMap(S.species)){S.species=list[0]||'';save();}
@@ -802,6 +802,15 @@ function openPicker(){
   $('gName').value='';$('gName').placeholder=`e.g. ${S.species} Great One – ${S.map}`;
   if($('gDlg').showModal)$('gDlg').showModal();
 }
+/* repair: grinds or harvests saved with a map name as the animal get their real animal back */
+(function fixMapAnimals(){let ch=false;
+  for(const g of S.grinds){if(!isMapName(g.sp))continue;
+    const c={};for(const e of S.events)if(e.g===g.id&&e.sp&&!isMapName(e.sp))c[e.sp]=(c[e.sp]||0)+1;
+    const fromName=ALL.find(a=>nSp(g.name||'').startsWith(nSp(a)));
+    g.sp=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||fromName||(MAPS[g.map]||[])[0]||g.sp;ch=true;}
+  for(const e of S.events)if(e.sp&&isMapName(e.sp)){const g=S.grinds.find(x=>x.id===e.g);if(g&&!isMapName(g.sp)){e.sp=g.sp;ch=true;}}
+  if(isMapName(S.species)){const g=S.grinds.find(x=>x.id===S.grind);if(g&&!isMapName(g.sp))S.species=g.sp;ch=true;}
+  if(ch)save();})();
 fillMaps();fillGrinds();render();
 $('grindSel').onchange=e=>useGrind(e.target.value);
 $('grindNew').onclick=openPicker;$('grindPick').onclick=openPicker;
@@ -1000,8 +1009,10 @@ async function getOcr(){
 }
 async function readRg(k){const w=await getOcr();const r=await w.recognize(cropFor(k));return (r.data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}
 const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
+/* a map or reserve name (e.g. "TE AWAROA NATIONAL PARK") must never be treated as an animal */
+function isMapName(x){const u=String(x||'').toUpperCase().normalize('NFD');return Object.keys(MAPS).some(m=>nSp(m)===nSp(x))||(()=>{try{return !!matchMap(u);}catch(e){return false;}})()||/NATIONAL|PARK\b|RESERVE|PRESERVE|HUNTING|SANCTUARY|RANCH|ISLAND|COAST|VALLEY|MOUNTAINS/.test(u);}
 function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Object.values(S.custom).flat()];
-  return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n)||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)?title(t):null);}
+  return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n&&!isMapName(s))||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)&&!isMapName(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
 /* read the whole left panel once and pick values by their labels, so small layout shifts don't matter */
 async function readPanel(){const w=await getOcr();const r=await w.recognize(cropFor('panel'));const t=String(r.data.text||'').toUpperCase();($('rawOut')||{}).textContent=`Picture: ${vid.videoWidth}×${vid.videoHeight}${cardArea?' (inside black bars)':''}\n\n`+t;return t;}
