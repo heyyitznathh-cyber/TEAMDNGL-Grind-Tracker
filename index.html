@@ -413,7 +413,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0900';
+const VER='2026-12-08-0910';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -977,6 +977,14 @@ async function readRg(k){const w=await getOcr();const r=await w.recognize(cropFo
 const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
 /* a map or reserve name (e.g. "TE AWAROA NATIONAL PARK") must never be treated as an animal */
 function isMapName(x){const u=String(x||'').toUpperCase().normalize('NFD');return Object.keys(MAPS).some(m=>nSp(m)===nSp(x))||(()=>{try{return !!matchMap(u);}catch(e){return false;}})()||/NATIONAL|PARK\b|RESERVE|PRESERVE|HUNTING|SANCTUARY|RANCH|ISLAND|COAST|VALLEY|MOUNTAINS/.test(u);}
+/* is this harvest the animal picked in the Species box? true = yes, a name = a different animal, '' = can't tell (not counted) */
+function isGrindAnimal(rawName,rawFur){const want=nSp(S.species),got=nSp(tidy(String(rawName||'').toUpperCase()));
+  if(got){if(got===want||got.includes(want)||spNames(S.species).some(n=>nSp(n)===got)||lev(got,want)<=Math.max(2,Math.floor(want.length*.25)))return true;
+    const other=ALL.find(a=>nSp(a)===got||(got.length>4&&lev(got,nSp(a))<=Math.max(1,Math.floor(nSp(a).length*.2))));if(other&&nSp(other)!==want)return other;}
+  /* name unreadable: fall back to the fur, which must be one of this animal's furs */
+  const f=nFur(String(rawFur||'')),list=[...(FURS[want]||[]),...(RARE[want]||[]),...(GO_FURS[want]||[]).map(x=>'Fabled '+x)].map(nFur);
+  if(f&&list.some(x=>x===f||lev(x,f)<=Math.max(1,Math.floor(x.length*.25))))return true;
+  return '';}
 function matchSpecies(t){const n=t.replace(/[^A-Z]/g,'');const all=[...ALL,...Object.values(S.custom).flat()];
   return all.find(s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')===n&&!isMapName(s))||(/^[A-Z][A-Z'\- ]{2,38}$/.test(t)&&!isMapName(t)?title(t):null);}
 function matchMap(t){for(const m in MAPKEYS)if(MAPKEYS[m].some(k=>t.includes(k)))return m;return null;}
@@ -1243,7 +1251,8 @@ async function readHarvest(){
   if(!P.sc&&!(P.fur&&P.lv)){pending=null;if(shotPrev)showShot(shotPrev.src,shotPrev.cap);else{$('stageBg').hidden=true;$('stage').classList.remove('hasbg');$('shotCap').textContent='';$('shotSave').disabled=true;}
     $('readOut').textContent='Text reader: saw harvest words but could not read the details, so it was not counted (see the box below)';return;}
   /* only count the animal you're grinding */
-  {const hsp=matchSpecies(tidy(P.sp));if(hsp&&nSp(hsp)!==nSp(S.species)){pending=null;$('readOut').textContent=`Text reader: you harvested a ${hsp}, but this grind is ${S.species}, so it was not counted`;return;}}
+  {const ok=isGrindAnimal(P.sp,P.fur);if(ok!==true){pending=null;
+    $('readOut').textContent=ok?`Text reader: you harvested a ${ok}, but your Species is ${S.species}, so it was not counted`:`Text reader: couldn't confirm this was a ${S.species}, so it was not counted`;return;}}
   if(S.follow){const m=matchMap(P.res);if(m&&m!==S.map){S.map=m;if(!(MAPS[m]||[]).includes(S.species))S.custom[m]=[...new Set([...(S.custom[m]||[]),S.species])];fillMaps();}}
   const fur=P.fur?snapFur(P.fur,S.species):'',furT=fur?title(fur):'',sc=P.sc,medal=P.medal,lv=P.lv;
   const last=[...S.events].reverse().find(e=>e.a);
