@@ -145,11 +145,12 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
     <p class="muted" id="readOut" style="margin-bottom:0">Text reader: not started</p>
   </div>
   <div id="manualBox" hidden>
-  <p class="muted">Backup setup: open a harvest screen in the game, pick your template, drag the three boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</p>
+  <p class="muted">Backup setup: open a harvest screen in the game, pick your template, drag the five boxes onto the right spots (drag the little corner square to resize), then press <b>Save all boxes</b>.</p>
   <div class="row">
     <button id="preset-ps5" type="button">Template: PlayStation / Xbox</button>
     <button id="preset-pc" type="button">Template: PC</button>
     <button id="saveAll" class="pri" type="button" disabled>Save all boxes</button>
+    <button id="editTpl" type="button">Move my boxes</button>
     <button id="clearTpl" type="button">Reset</button>
     <button id="guideBtn" type="button">Setup guide</button>
   </div>
@@ -351,14 +352,16 @@ dialog h2{font-size:28px;margin-bottom:4px}
   <ol class="guide">
     <li><b>Start capture</b> and switch to <b>Manual boxes</b>.</li>
     <li>In the game, harvest an animal and stay on the <b>harvest screen</b>, so it's showing on the tracker.</li>
-    <li>Press <b>Template: PlayStation / Xbox</b> or <b>Template: PC</b>. Three dashed boxes appear on the screen.</li>
+    <li>Press <b>Template: PlayStation / Xbox</b> or <b>Template: PC</b>. Five dashed boxes appear on the screen.</li>
     <li>Drag each box so it sits like the picture above:
       <ul><li><b style="color:#d19bff">1. Fur label</b>: around the fur name on the <b>FUR TYPE</b> line. Leave room on the left for long names like "Erythristic Isabelline".</li>
-      <li><b style="color:#ffd34d">2. Badge marker</b>: around the medal name next to the badge (SILVER, DIAMOND, GREAT ONE…). Leave room for "GREAT ONE".</li>
-      <li><b>3. Harvest marker</b>: around the <b>XP · CASH · SESSION SCORE</b> row at the bottom. Just the words, not the numbers under them.</li></ul>
+      <li><b style="color:#8cff8c">2. Level</b>: around the value on the <b>DIFFICULTY</b> line, e.g. "4 – EASY" or "10 – FABLED".</li>
+      <li><b style="color:#ffd34d">3. Badge marker</b>: around the medal name next to the badge (SILVER, DIAMOND, GREAT ONE…). Leave room for "GREAT ONE".</li>
+      <li><b style="color:#ff9db0">4. Score</b>: around the number on the <b>TROPHY RATING</b> line.</li>
+      <li><b>5. Harvest marker</b>: around the <b>XP · CASH · SESSION SCORE</b> row at the bottom. Just the words, not the numbers under them.</li></ul>
       Drag the middle of a box to move it, and the little square on its corner to resize it.</li>
-    <li>Press <b>Save all boxes</b> while the harvest screen is still showing. The Harvest marker bar should jump to about 100%.</li>
-    <li>Make sure <b>Auto-count harvests</b> is ticked. Each harvest is counted and the reader line shows what it saw, e.g. "Diamond · fur Piebald (rare)".</li>
+    <li>Press <b>Save all boxes</b> while the harvest screen is still showing. The preview goes away and you get the same <b>NOW CAPTURING</b> screen as Auto-read. To adjust later, press <b>Move my boxes</b>. The tracker counts it as whichever animal you've picked in the Species box, so pick the right one first.</li>
+    <li>Make sure <b>Auto-count harvests</b> is ticked. Each harvest is counted and the reader line shows what it saw, e.g. "counted Diamond: Fallow Deer, Piebald (rare), level 5 – Medium, rating 249.99". The harvest picture shows behind NOW CAPTURING, just like Auto-read.</li>
   </ol>
   <p class="muted" style="font-size:13px">Something wrong? Press <b>Reset</b> to clear everything and start again from step 3.</p>
   <div class="row" style="justify-content:flex-end"><button type="button" id="guideClose" class="pri">Got it</button></div>
@@ -443,7 +446,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0800';
+const VER='2026-12-08-0830';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -475,7 +478,7 @@ const MAPS={
  'Texas':['Scimitar Horned Oryx','Père David\'s Deer','Ankole-Watusi','Sambar Deer','Blackbuck','Nilgai','Rio Grande Turkey','Desert Bighorn Sheep','Plains Bison','Pronghorn','Rocky Mountain Elk','Whitetail Deer','Wild Hog','Axis Deer','Fallow Deer','Barasingha']
 };
 const ALL=[...new Set(Object.values(MAPS).flat())].sort();
-const TPL={marker:{n:'Harvest marker',c:'#ffffff'},badge:{n:'Badge marker',c:'#ffd34d',read:1},rare:{n:'Fur label',c:'#d19bff',read:1}};
+const TPL={marker:{n:'Harvest marker',c:'#ffffff'},badge:{n:'Badge marker',c:'#ffd34d',read:1},rare:{n:'Fur label',c:'#d19bff',read:1},level:{n:'Level',c:'#8cff8c',read:1},score:{n:'Score',c:'#ff9db0',read:1}};
 const KIND={harvest:'Harvest',diamond:'Diamond',go:'Great One',rare:'Rare fur',sr:'Super rare'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -843,15 +846,17 @@ $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'appl
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
 $('guideBtn').onclick=()=>$('guideDlg').showModal();$('guideClose').onclick=()=>$('guideDlg').close();
 document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('guideImg').src='guide-'+b.dataset.gp+'.jpg';});
-$('clearTpl').onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;$('saveAll').disabled=true;save();drawOv();renderMeters();};
+$('clearTpl').onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;$('saveAll').disabled=true;save();renderMeters();if(window.__applyPv)window.__applyPv();else drawOv();};
 }
 
 /* ---------- capture + detection ---------- */
 const vid=$('vid'),ov=$('ov'),work=document.createElement('canvas'),wx=work.getContext('2d',{willReadFrequently:true});
 let stream=null,drag=null,box=null,scores={},loopT=null,drafts=null,dmove=null;
 /* starting positions of the three boxes on a 16:9 harvest screen, measured from real harvest screens */
-const PRESETS={ps5:{marker:{x:.1,y:.812,w:.19,h:.03},badge:{x:.147,y:.686,w:.095,h:.03},rare:{x:.155,y:.296,w:.14,h:.028}},
-  pc:{marker:{x:.055,y:.848,w:.21,h:.03},badge:{x:.108,y:.708,w:.09,h:.03},rare:{x:.12,y:.275,w:.152,h:.028}}};
+const PRESETS={ps5:{marker:{x:.1,y:.812,w:.19,h:.03},badge:{x:.147,y:.686,w:.095,h:.03},rare:{x:.155,y:.296,w:.14,h:.028},
+    level:{x:.225,y:.358,w:.07,h:.026},score:{x:.255,y:.723,w:.04,h:.026}},
+  pc:{marker:{x:.055,y:.848,w:.21,h:.03},badge:{x:.108,y:.708,w:.09,h:.03},rare:{x:.12,y:.275,w:.152,h:.028},
+    level:{x:.205,y:.345,w:.066,h:.026},score:{x:.232,y:.749,w:.042,h:.026}}};
 function grab(r,w,h){
   const vw=vid.videoWidth,vh=vid.videoHeight;work.width=w;work.height=h;
   wx.drawImage(vid,r.x*vw,r.y*vh,r.w*vw,r.h*vh,0,0,w,h);
@@ -891,19 +896,28 @@ function tick(){
   if(S.auto&&S.tpl.marker){
     if(seen&&!inHarvest){inHarvest=true;winEnd=now+1200;maxS={};setStatus('hit','Harvest screen');}
     if(inHarvest&&winEnd){
-      if(now>=winEnd){winEnd=0;(async()=>{const md=await readBadge(),fur=await readFurBox(),rare=!!fur&&isRare(fur,S.species);
-        addEvent(md==='go'?'go':md==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest',true,rare&&md==='go',{md,fur:fur||undefined});
-        const mdT=md?({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[md]:'no medal';
-        if(S.tpl.badge||S.tpl.rare)$('readOut').textContent=`Text reader: ${mdT}${S.tpl.rare?' · fur '+(fur||'not read')+(fur?(rare?' (rare)':' (common)'):''):''}`;})();}}
+      if(now>=winEnd){winEnd=0;pending=grabFrame();(async()=>{
+        const md=await readBadge(),fur=await readFurBox(),rare=!!fur&&isRare(fur,S.species);
+        const lt=await readBox('level'),lm=lt.match(/(\d{1,2})\s*[-–~]?\s*([A-Z][A-Z ]*)?/),lv=lm?lm[1]+(lm[2]?' – '+title(lm[2].trim()):''):'';
+        const st=await readBox('score'),sm=st.match(/([0-9]{1,4}[.,][0-9]{1,3})/),sc=sm?sm[1].replace(',','.'):'';
+        const last=[...S.events].reverse().find(e=>e.a);
+        if(last&&sc&&last.sc===sc&&last.fur===fur&&Date.now()-last.t<10*60e3){pending=null;$('readOut').textContent=`Text reader: same harvest as last time (${sc}), not counted again`;return;}
+        const k=md==='go'?'go':md==='diamond'?(rare?'sr':'diamond'):rare?'rare':'harvest';
+        addEvent(k,true,rare&&md==='go',{md,fur:fur||undefined,lv:lv||undefined,sc:sc||undefined});
+        const mdT=md?({go:'Great One',diamond:'Diamond',gold:'Gold',silver:'Silver',bronze:'Bronze'})[md]:'';const frame=pending;
+        savePic(S.species,fur,rare,frame);
+        takeShot(`${S.species} · ${[lv,sc,mdT,fur].filter(Boolean).join(' · ')} · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`);
+        $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${fur||'fur ?'}${fur?(rare?' (rare)':' (common)'):''}, level ${lv||'?'}, rating ${sc||'?'}`;})();}}
     if(inHarvest&&!winEnd&&now-lastMarker>1500){inHarvest=false;setStatus('on','Watching');}
   }
 }
-/* manual mode: read the fur name inside the Fur label box */
-async function readFurBox(){const t=S.tpl.rare;if(!t)return '';try{const w=await getOcr();
-  const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,k=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*k);oc.height=Math.round(sh*k);
+/* manual mode: read the text inside one of the boxes */
+async function readBox(k){const t=S.tpl[k];if(!t)return '';try{const w=await getOcr();
+  const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,z=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*z);oc.height=Math.round(sh*z);
   ox.drawImage(vid,r.x*vw,r.y*vh,sw,sh,0,0,oc.width,oc.height);const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
   for(let i=0;i<p.length;i+=4){const v=(255-(.299*p[i]+.587*p[i+1]+.114*p[i+2]))>150?255:0;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}ox.putImageData(im,0,0);
-  return snapFur(String((await w.recognize(oc)).data.text||''),S.species);}catch(e){return '';}}
+  return String((await w.recognize(oc)).data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}catch(e){return '';}}
+async function readFurBox(){const t=await readBox('rare');return t?snapFur(t,S.species):'';}
 /* manual mode: read the medal name inside the Badge marker box */
 async function readBadge(){const t=S.tpl.badge;if(!t)return '';try{const w=await getOcr();
   const vw=vid.videoWidth,vh=vid.videoHeight,r=t.r,sw=r.w*vw,sh=r.h*vh,k=Math.max(1,Math.min(4,120/sh));oc.width=Math.round(sw*k);oc.height=Math.round(sh*k);
@@ -924,7 +938,7 @@ function buildMeters(){
 }
 function renderMeters(){
   for(const k in TPL){const m=$('m-'+k);if(!m)continue;const has=!!S.tpl[k],v=Math.max(0,scores[k]||0),th=S.thr[k]||.85;
-    if(TPL[k].read){$('mr-'+k).textContent=has?(k==='rare'?'Set: reads the fur name and checks if it is common or rare':'Set: reads the medal name inside this box'):'Not set';continue;}
+    if(TPL[k].read){$('mr-'+k).textContent=has?({rare:'Set: reads the fur and checks if it is common or rare',badge:'Set: reads the medal',level:'Set: reads the level',score:'Set: reads the trophy score'}[k]):'Not set';continue;}
     m.classList.toggle('ok',has&&v>=th);m.querySelector('.bar i').style.width=(has?v*100:0).toFixed(0)+'%';
     m.querySelector('.bar b').style.left=th*100+'%';m.querySelector('.pct').textContent=has?(v*100).toFixed(0)+'%':'not set';}
 }
@@ -1295,7 +1309,7 @@ if(!OVMODE){
   $('anRare').onclick=tileTap;$('anGO').onclick=tileTap;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
 
-  const applyPv=()=>{$('stage').classList.toggle('nopv',S.mode!=='manual');drawOv();};
+  const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));drawOv();};window.__applyPv=applyPv;
   setMode(S.mode);applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   $('meters').oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
@@ -1340,7 +1354,8 @@ if(!OVMODE){
   };
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
   /* template boxes: drag to move, drag the corner square to resize */
-  const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;$('saveAll').disabled=false;drawOv();};
+  const usePreset=k=>{const A=getArea(),P=PRESETS[k];drafts={};for(const n in P){const b=P[n];drafts[n]={x:A.x+b.x*A.w,y:A.y+b.y*A.h,w:b.w*A.w,h:b.h*A.h};}box=null;$('saveAll').disabled=false;window.__applyPv();};
+  $('editTpl').onclick=()=>{if(!Object.keys(S.tpl).length)return;drafts={};for(const k in S.tpl)drafts[k]={...S.tpl[k].r};$('saveAll').disabled=false;window.__applyPv();};
   $('preset-ps5').onclick=()=>usePreset('ps5');$('preset-pc').onclick=()=>usePreset('pc');
   const hitDraft=p=>{if(!drafts)return null;const r=ov.getBoundingClientRect(),tx=10/r.width,ty=10/r.height;
     for(const k of Object.keys(drafts).reverse()){const b=drafts[k];if(Math.abs(p.x-(b.x+b.w))<tx&&Math.abs(p.y-(b.y+b.h))<ty)return {k,t:'size'};}
@@ -1352,7 +1367,7 @@ if(!OVMODE){
     box={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawOv();};
   ov.onpointerup=()=>{drag=null;dmove=null;};
   $('saveAll').onclick=()=>{if(!stream){alert('Start capture first.');return;}if(!drafts)return;
-    for(const k in drafts)S.tpl[k]=makeTpl(drafts[k]);drafts=null;$('saveAll').disabled=true;save();drawOv();renderMeters();};
+    for(const k in drafts)S.tpl[k]=makeTpl(drafts[k]);drafts=null;$('saveAll').disabled=true;save();renderMeters();window.__applyPv();};
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
     if(!stream){alert('Start capture first.');return;}
     const k=b.dataset.save;if((!box||box.w<.005||box.h<.005)&&drafts&&drafts[k]){S.tpl[k]=makeTpl(drafts[k]);delete drafts[k];if(!Object.keys(drafts).length){drafts=null;$('saveAll').disabled=true;}save();drawOv();renderMeters();return;}
