@@ -426,7 +426,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-0730';
+const VER='2026-12-08-0740';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -741,7 +741,11 @@ if(OVMODE){
 function fillMaps(){$('mapSel').innerHTML=Object.keys(MAPS).map(m=>`<option${m===S.map?' selected':''}>${esc(m)}</option>`).join('');fillSp();}
 function fillSp(){
   /* only the animals on the chosen map (plus any the reader found there) */
+  /* never list a map name as an animal (old saves could have one typed into the species box) */
+  const isMap=x=>Object.keys(MAPS).some(m=>nSp(m)===nSp(x));
+  for(const m in S.custom)S.custom[m]=(S.custom[m]||[]).filter(x=>x&&!isMap(x));
   const list=[...new Set([...(MAPS[S.map]||[]),...(S.custom[S.map]||[])])].sort((a,b)=>a.localeCompare(b));
+  if(!S.species||isMap(S.species)){S.species=list[0]||'';save();}
   if(S.species&&!list.includes(S.species))list.unshift(S.species);
   $('spIn').innerHTML=list.map(s=>`<option${s===S.species?' selected':''}>${esc(s)}</option>`).join('');
   $('spIn').value=S.species;
