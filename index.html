@@ -259,7 +259,7 @@ main.nl .discord{grid-area:disc}
 
 </div>
 </main>
-<p class="muted" style="text-align:center;font-size:11px;opacity:.6;margin:4px 0 18px">&copy; 2026 NOTIINATE &middot; #TEAMDNGL. All rights reserved. &middot; <a href="#" id="admLink" style="color:inherit">Admin</a></p>
+<p class="muted" style="text-align:center;font-size:11px;opacity:.6;margin:4px 0 18px">&copy; 2026 NOTIINATE &middot; #TEAMDNGL. All rights reserved. &middot; <a href="#" id="credLink" style="color:inherit">Credits</a> &middot; <a href="#" id="admLink" style="color:inherit">Admin</a></p>
 
 <style>
 .bot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 32px;max-width:1500px;margin:0 auto}
@@ -430,6 +430,16 @@ dialog h2{font-size:28px;margin-bottom:4px}
   <p class="muted" style="font-size:13px">The app is for PC only. Firefox and Safari can't install apps, so open this page in Chrome or Edge on your computer.</p>
   <div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="installClose">Got it</button></div>
 </dialog>
+<dialog id="credDlg" aria-labelledby="credT">
+  <h2 id="credT">Credits</h2>
+  <ul class="guide">
+    <li>Animal information and pictures: <a href="https://thehuntercotw.fandom.com/" target="_blank" rel="noopener" style="color:var(--or2)">theHunter: Call of the Wild Wiki</a> on Fandom, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:var(--or2)">CC BY-SA</a>. Pictures are shown as they are on the wiki.</li>
+    <li>Fur rarity data: community fur tables from theHunter: Call of the Wild players.</li>
+    <li>Text reading: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" style="color:var(--or2)">Tesseract.js</a> (Apache 2.0).</li>
+    <li>theHunter: Call of the Wild is a trademark of Expansive Worlds. This tracker is a fan-made tool and isn't made or endorsed by Expansive Worlds.</li>
+  </ul>
+  <div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="credClose">Close</button></div>
+</dialog>
 <dialog id="gDlg" aria-labelledby="gDlgT">
   <h2 id="gDlgT">Pick your grind</h2>
   <p class="muted" style="margin:0">Carry on where you left off, or start a new one.</p>
@@ -458,7 +468,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 <style id="theme">
 dialog#linkDlg{width:min(760px,95vw)}
 [hidden]{display:none!important}
-dialog#installDlg{width:min(560px,94vw)}ol.guide,ul.guide{padding-left:20px;line-height:1.5}ul.guide li{margin:0 0 8px}
+dialog#installDlg{width:min(560px,94vw)}dialog#credDlg{width:min(560px,94vw)}ol.guide,ul.guide{padding-left:20px;line-height:1.5}ul.guide li{margin:0 0 8px}
 dialog#guideDlg{width:min(680px,95vw);max-height:92vh;overflow:auto}ol.guide{padding-left:20px;line-height:1.5}ol.guide li{margin:0 0 8px}ol.guide ul{margin:6px 0;padding-left:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .basegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.basegrid label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.basegrid input{width:100%;box-sizing:border-box}
@@ -519,7 +529,7 @@ dialog{background:linear-gradient(#1d120b,#120c09);border-color:var(--or);box-sh
 
 <script>
 {
-const VER='2026-12-08-1230';
+const VER='2026-12-08-1240';
 /* self-update: GitHub Pages lets browsers keep an old copy, so check for a newer one and reload */
 if(!new URLSearchParams(location.search).has('overlay')){
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{
@@ -984,6 +994,7 @@ $('linkClose').onclick=()=>$('linkDlg').close();
 publishLive(true);setInterval(()=>publishLive(true),10*60*1000);
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`grind-tracker-backup-${new Date().toLocaleDateString('en-CA')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('impIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.events))throw 0;if(confirm(`Replace your current data with this backup (${d.events.length} harvests)?`)){localStorage.setItem(KEY,JSON.stringify(d));load();fillMaps();fillGrinds();render();drawOv();buildMeters();save();}}catch(x){alert('That file is not a Grind Tracker backup.');}e.target.value='';};
+$('credLink').onclick=e=>{e.preventDefault();$('credDlg').showModal();};$('credClose').onclick=()=>$('credDlg').close();
 ($('guideBtn')||{}).onclick=()=>($('guideDlg')||{}).showModal();($('guideClose')||{}).onclick=()=>($('guideDlg')||{}).close();
 document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));($('guideImg')||{}).src='guide-'+b.dataset.gp+'.jpg';});
 ($('clearTpl')||{}).onclick=()=>{S.tpl={};drafts=null;box=null;drag=null;dmove=null;($('saveAll')||{}).disabled=true;save();renderMeters();if(window.__applyPv)window.__applyPv();else drawOv();};
