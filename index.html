@@ -769,6 +769,7 @@ function save(){S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify
 /* ---- cloud save: the login code sends your grinds to the cloud and brings them back on any device or new address ---- */
 const DEVICE_KEYS=['area','tpl','session','syncedAt','dualArea'];
 const forget=ids=>{S.gone=[...new Set([...(S.gone||[]),...ids])].slice(-5000);};
+window.__S=()=>S; /* read-only view of the tracker's data, used by the app layout */
 window.DNGL={
   payload(){const o={};for(const k in S)if(!DEVICE_KEYS.includes(k))o[k]=S[k];return o;},
   merge(c){if(!c||typeof c!=='object')return;
@@ -1959,6 +1960,103 @@ if(AUTH.url&&AUTH.key&&!isOverlay&&window.supabase){
     ensure();setTimeout(()=>window.__rtSend('data',D.fresh()),1500);setInterval(()=>window.__rtSend('data',D.fresh()),60000);
   }
 })();
+</script>
+<!-- ---------- app layout: used by the desktop app (and ?app in a browser). Same features, laid out like a grind dashboard ---------- -->
+<style>
+body.app{--a-bg:#0b0d0c;--a-pan:#121513;--a-line:#232925;--a-lab:#c9cfc4;--a-mut:#7f897b;background:var(--a-bg)!important}
+body.app .hero{min-height:0!important;background:var(--a-bg)!important}
+body.app .hero-bg,body.app .hero-copy,body.app .hero::after,body.app #installBtn,body.app [aria-label="Animal"],body.app .topbar{display:none!important}
+body.app .nav{padding:8px 18px!important;border-bottom:1px solid var(--a-line)}
+body.app .nav .logo .mark{width:38px!important;height:38px!important}body.app .nav .logo .word{height:34px!important}
+body.app .nav .links a[href="#tracker"],body.app .nav .links a[href="#overlay"]{display:none}
+body.app header#tracker{position:static!important;padding:10px 18px!important;background:var(--a-pan)!important;border-bottom:1px solid var(--a-line)!important;box-shadow:none!important}
+body.app header#tracker .ctrls{justify-content:flex-start;max-width:none}
+body.app .setgrp{border-color:var(--a-line);background:transparent}
+body.app main.nl.a-grid{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);grid-template-areas:none!important;gap:16px;max-width:1700px;padding:16px 18px}
+body.app .a-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+body.app .panel{background:var(--a-pan)!important;border:1px solid var(--a-line)!important;border-radius:8px!important;box-shadow:none!important;padding:16px!important}
+body.app .panel h2,body.app .a-h{font-family:"Barlow Condensed",Impact,sans-serif!important;font-weight:600!important;font-size:15px!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--a-lab)!important;text-shadow:none!important;margin:0!important}
+body.app .a-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+body.app .a-spot{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--a-mut)}
+body.app .a-head .a-spot{margin-left:auto}body.app .a-head>h2{flex:none}
+body.app .a-spot.on{color:var(--or)}body.app .a-spot.hit{color:var(--gold)}
+body.app .stage{border-radius:4px;border:1px solid var(--a-line)}
+body.app .a-reads{margin-top:16px;padding-top:14px;border-top:1px solid var(--a-line)}
+body.app .a-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin-top:12px}
+body.app .a-f span{display:block;font-size:13px;color:var(--a-mut)}
+body.app .a-f b{display:block;font-size:16px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app .a-f b.dia{color:var(--dia)}body.app .a-f b.go{color:var(--gold)}body.app .a-f b.rare{color:var(--rare)}
+body.app .a-stats .tally{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;border-top:1px solid var(--a-line);border-bottom:1px solid var(--a-line)}
+body.app .a-stats .t{background:transparent!important;border:0!important;border-left:1px solid var(--a-line)!important;border-radius:0!important;text-align:left!important;padding:12px 14px!important}
+body.app .a-stats .t:first-child{border-left:0!important}
+body.app .a-stats .t .num{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(28px,2.6vw,40px)!important}
+body.app .a-stats .t small{font-size:13px!important;color:var(--a-mut)!important;margin-top:2px}
+body.app .a-stats .seg{margin-left:auto}
+body.app [aria-label="Harvest log"] .logwrap{max-height:none}
+body.app [aria-label="Harvest log"] table{font-size:14.5px}
+body.app [aria-label="Harvest log"] th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--a-mut);font-weight:600}
+body.app [aria-label="Harvest log"] td{border-color:var(--a-line)!important}
+body.app .a-add .add{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:10px}
+body.app .a-add .add button{opacity:1!important;font-size:14px!important;padding:8px!important}
+body.app .a-ov #ovStep1>h2,body.app .a-ov #ovStep1>p.muted:first-of-type{display:none}
+body.app .a-ov #ovStep1 .row{gap:8px 12px}
+body.app .a-ov #ovStep1 .row:last-child #linkClose{display:none}
+body.app .a-ov .ovprev iframe{height:220px}
+body.app #linkDlg #ovStep1{display:none!important}
+body.app [aria-label="Overlay and data"]>h2:first-child,body.app [aria-label="Overlay and data"]>p.muted:first-of-type,body.app #ovSetup{display:none!important}
+@media(max-width:1100px){body.app main.nl.a-grid{grid-template-columns:minmax(0,1fr)}body.app .a-fields{grid-template-columns:repeat(2,minmax(0,1fr))}body.app .a-stats .tally{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
+<script>
+{
+  const q=new URLSearchParams(location.search);
+  if(!q.has('overlay')&&!q.has('mini')&&(window.grindApp||q.has('app'))){
+    const $a=id=>document.getElementById(id),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+    document.body.classList.add('app');
+    const main=document.querySelector('main.nl');main.classList.add('a-grid');
+    const L=mk('div','a-col'),R=mk('div','a-col');main.prepend(L,R);
+    /* left: your game screen + what it reads */
+    const cap=document.querySelector('[aria-label="Capture and setup"]');L.appendChild(cap);
+    const hr=cap.querySelector('.row');hr.classList.add('a-head');hr.querySelector('h2').textContent='Your game screen';
+    const spot=mk('span','a-spot');spot.id='aSpot';spot.textContent='Not capturing';hr.insertBefore(spot,hr.lastElementChild);
+    const reads=mk('div','a-reads','<h3 class="a-h">What it reads</h3><div class="a-fields" id="aFields"></div>');
+    $a('shotCap').after(reads);
+    const autoRow=$a('autoChk').closest('.row'),autoBox=$a('autoBox');
+    /* left: counters, then kills */
+    const cbar=document.querySelector('.cbar');const st=mk('section','panel a-stats');st.setAttribute('aria-label','Counters');
+    const ch=cbar.querySelector('.row');ch.classList.add('a-head');st.append(ch,$a('miniNote'),$a('tally'));L.appendChild(st);
+    const log=document.querySelector('[aria-label="Harvest log"]');log.querySelector('h2').textContent='Kills';log.querySelector('.row').classList.add('a-head');L.appendChild(log);
+    /* right: add by hand, scanning, overlay designer, data, discord */
+    const add=mk('section','panel a-add','<div class="a-head"><h2>Add by hand</h2></div>');add.appendChild(cbar.querySelector('.add'));R.appendChild(add);
+    const scan=mk('section','panel a-scan','<div class="a-head"><h2>Scanning</h2></div>');scan.append(autoRow,autoBox);R.appendChild(scan);
+    const ov=mk('section','panel a-ov','<div class="a-head"><h2>Stream overlay</h2></div>');ov.id='aOverlay';ov.appendChild($a('ovStep1'));R.appendChild(ov);
+    const data=document.querySelector('[aria-label="Overlay and data"]');data.removeAttribute('id');ov.id='overlay';
+    const dh=[...data.querySelectorAll('h2')].find(h=>/data/i.test(h.textContent));if(dh)dh.classList.add('a-h');R.appendChild(data);
+    R.appendChild(document.querySelector('[aria-label="Discord"]'));
+    main.querySelectorAll(':scope>.leftcol,:scope>.side').forEach(e=>e.hidden=true);
+    /* overlay: the designer stays on the page; "Get my link" opens the link steps in a pop-up */
+    const dlg=$a('linkDlg');
+    $a('ovGetLink').addEventListener('click',()=>{setTimeout(()=>{$a('ovStep1').hidden=false;$a('ovStep2').hidden=false;if(!dlg.open)dlg.showModal();},0);});
+    $a('ovBack').onclick=()=>dlg.close();
+    const toOv=e=>{e.preventDefault();e.stopImmediatePropagation();ov.scrollIntoView({behavior:'smooth',block:'start'});};
+    $a('popBtn').addEventListener('click',toOv,true);
+    /* what it reads: the last harvest the tracker logged */
+    const MED={go:['Great One','go'],diamond:['Diamond','dia'],gold:['Gold',''],silver:['Silver',''],bronze:['Bronze','']};
+    const fill=()=>{
+      let e=null;try{const ev=window.__S().events;e=ev[ev.length-1]||null;}catch(x){}
+      const m=e?(e.md?MED[e.md]:e.k==='go'?MED.go:(e.k==='diamond'||e.k==='sr')?MED.diamond:null):null;
+      const rare=e&&(e.r||e.k==='rare'||e.k==='sr');
+      const f=[['Species',e&&e.sp],['Reserve',e&&e.map],['Medal',m&&m[0],m&&m[1]],['Score',e&&e.sc],['Level',e&&e.lv],['Fur',e&&(e.fur||(rare?'Rare':'')),rare?'rare':''],
+        ['Time',e&&new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})],['Counted',e&&(e.a?'Automatically':'By hand')]];
+      const g=$a('aFields');g.textContent='';
+      for(const [l,v,c] of f){const d=mk('div','a-f'),s=mk('span'),b=mk('b',c||'');s.textContent=l;b.textContent=v||'—';d.append(s,b);g.appendChild(d);}
+    };
+    new MutationObserver(fill).observe($a('log'),{childList:true});fill();
+    /* the label above the game screen follows the capture status */
+    const spotSync=()=>{const c=$a('status').className;spot.className='a-spot'+(/\bhit\b/.test(c)?' hit':/\bon\b/.test(c)?' on':'');
+      spot.textContent=/\bhit\b/.test(c)?'Harvest screen spotted':/\bon\b/.test(c)?'Watching':'Not capturing';};
+    new MutationObserver(spotSync).observe($a('status'),{attributes:true,attributeFilter:['class']});spotSync();
+  }
+}
 </script>
 </body>
 </html>
