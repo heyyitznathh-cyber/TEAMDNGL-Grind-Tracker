@@ -8,9 +8,10 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never",
-    "release": "electron-builder --win nsis --publish always",
-    "web": "node tools/copy-web.js"
+    "get-tracker": "node tools/get-tracker.js",
+    "web": "node tools/copy-web.js ../site",
+    "dist": "node tools/copy-web.js ../site && electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
   },
   "dependencies": {
     "electron-updater": "6.3.9"

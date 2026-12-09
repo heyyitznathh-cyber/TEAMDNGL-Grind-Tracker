@@ -10,7 +10,10 @@ const http = require('http');
 
 // fixed port: the tracker's saved settings belong to this address, so it must stay the same
 const PORTS = [47613, 47614, 47615];
-const WEB = path.join(__dirname, '..', 'web');
+// the installed app uses its own copy (web/). When you run it from VS Code, it uses the tracker files in the
+// site/ folder at the top of the repo instead, so your edits show up as soon as you press F5 / Reload.
+const DEV_SITE = path.join(__dirname, '..', '..', 'site');
+const WEB = (!app.isPackaged && fs.existsSync(path.join(DEV_SITE, 'index.html'))) ? DEV_SITE : path.join(__dirname, '..', 'web');
 let SITE = '';
 let SITE_HOST = '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
