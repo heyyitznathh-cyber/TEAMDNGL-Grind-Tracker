@@ -1251,9 +1251,9 @@ function detectBars(){
 }
 let capInfo='';
 function wordsOf(d){if(d.words&&d.words.length)return d.words;const out=[];for(const b of d.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])out.push(w);return out;}
-function cropFor(k){
+function cropFor(k,HT=2160){
   const [a,b,c,d]=RG[k],A=getArea(),vw=frameW(),vh=frameH();
-  const sx=(A.x+a*A.w)*vw,sy=(A.y+b*A.h)*vh,sw=(c-a)*A.w*vw,sh=(d-b)*A.h*vh,sc=2160/(A.h*vh);
+  const sx=(A.x+a*A.w)*vw,sy=(A.y+b*A.h)*vh,sw=(c-a)*A.w*vw,sh=(d-b)*A.h*vh,sc=HT/(A.h*vh);
   oc.width=Math.max(8,Math.round(sw*sc));oc.height=Math.max(8,Math.round(sh*sc));
   ox.drawImage(frameSrc(),sx,sy,sw,sh,0,0,oc.width,oc.height);
   const im=ox.getImageData(0,0,oc.width,oc.height),p=im.data;
@@ -1269,7 +1269,7 @@ async function getOcr(){
     $('readOut').textContent='Text reader: ready, waiting for a harvest screen';return w;})();
   return ocrLoading;
 }
-async function readRg(k){const w=await getOcr();const r=await w.recognize(cropFor(k));return (r.data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}
+async function readRg(k,HT){const w=await getOcr();const r=await w.recognize(cropFor(k,HT));return (r.data.text||'').toUpperCase().replace(/\s+/g,' ').trim();}
 const tidy=s=>s.replace(/[^A-Z0-9'.\- ]/g,'').replace(/\s+/g,' ').trim();
 /* a map or reserve name (e.g. "TE AWAROA NATIONAL PARK") must never be treated as an animal */
 function isMapName(x){const u=String(x||'').toUpperCase().normalize('NFD');return Object.keys(MAPS).some(m=>nSp(m)===nSp(x))||(()=>{try{return !!matchMap(u);}catch(e){return false;}})()||/NATIONAL|PARK\b|RESERVE|PRESERVE|HUNTING|SANCTUARY|RANCH|ISLAND|COAST|VALLEY|MOUNTAINS/.test(u);}
@@ -1563,13 +1563,24 @@ async function readHarvest(){
   $('readOut').textContent=`Text reader: counted ${KIND[k]}: ${S.species}, ${furT||'fur ?'}, level ${lv||'?'}, rating ${sc||'?'}`;
 }
 let autoBusy=false;
+/* cheap look at the corner before running the text reader: the harvest panel always has bright white text, and an unchanged picture needs no second read */
+let lastPrint=null,lastOcrT=0;
+function quickLook(){const [a,b,c,d]=RG.detect,A=getArea(),vw=frameW(),vh=frameH(),W=160,H=100;
+  oc.width=W;oc.height=H;ox.drawImage(frameSrc(),(A.x+a*A.w)*vw,(A.y+b*A.h)*vh,(c-a)*A.w*vw,(d-b)*A.h*vh,0,0,W,H);
+  const p=ox.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);let bright=0;
+  for(let i=0;i<W*H;i++){const v=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];g[i]=v;if(v>140)bright++;}
+  let diff=255;if(lastPrint){let t=0;for(let i=0;i<g.length;i++)t+=Math.abs(g[i]-lastPrint[i]);diff=t/g.length;}
+  lastPrint=g;return{bright:bright/(W*H),diff};}
 async function autoLoop(){
   autoT=null;if(!stream||S.mode!=='auto'||autoBusy)return;autoBusy=true;
   try{
     await freshFrame();
     if(frameW()){
       if(capMode!=='dual'&&Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
-      let t=await readRg('detect');
+      /* skip the text reader when there's clearly no harvest panel: no white text in the corner, or the same picture as last time (re-check every 3s anyway) */
+      if(!inHarvest){const q=quickLook();if(q.bright<.002||(q.diff<2.5&&Date.now()-lastOcrT<3000)){autoBusy=false;if(stream&&S.mode==='auto'&&!loopWorker)autoT=setTimeout(autoLoop,500);return;}}
+      lastOcrT=Date.now();
+      let t=await readRg('detect',inHarvest?2160:1080);
       let on=isHarvestText(t);
       if(!on&&!inHarvest)($('rawOut')||{}).textContent=`Watching (no harvest screen). Bottom-left of screen reads:\n${t||'(nothing)'}`;
       if(on){miss=0;if(!inHarvest){inHarvest=true;pending=grabFrame();showShot(pending.toDataURL('image/jpeg',.85),'Reading this harvest…');setStatus('hit','Harvest screen');if(S.auto)await readHarvest();else{takeShot('Harvest screen (auto-count is off)');$('readOut').textContent='Text reader: harvest screen seen (auto-count is off)';}}}
