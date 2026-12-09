@@ -1,13 +1,45 @@
 // #TEAMDNGL: Grind Tracker - desktop app.
-// Runs the same tracker as teamdngltracker.com in its own window, with app extras:
-// keeps scanning when minimised, no browser permission prompts, its own window picker
-// for LIVE Studio / PC capture, remembers its size, and updates itself from GitHub releases.
+// Carries its own copy of the tracker (the web/ folder, copied in when the app is built) and serves it
+// from a private server on this PC only, so it works without the website and the LIVE Studio overlay
+// link points at the app. Extras: keeps scanning when minimised, no permission prompts, its own window
+// picker for LIVE Studio / PC capture, remembers its size, and updates itself from GitHub releases.
 const { app, BrowserWindow, session, desktopCapturer, ipcMain, shell, Menu, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const http = require('http');
 
-const SITE = 'https://teamdngltracker.com/';
-const SITE_HOST = new URL(SITE).host;
+// fixed port: the tracker's saved settings belong to this address, so it must stay the same
+const PORTS = [47613, 47614, 47615];
+const WEB = path.join(__dirname, '..', 'web');
+let SITE = '';
+let SITE_HOST = '';
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon', '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav' };
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent((req.url || '/').split('?')[0].split('#')[0]);
+    if (p === '/' || p === '') p = '/index.html';
+    const file = path.normalize(path.join(WEB, p));
+    if (!file.startsWith(WEB)) { res.writeHead(403); return res.end(); }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404); return res.end('Not found'); }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      res.end(data);
+    });
+  });
+  return new Promise((resolve, reject) => {
+    let i = 0;
+    const tryNext = () => {
+      if (i >= PORTS.length) return reject(new Error('no free port'));
+      const port = PORTS[i++];
+      server.once('error', tryNext);
+      server.listen(port, '127.0.0.1', () => { server.removeAllListeners('error'); resolve(port); });
+    };
+    tryNext();
+  });
+}
 const STATE_FILE = () => path.join(app.getPath('userData'), 'window.json');
 
 let win = null;
@@ -72,6 +104,17 @@ function createWindow() {
     if (isMain && code !== -3) win.loadFile(path.join(__dirname, 'offline.html'));
   });
 
+  // app layout: no website welcome banner, just a slim top bar with the logo and links, straight into the tracker
+  win.webContents.on('dom-ready', () => {
+    if (!isOwn(win.webContents.getURL()) || /[?&](overlay|mini)\b/.test(win.webContents.getURL())) return;
+    win.webContents.insertCSS(`
+      .hero{min-height:0!important;background:#0b0d0c}
+      .hero-bg,.hero-copy,.hero::after,#installBtn{display:none!important}
+      .nav{padding:8px max(2vw,12px)!important;border-bottom:1px solid rgba(255,122,26,.18)}
+      .nav .logo .mark{width:40px!important;height:40px!important}.nav .logo .word{height:36px!important}
+      .nav .links a[href="#tracker"]{display:none}
+    `);
+  });
   win.loadURL(SITE);
   buildMenu();
 }
@@ -89,7 +132,7 @@ function buildMenu() {
     ] },
     { label: 'Help', submenu: [
       { label: 'Check for updates', click: () => checkUpdates(true) },
-      { label: 'Open website', click: () => shell.openExternal(SITE) },
+      { label: 'Open website', click: () => shell.openExternal('https://teamdngltracker.com/') },
       { label: 'Developer tools', accelerator: 'Ctrl+Shift+I', click: () => win && win.webContents.toggleDevTools() },
       { label: `Version ${app.getVersion()}`, enabled: false }
     ] }
@@ -164,8 +207,10 @@ function checkUpdates(manual) {
 
 ipcMain.on('app:retry', () => win && win.loadURL(SITE));
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   app.setAppUserModelId('com.teamdngl.grindtracker');
+  try { const port = await startServer(); SITE = `http://127.0.0.1:${port}/`; SITE_HOST = `127.0.0.1:${port}`; }
+  catch (e) { dialog.showErrorBox('Grind Tracker', 'The tracker could not start because its ports are in use. Close other copies of the tracker and try again.'); app.quit(); return; }
   setupPermissions();
   createWindow();
   setTimeout(() => checkUpdates(false), 8000);

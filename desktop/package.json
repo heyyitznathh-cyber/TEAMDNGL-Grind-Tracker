@@ -9,7 +9,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --publish never",
-    "release": "electron-builder --win nsis --publish always"
+    "release": "electron-builder --win nsis --publish always",
+    "web": "node tools/copy-web.js"
   },
   "dependencies": {
     "electron-updater": "6.3.9"
@@ -22,10 +23,24 @@
     "appId": "com.teamdngl.grindtracker",
     "productName": "TEAMDNGL Grind Tracker",
     "copyright": "NOTIINATE",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["src/**/*", "package.json"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "web/**/*",
+      "package.json"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png",
       "artifactName": "TEAMDNGL.Grind.Tracker.Setup.exe"
     },
@@ -39,6 +54,13 @@
       "uninstallDisplayName": "TEAMDNGL Grind Tracker",
       "runAfterFinish": true
     },
-    "publish": [{ "provider": "github", "owner": "heyyitznathh-cyber", "repo": "TEAMDNGL-Grind-Tracker", "releaseType": "release" }]
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "heyyitznathh-cyber",
+        "repo": "TEAMDNGL-Grind-Tracker",
+        "releaseType": "release"
+      }
+    ]
   }
 }
