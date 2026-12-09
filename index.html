@@ -69,6 +69,7 @@ header h1 span{color:var(--ink)}
       <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Not capturing</span></span>
       <select id="srcSel" aria-label="Capture card"><option value="find">Find my capture card…</option></select>
       <select id="resSel" aria-label="Capture resolution" title="The tracker runs your capture card at this size. When the card is shared with LIVE Studio, start the tracker first and LIVE Studio will use the same size."><option value="720-30">720p · 30fps</option><option value="720-60">720p · 60fps</option><option value="1080-30">1080p · 30fps</option><option value="1080-60">1080p · 60fps</option><option value="1440-60">1440p · 60fps</option><option value="2160-30">4K · 30fps</option><option value="2160-60">4K · 60fps</option></select>
+      <button type="button" id="dualBtn" hidden title="Pick the horizontal screen again">Change area</button>
       <button class="pri" id="capBtn">Start capture</button>
       <button id="popBtn">Overlay link</button>
     </div>
@@ -447,6 +448,13 @@ dialog h2{font-size:28px;margin-bottom:4px}
   </ul>
   <div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="credClose">Close</button></div>
 </dialog>
+<dialog id="dualDlg" aria-labelledby="dualT">
+  <h2 id="dualT">Find your horizontal screen</h2>
+  <p class="muted" style="margin:0 0 10px">Drag a box around the <b>horizontal (landscape) game screen</b> in LIVE Studio. It snaps to 16:9. The tracker remembers it, so you only do this once.</p>
+  <div class="dualWrap"><canvas id="dualCv" aria-label="Your LIVE Studio window. Drag a box around the horizontal screen."></canvas></div>
+  <p class="muted" id="dualMsg" style="margin:8px 0 0;font-size:14px">Tip: make the LIVE Studio window as big as you can. A bigger horizontal screen reads more reliably.</p>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" id="dualCancel">Cancel</button><button type="button" id="dualAuto">Find it for me</button><button type="button" class="pri" id="dualOk" disabled>Use this area</button></div>
+</dialog>
 <dialog id="gDlg" aria-labelledby="gDlgT">
   <h2 id="gDlgT">Pick your grind</h2>
   <p class="muted" style="margin:0">Carry on where you left off, or start a new one.</p>
@@ -476,6 +484,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
 dialog#linkDlg{width:min(760px,95vw)}
 [hidden]{display:none!important}
 dialog#installDlg{width:min(560px,94vw)}dialog#credDlg{width:min(560px,94vw)}ol.guide,ul.guide{padding-left:20px;line-height:1.5}ul.guide li{margin:0 0 8px}
+dialog#dualDlg{width:min(980px,96vw)}.dualWrap{background:#000;border-radius:10px;overflow:hidden;line-height:0}#dualCv{width:100%;height:auto;cursor:crosshair;touch-action:none}
 dialog#guideDlg{width:min(680px,95vw);max-height:92vh;overflow:auto}ol.guide{padding-left:20px;line-height:1.5}ol.guide li{margin:0 0 8px}ol.guide ul{margin:6px 0;padding-left:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .basegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.basegrid label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.basegrid input{width:100%;box-sizing:border-box}
@@ -758,7 +767,7 @@ const curGrind=()=>S.grinds.find(g=>g.id===S.grind);
 let bc=null;try{bc=new BroadcastChannel('dngl')}catch(e){}
 function save(){S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bc)bc.postMessage('u');if(!OVMODE_EARLY){publishLive();if(window.__cloudSave)window.__cloudSave();}}
 /* ---- cloud save: the login code sends your grinds to the cloud and brings them back on any device or new address ---- */
-const DEVICE_KEYS=['area','tpl','session','syncedAt'];
+const DEVICE_KEYS=['area','tpl','session','syncedAt','dualArea'];
 const forget=ids=>{S.gone=[...new Set([...(S.gone||[]),...ids])].slice(-5000);};
 window.DNGL={
   payload(){const o={};for(const k in S)if(!DEVICE_KEYS.includes(k))o[k]=S[k];return o;},
@@ -1223,7 +1232,8 @@ const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequen
 let ocr=null,ocrLoading=null,autoT=null,miss=0;
 const FULL={x:0,y:0,w:1,h:1};
 let cardArea=null,lastBars=0;
-function getArea(){return cardArea||FULL;}
+let capMode='';
+function getArea(){return (capMode==='dual'&&S.dualArea)?S.dualArea:(cardArea||FULL);}
 /* capture card: find the real picture inside black bars (letterbox/pillarbox) and report the aspect ratio */
 function detectBars(){
   const vw=frameW(),vh=frameH();if(!vw)return;
@@ -1556,7 +1566,7 @@ async function autoLoop(){
   try{
     await freshFrame();
     if(frameW()){
-      if(Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
+      if(capMode!=='dual'&&Date.now()-lastBars>5000){lastBars=Date.now();detectBars();setStatus($('status').className.includes('hit')?'hit':'on',$('statusTxt').textContent);}
       let t=await readRg('detect');
       let on=isHarvestText(t);
       if(!on&&!inHarvest)($('rawOut')||{}).textContent=`Watching (no harvest screen). Bottom-left of screen reads:\n${t||'(nothing)'}`;
@@ -1586,7 +1596,7 @@ if(!OVMODE){
   $('anPic').addEventListener('click',()=>{if(cyc&&cyc.sp===anState.sp&&cyc.list.length>1){cyc.i=(cyc.i+1)%cyc.list.length;showCyc();}});
   $('anRare').onclick=tileTap;$('anGO').onclick=tileTap;
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
-  $('autoStartChk').checked=!!S.autoStart;$('autoStartChk').onchange=e=>{S.autoStart=e.target.checked;save();if(S.autoStart&&$('srcSel').value==='pc')alert('Heads up: "PC: my game window" always needs you to click Start capture and pick the window. Your browser doesn\'t allow that to start by itself. It works automatically with a capture card.');};
+  $('autoStartChk').checked=!!S.autoStart;$('autoStartChk').onchange=e=>{S.autoStart=e.target.checked;save();if(S.autoStart&&($('srcSel').value==='pc'||$('srcSel').value==='dual'))alert('Heads up: "PC: my game window" always needs you to click Start capture and pick the window. Your browser doesn\'t allow that to start by itself. It works automatically with a capture card.');};
 
   const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));drawOv();};window.__applyPv=applyPv;
   setMode('auto');applyPv();
@@ -1597,12 +1607,45 @@ if(!OVMODE){
   const resC=(strict)=>{const [h,f]=String(S.res||'1080-30').split('-');const wh=RES[h]||RES['1080'];const fr=+f||30;return strict?{width:{exact:wh[0]},height:{exact:wh[1]},frameRate:{ideal:fr,max:fr}}:{width:{ideal:wh[0]},height:{ideal:wh[1]},frameRate:{ideal:fr}};};
   if($('resSel')){if(![...$('resSel').options].some(o=>o.value===S.res))S.res='1080-30';$('resSel').value=S.res;
     $('resSel').onchange=async e=>{S.res=e.target.value;save();if(stream){stopCap();await $('capBtn').onclick();}};}
+  /* dual layout: pick the horizontal screen inside the LIVE Studio window */
+  let dSnap=null,dBox=null,dDrag=null;
+  function dualInfo(){const A=S.dualArea;if(!A)return;const w=Math.round(A.w*frameW()),h=Math.round(A.h*frameH());
+    capInfo=`reading the horizontal screen (${w}×${h})${h<500?' · small: make LIVE Studio bigger for better reading':''}`;}
+  function dualDraw(){const c=$('dualCv'),g=c.getContext('2d');if(!dSnap)return;g.drawImage(dSnap,0,0);
+    if(dBox){const {x,y,w,h}=dBox;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,c.width,y);g.fillRect(0,y+h,c.width,c.height-y-h);g.fillRect(0,y,x,h);g.fillRect(x+w,y,c.width-x-w,h);
+      g.strokeStyle='#ff7a1a';g.lineWidth=Math.max(3,c.width/300);g.strokeRect(x,y,w,h);}
+    $('dualOk').disabled=!(dBox&&dBox.w>40);}
+  function dualPt(e){const c=$('dualCv'),r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];}
+  function dualFit(x0,y0,x1,y1){const c=$('dualCv');let w=Math.abs(x1-x0),h=w*9/16;if(Math.abs(y1-y0)>h){h=Math.abs(y1-y0);w=h*16/9;}
+    let x=x1<x0?x0-w:x0,y=y1<y0?y0-h:y0;x=Math.max(0,Math.min(x,c.width-w));y=Math.max(0,Math.min(y,c.height-h));return{x,y,w:Math.min(w,c.width),h:Math.min(h,c.height)};}
+  /* find it for me: the largest 16:9 block of picture that stands out from LIVE Studio's flat dark panels */
+  function dualAuto(){const c=$('dualCv');if(!dSnap)return null;const W=240,H=Math.round(240*c.height/c.width),t=document.createElement('canvas');t.width=W;t.height=H;const tg=t.getContext('2d');tg.drawImage(dSnap,0,0,W,H);
+    const p=tg.getImageData(0,0,W,H).data,L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+    const busy=new Uint8Array(W*H);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;busy[i]=(Math.abs(L[i]-L[i-1])+Math.abs(L[i]-L[i-W])>6||L[i]>70)?1:0;}
+    const S2=new Int32Array((W+1)*(H+1));for(let y=0;y<H;y++)for(let x=0;x<W;x++)S2[(y+1)*(W+1)+x+1]=busy[y*W+x]+S2[y*(W+1)+x+1]+S2[(y+1)*(W+1)+x]-S2[y*(W+1)+x];
+    const sum=(x,y,w,h)=>S2[(y+h)*(W+1)+x+w]-S2[y*(W+1)+x+w]-S2[(y+h)*(W+1)+x]+S2[y*(W+1)+x];
+    let best=null,bs=0;for(let w=Math.round(W*.95);w>=W*.2;w-=2){const h=Math.round(w*9/16);if(h>H)continue;for(let y=0;y+h<=H;y+=2)for(let x=0;x+w<=W;x+=2){const f=sum(x,y,w,h)/(w*h);if(f<.8)continue;
+      const ring=(sum(Math.max(0,x-3),Math.max(0,y-3),Math.min(W-Math.max(0,x-3),w+6),Math.min(H-Math.max(0,y-3),h+6))-sum(x,y,w,h))/Math.max(1,(Math.min(W-Math.max(0,x-3),w+6)*Math.min(H-Math.max(0,y-3),h+6))-w*h);
+      const sc=Math.pow(f,8)*(1-ring)*Math.sqrt(w*h);if(sc>bs){bs=sc;best={x,y,w,h};}}if(best&&w<best.w*.6)break;}
+    if(!best)return null;const k=c.width/W;return{x:best.x*k,y:best.y*k,w:best.w*k,h:best.h*k};}
+  async function openDual(){if(!stream||capMode!=='dual')return;await freshFrame();const vw=frameW(),vh=frameH();if(!vw){setTimeout(openDual,400);return;}
+    const c=$('dualCv');c.width=vw;c.height=vh;dSnap=document.createElement('canvas');dSnap.width=vw;dSnap.height=vh;dSnap.getContext('2d').drawImage(frameSrc(),0,0);
+    const A=S.dualArea;dBox=A?{x:A.x*vw,y:A.y*vh,w:A.w*vw,h:A.h*vh}:dualAuto();$('dualMsg').textContent=dBox&&!A?'Found a likely horizontal screen. Check the orange box, drag a new one if it\'s wrong, then press Use this area.':'Tip: make the LIVE Studio window as big as you can. A bigger horizontal screen reads more reliably.';
+    dualDraw();$('dualDlg').showModal();}
+  if($('dualCv')){const c=$('dualCv');
+    c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);dDrag=dualPt(e);dBox=null;dualDraw();});
+    c.addEventListener('pointermove',e=>{if(!dDrag)return;const q=dualPt(e);dBox=dualFit(dDrag[0],dDrag[1],q[0],q[1]);dualDraw();});
+    c.addEventListener('pointerup',()=>{dDrag=null;});
+    $('dualAuto').onclick=()=>{const b=dualAuto();if(b){dBox=b;$('dualMsg').textContent='Found a likely horizontal screen. Check the orange box, then press Use this area.';}else $('dualMsg').textContent='Couldn\'t find it by itself. Drag a box around the horizontal screen instead.';dualDraw();};
+    $('dualOk').onclick=()=>{if(!dBox)return;S.dualArea={x:dBox.x/c.width,y:dBox.y/c.height,w:dBox.w/c.width,h:dBox.h/c.height};save();dualInfo();$('dualDlg').close();drawOv();};
+    $('dualCancel').onclick=()=>$('dualDlg').close();
+    $('dualBtn').onclick=openDual;}
   /* capture card picker */
   async function listDevices(){
     const sel=$('srcSel');let devs=[];
     try{devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');}catch(e){}
     const want=S.src;
-    const pc=navigator.mediaDevices.getDisplayMedia?'<option value="pc">PC: my game window</option>':'';
+    const pc=navigator.mediaDevices.getDisplayMedia?'<option value="pc">PC: my game window</option><option value="dual">LIVE Studio dual layout: horizontal screen</option>':'';
     sel.innerHTML=devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Capture device '+(i+1))}</option>`).join('')+pc+'<option value="find">Find my capture card…</option>';
     let pickV=[...sel.options].some(o=>o.value===want)?want:null;
     if(!pickV&&S.srcLabel){const o=[...sel.options].find(o=>o.textContent===S.srcLabel);if(o){pickV=o.value;S.src=o.value;}}
@@ -1617,13 +1660,18 @@ if(!OVMODE){
     S.src=e.target.value;S.srcLabel=(($('srcSel').selectedOptions||[])[0]||{}).textContent||'';save();
   };
   if(navigator.mediaDevices){listDevices();navigator.mediaDevices.addEventListener?.('devicechange',listDevices);}
-  function stopCap(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;capIC=null;if(capBmp&&capBmp.close)capBmp.close();capBmp=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
+  function stopCap(){capMode='';if($('dualBtn'))$('dualBtn').hidden=true;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;capIC=null;if(capBmp&&capBmp.close)capBmp.close();capBmp=null;clearInterval(loopT);vid.srcObject=null;$('empty').hidden=false;$('capBtn').textContent='Start capture';setStatus('','Not capturing');inHarvest=false;}
   $('capBtn').onclick=async()=>{
     if(stream){stopCap();return;}
     if(!MINI_Q&&miniAlive&&Date.now()-miniAlive<6000){alert('The mini tracker is open and doing the counting. Close it first if you want to capture here instead.');return;}
     let src=$('srcSel').value;cardArea=null;lastBars=0;capInfo='';
     if(src==='find'){await $('srcSel').onchange({target:{value:'find'}});src=$('srcSel').value;if(src==='find'){alert('No capture card found. Check it is plugged in, then try again.');return;}}
-    if(src==='pc'){
+    capMode=src==='dual'?'dual':'';
+    if(src==='dual'){
+      /* LIVE Studio dual layout: share the LIVE Studio window at full size and read only the horizontal screen inside it */
+      try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
+      catch(e){capMode='';if(e.name!=='NotAllowedError')alert('Could not share the window. Try again and pick your TikTok LIVE Studio window.');return;}
+    }else if(src==='pc'){
       /* PC players: share the game window (or the whole screen) instead of a capture card */
       try{stream=await navigator.mediaDevices.getDisplayMedia({video:{...resC(),frameRate:{ideal:15}},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'});}
       catch(e){if(e.name!=='NotAllowedError')alert('Could not share your screen. Try again and pick your game window (or Entire screen).');return;}
@@ -1639,6 +1687,7 @@ if(!OVMODE){
     }
     vid.srcObject=stream;await vid.play();try{capIC=window.ImageCapture?new ImageCapture(stream.getVideoTracks()[0]):null;}catch(e){capIC=null;}$('empty').hidden=true;$('capBtn').textContent='Stop capture';{let st={};try{st=stream.getVideoTracks()[0].getSettings()||{};}catch(e){}setStatus('on',st.width?`Watching · ${st.width}×${st.height}${st.frameRate?' @ '+Math.round(st.frameRate)+'fps':''}`:'Watching');}
     stream.getVideoTracks()[0].onended=stopCap;
+    if(capMode==='dual'){$('dualBtn').hidden=false;if(!S.dualArea)setTimeout(openDual,400);else dualInfo();}
     listDevices();
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
   };
@@ -1655,12 +1704,12 @@ if(!OVMODE){
       if(!w)alert('Your browser blocked the window. Allow pop-ups for this site, then try again.');else{miniAlive=Date.now();$('miniNote').hidden=false;}};}
   }
   (async()=>{await new Promise(r=>setTimeout(r,MINI_Q?300:2500));if(!MINI_Q&&miniAlive)return;
-    if(!(S.autoStart||MINI_Q)||!S.src||S.src==='pc'||S.src==='find')return;const was=S.src;
+    if(!(S.autoStart||MINI_Q)||!S.src||S.src==='pc'||S.src==='dual'||S.src==='find')return;const was=S.src;
     try{const pm=await navigator.permissions.query({name:'camera'});if(pm.state!=='granted')return;}catch(e){}
     for(let i=0;i<600&&document.body.classList.contains('locked');i++)await new Promise(r=>setTimeout(r,1000));
     if(document.body.classList.contains('locked'))return;
     try{await listDevices();}catch(e){}
-    const v=$('srcSel').value;if(!stream&&v&&v!=='pc'&&v!=='find'&&(v===was||v===S.src))$('capBtn').onclick();
+    const v=$('srcSel').value;if(!stream&&v&&v!=='pc'&&v!=='dual'&&v!=='find'&&(v===was||v===S.src))$('capBtn').onclick();
   })();
   const pos=e=>{const r=ov.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
   /* template boxes: drag to move, drag the corner square to resize */
