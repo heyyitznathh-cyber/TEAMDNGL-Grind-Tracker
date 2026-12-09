@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<title>Choose what to read</title>
+<style>
+:root{--bg:#0b0d0c;--card:#151917;--ink:#eef2e4;--mut:#9aa58f;--or:#ff7a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+header{padding:18px 22px 8px}
+h1{margin:0;font-size:22px;font-weight:600}
+p{margin:4px 0 0;color:var(--mut)}
+.tabs{display:flex;gap:8px;padding:10px 22px}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid #2a312d;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--or);color:var(--or)}
+.grid{flex:1;overflow:auto;padding:8px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;align-content:start}
+.src{background:var(--card);border:2px solid transparent;border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.src:hover,.src:focus-visible{border-color:var(--or);outline:none}
+.src img.t{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;display:block}
+.nm{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.nm img{width:18px;height:18px}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{font-size:12px;color:var(--or);margin-top:4px}
+footer{padding:12px 22px;border-top:1px solid #222;display:flex;justify-content:flex-end}
+footer button{background:transparent;color:var(--ink);border:1px solid #3a423d;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>Choose what the tracker reads</h1>
+  <p>For LIVE Studio dual layout, pick your <b>TikTok LIVE Studio</b> window. For PC, pick your game window.</p>
+</header>
+<div class="tabs"><button id="tw" aria-pressed="true">Windows</button><button id="ts" aria-pressed="false">Whole screens</button></div>
+<div class="grid" id="grid"></div>
+<footer><button id="cancel">Cancel</button></footer>
+<script src="picker.js"></script>
+</body>
+</html>

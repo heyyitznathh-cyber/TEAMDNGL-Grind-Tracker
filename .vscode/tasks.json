@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Install app tools", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}/desktop" }, "problemMatcher": [] },
+    { "label": "Get latest tracker", "type": "shell", "command": "npm run get-tracker", "options": { "cwd": "${workspaceFolder}/desktop" }, "problemMatcher": [] },
+    { "label": "Get ready", "type": "shell", "command": "node -e \"const fs=require('fs');process.exit(fs.existsSync('node_modules')&&fs.existsSync('../site/index.html')?0:1)\" || (npm install && npm run get-tracker)", "options": { "cwd": "${workspaceFolder}/desktop" }, "problemMatcher": [] },
+    { "label": "Build installer", "type": "shell", "command": "npm run dist", "options": { "cwd": "${workspaceFolder}/desktop" }, "problemMatcher": [], "group": "build" }
+  ]
+}
