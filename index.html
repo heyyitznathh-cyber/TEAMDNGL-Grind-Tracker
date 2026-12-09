@@ -1120,7 +1120,10 @@ document.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{document.queryS
 let capIC=null,capBmp=null;
 function frameSrc(){return capBmp||vid;}
 const frameW=()=>capBmp?capBmp.width:vid.videoWidth,frameH=()=>capBmp?capBmp.height:vid.videoHeight;
-async function freshFrame(){if(!capIC)return;try{const b=await capIC.grabFrame();if(capBmp&&capBmp.close)capBmp.close();capBmp=b;}catch(e){/* fall back to the video element */}}
+async function freshFrame(){if(!capIC)return;try{const b=await capIC.grabFrame();if(capBmp&&capBmp.close)capBmp.close();capBmp=b;
+  /* frames come straight from the track, so the hidden preview video doesn't need to play: saves drawing up to 144 frames a second nobody sees */
+  if(S.mode==='auto'&&$('stage').classList.contains('nopv')&&!vid.paused)vid.pause();}
+  catch(e){/* fall back to the video element */if(vid.paused&&vid.srcObject)vid.play().catch(()=>{});}}
 const vid=$('vid'),ov=$('ov'),work=document.createElement('canvas'),wx=work.getContext('2d',{willReadFrequently:true});
 let stream=null,drag=null,box=null,scores={},loopT=null,drafts=null,dmove=null;
 /* starting positions of the three boxes on a 16:9 harvest screen, measured from real harvest screens */
@@ -1593,7 +1596,7 @@ function isHarvestText(t){return [/TR[O0]PHY/,/RAT[I1L]NG/,/HARVEST/,/CHECK/,/SE
 /* a tiny background worker keeps the checks going twice a second, even when the game window is in front */
 let loopWorker=null;try{loopWorker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)'],{type:'text/javascript'})));loopWorker.onmessage=()=>{if(stream&&S.mode==='auto'&&!autoBusy)autoLoop();};}catch(e){loopWorker=null;}
 function startAuto(){if(loopWorker){if(stream&&S.mode==='auto'&&!autoBusy)setTimeout(autoLoop,50);return;}if(!autoT&&stream&&S.mode==='auto')autoT=setTimeout(autoLoop,50);}
-function setMode(m){S.mode=m;save();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+function setMode(m){S.mode=m;save();if(m!=='auto'&&vid.srcObject&&vid.paused)vid.play().catch(()=>{});document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('autoBox').hidden=m!=='auto';($('manualBox')||{}).hidden=m==='auto';inHarvest=false;drawOv();startAuto();}
 
 if(!OVMODE){
@@ -1611,7 +1614,7 @@ if(!OVMODE){
   $('followChk').checked=S.follow;$('followChk').onchange=e=>{S.follow=e.target.checked;save();};
   $('autoStartChk').checked=!!S.autoStart;$('autoStartChk').onchange=e=>{S.autoStart=e.target.checked;save();if(S.autoStart&&($('srcSel').value==='pc'||$('srcSel').value==='dual'))alert('Heads up: "PC: my game window" always needs you to click Start capture and pick the window. Your browser doesn\'t allow that to start by itself. It works automatically with a capture card.');};
 
-  const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));drawOv();};window.__applyPv=applyPv;
+  const applyPv=()=>{$('stage').classList.toggle('nopv',!(S.mode==='manual'&&(drafts||!Object.keys(S.tpl).length)));if(!$('stage').classList.contains('nopv')&&vid.srcObject&&vid.paused)vid.play().catch(()=>{});drawOv();};window.__applyPv=applyPv;
   setMode('auto');applyPv();
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',applyPv));
   ($('meters')||{}).oninput=e=>{const k=e.target.dataset.thr;if(k){S.thr[k]=+e.target.value;save();renderMeters();}};
@@ -1714,6 +1717,8 @@ if(!OVMODE){
     }
     vid.srcObject=stream;await vid.play();try{capIC=window.ImageCapture?new ImageCapture(stream.getVideoTracks()[0]):null;}catch(e){capIC=null;}$('empty').hidden=true;$('capBtn').textContent='Stop capture';{let st={};try{st=stream.getVideoTracks()[0].getSettings()||{};}catch(e){}setStatus('on',st.width?`Watching · ${st.width}×${st.height}${st.frameRate?' @ '+Math.round(st.frameRate)+'fps':''}`:'Watching');}
     stream.getVideoTracks()[0].onended=stopCap;
+    /* the scan only needs a few frames a second: ask the browser to hand over at most 15, without changing what the capture card itself runs at */
+    if(capMode!=='dual'&&src!=='pc'){try{const tr=stream.getVideoTracks()[0],st=tr.getSettings()||{};if(st.width)await tr.applyConstraints({width:{ideal:st.width},height:{ideal:st.height},frameRate:{max:15},resizeMode:'crop-and-scale'});}catch(e){}}
     if(capMode==='dual'){$('dualBtn').hidden=false;if(!S.dualArea)setTimeout(openDual,400);else dualInfo();}
     listDevices();
     clearInterval(loopT);loopT=setInterval(tick,250);drawOv();startAuto();
