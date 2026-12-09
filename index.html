@@ -1301,7 +1301,9 @@ const SHOTKEY='dngl-last-shot';let shotFull=null;
 let shotPrev=null,shotCur=null;
 function showShot(src,cap){if(!src)return;shotPrev=shotCur;shotCur={src,cap};const bg=$('stageBg');bg.src=src;bg.hidden=false;$('stage').classList.add('hasbg');$('shotCap').textContent=cap?'Last harvest: '+cap:'';$('shotSave').disabled=false;}
 let pending=null;
-function grabFrame(){const vw=frameW(),vh=frameH();if(!vw)return null;const c=document.createElement('canvas');c.width=vw;c.height=vh;c.getContext('2d').drawImage(frameSrc(),0,0);return c;}
+/* the picture of the harvest: only the area being read (the horizontal screen in dual layout, or inside black bars), so shots and animal pictures show just the game */
+function grabFrame(){const vw=frameW(),vh=frameH();if(!vw)return null;const A=getArea(),sx=Math.round(A.x*vw),sy=Math.round(A.y*vh),sw=Math.max(1,Math.round(A.w*vw)),sh=Math.max(1,Math.round(A.h*vh));
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(frameSrc(),sx,sy,sw,sh,0,0,sw,sh);return c;}
 function takeShot(cap){
   const c=pending||grabFrame();pending=null;if(!c)return;const vw=c.width,vh=c.height;
   shotFull=c.toDataURL('image/jpeg',.92);
