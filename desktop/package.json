@@ -1,0 +1,44 @@
+{
+  "name": "teamdngl-grind-tracker",
+  "productName": "TEAMDNGL Grind Tracker",
+  "version": "2.0.0",
+  "description": "#TEAMDNGL: Grind Tracker for theHunter: Call of the Wild",
+  "author": "NOTIINATE",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.3.9"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.teamdngl.grindtracker",
+    "productName": "TEAMDNGL Grind Tracker",
+    "copyright": "NOTIINATE",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "TEAMDNGL.Grind.Tracker.Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TEAMDNGL Grind Tracker",
+      "uninstallDisplayName": "TEAMDNGL Grind Tracker",
+      "runAfterFinish": true
+    },
+    "publish": [{ "provider": "github", "owner": "heyyitznathh-cyber", "repo": "TEAMDNGL-Grind-Tracker", "releaseType": "release" }]
+  }
+}
