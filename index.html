@@ -113,8 +113,7 @@ section{position:relative}
 @media (max-width:760px){.small-only{display:flex}}
 .stream{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center;margin-top:28px}
 @media (max-width:900px){.stream{grid-template-columns:1fr}}
-.stage{position:relative;border-radius:16px;overflow:hidden;min-height:320px;background:#0f0d0a url(hero.jpg) 30% 50%/cover;border:1px solid var(--line)}
-.stage::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.stage{position:relative;border-radius:16px;overflow:hidden;min-height:320px;background:repeating-conic-gradient(#221d18 0% 25%,#15120f 0% 50%) 0 0/24px 24px;border:1px solid var(--line)}
 .stage iframe{position:absolute;inset:4%;width:92%;height:92%;border:0;pointer-events:none}
 .stage .live-pill{position:absolute;z-index:2;top:14px;right:14px;background:#fe2c55;padding:5px 9px;border-radius:6px;font:800 12px/1 var(--body);letter-spacing:.04em}
 
@@ -244,7 +243,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
       <div>
         <p class="eyebrow">On your stream</p>
         <h3 style="font-size:46px;margin-top:10px">Your viewers see this.</h3>
-        <p class="lead" style="font-size:17px;margin-top:12px">This is the overlay from the demo above, live. Change its look with <b>Set up overlay</b> in the app and watch it change here. On stream it's one link pasted into TikTok LIVE Studio, and it updates by itself.</p>
+        <p class="lead" style="font-size:17px;margin-top:12px">This is the overlay from the demo above, live, on a see-through background just like on stream: only the numbers show over your game. Change its look with <b>Set up overlay</b> in the app and watch it change here. On stream it's one link pasted into TikTok LIVE Studio, and it updates by itself.</p>
       </div>
       <div class="stage"><span class="live-pill">LIVE</span><iframe id="stageOv" src="overlay-preview.html?preview&amp;fit" title="The overlay from the demo" tabindex="-1"></iframe></div>
     </div>
