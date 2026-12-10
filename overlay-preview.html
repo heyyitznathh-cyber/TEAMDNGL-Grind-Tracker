@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grind overlay</title>
+<!-- #TEAMDNGL Grind Tracker overlay: preview copy for the front page demo.
+     Copyright (c) 2026 NOTIINATE. All rights reserved. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff7a1a;--or2:#ffb066;--gold:#ffd34d;--dia:#7fd8ff;--rare:#d19bff}
+html,body{margin:0;background:transparent;overflow:hidden}
+body{color:#fff}
+#ovRoot .ov .tag{color:var(--ov-acc,#ffb066)!important}
+#ovRoot .ov b{color:var(--ov-num,#fff)!important}
+#ovRoot .ov .tag img{object-fit:contain;border-radius:.2em}
+/* overlay mode */
+html:has(body.ovmode),body.ovmode{background:transparent!important}
+body.ovmode>*:not(#ovRoot){display:none!important}
+#ovRoot{display:none}
+body.ovmode #ovRoot{display:block;padding:14px}
+.ov{font-family:"Barlow Condensed",Impact,sans-serif;color:#fff;display:inline-block;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.ov .tag{color:var(--or);font-weight:800;letter-spacing:.02em;line-height:1;display:flex;align-items:center;gap:.3em}
+.ov .tag img{width:1.25em;height:1.25em;border-radius:.22em;flex:none}
+.ov .sub{color:#e9e2d8;font-weight:600;opacity:.9;line-height:1.1}
+.ov b{font-weight:800;font-variant-numeric:tabular-nums}
+.ov .c-k{color:#fff}.ov .c-r{color:var(--rare)}.ov .c-s{color:var(--or2)}.ov .c-d{color:var(--dia)}.ov .c-g{color:var(--gold)}
+.ov b{display:inline-block}
+.ov .bump{animation:bump .6s ease-out;transform-origin:center}
+@keyframes bump{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+/* number change animations (picked in the overlay designer) */
+.ov b.c-k{--hl:#ffffff}.ov b.c-r{--hl:#d19bff}.ov b.c-s{--hl:#ffa040}.ov b.c-d{--hl:#7fd8ff}.ov b.c-g{--hl:#ffd34d}
+.ov b{display:inline-block;transform-origin:center}
+.ov .an-pop{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+.ov .an-slide{animation:anSlide .55s cubic-bezier(.2,1,.3,1)}
+@keyframes anSlide{0%{transform:translateY(-70%);opacity:0}100%{transform:none;opacity:1}}
+.ov .an-flip{animation:anFlip .6s ease-out}
+@keyframes anFlip{0%{transform:perspective(400px) rotateX(-95deg);opacity:.2}60%{transform:perspective(400px) rotateX(15deg);opacity:1}100%{transform:perspective(400px) rotateX(0)}}
+.ov .an-glow{animation:anGlow 1.4s ease-out}
+@keyframes anGlow{0%{transform:scale(1.25);filter:brightness(2.2) drop-shadow(0 0 .25em var(--hl)) drop-shadow(0 0 .6em var(--hl))}100%{transform:scale(1);filter:none}}
+.ov .an-shake{animation:anShake .55s ease-out}
+@keyframes anShake{0%,100%{transform:none}15%{transform:translateX(-12%) rotate(-6deg) scale(1.2)}30%{transform:translateX(10%) rotate(5deg)}45%{transform:translateX(-7%) rotate(-3deg)}60%{transform:translateX(5%) rotate(2deg)}80%{transform:translateX(-2%)}}
+.ov .an-count{animation:anGlow 1.2s ease-out}
+/* card */
+.ov.card{min-width:15em;background:linear-gradient(180deg,rgba(24,20,16,.94),rgba(12,10,8,.94));border:.12em solid var(--or);border-radius:.8em;padding:.75em 1em .8em;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
+.ov.card .tag{font-size:1.45em}.ov.card .sub{font-size:1.05em;margin:.15em 0 .5em}
+.ov.card .rows{display:grid;grid-template-columns:1fr auto;column-gap:0;font-size:1.4em;line-height:1.35}
+.ov.card .rows>*{border-top:.05em solid rgba(255,255,255,.08);display:flex;align-items:center}
+.ov.card .rows span{font-weight:600;padding-right:1.4em}.ov.card .rows b{justify-content:flex-end;min-width:2.2ch;font-size:1.1em;line-height:1.25}
+/* bar */
+/* ---- clean family: every style floats over gameplay with white numbers and a coloured marker ---- */
+.ov.cbar,.ov.cgrid,.ov.cmin,.ov.cstack{font-family:"Barlow Condensed","Bebas Neue",Barlow,sans-serif;background:none;border:0;box-shadow:none}
+.ov.cbar b,.ov.cgrid b,.ov.cmin b,.ov.cstack b{color:#fff!important;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 .05em 0 rgba(0,0,0,.6),0 0 .25em rgba(0,0,0,.55)}
+.ov.cbar span,.ov.cgrid span,.ov.cmin span,.ov.cstack span{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .12em rgba(0,0,0,.75);white-space:nowrap}
+.ov.cbar .tag,.ov.cgrid .tag,.ov.cmin .tag,.ov.cstack .tag{font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.7);gap:.4em}
+.ov.cgrid .tag em,.ov.cstack .tag em{font-style:normal;color:rgba(255,255,255,.75);letter-spacing:.12em;font-weight:600;margin-left:.6em;font-size:.9em}
+.ov .k i{background:#fff;color:#fff}.ov .r i{background:#d19bff;color:#d19bff}.ov .s i{background:#ffa040;color:#ffa040}.ov .d i{background:#7fd8ff;color:#7fd8ff}.ov .g i{background:#ffd34d;color:#ffd34d}
+/* Slim bar: one line */
+.ov.cbar{display:inline-flex;align-items:center;gap:0}
+.ov.cbar .tag{padding-right:1em;margin-right:.2em;border-right:1px solid rgba(255,255,255,.28)}
+.ov.cbar .it{display:flex;align-items:baseline;gap:.4em;padding:0 .9em;position:relative}
+.ov.cbar .it+.it::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(255,255,255,.28)}
+.ov.cbar .it i{width:.45em;height:.45em;border-radius:50%;align-self:center;box-shadow:0 0 .4em currentColor}
+.ov.cbar .it b{font-size:1.9em;line-height:1}.ov.cbar .it span{font-size:.8em}
+/* Tiles: 3 + 2 grid */
+.ov.cgrid{display:inline-flex;flex-direction:column;gap:.5em}
+.ov.cgrid .grid{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;row-gap:.7em}
+.ov.cgrid .st{display:flex;flex-direction:column;align-items:center;min-width:5.2em;padding:0 .8em;position:relative}
+.ov.cgrid .st:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.28)}
+.ov.cgrid .st b{font-size:2.7em;line-height:1}.ov.cgrid .st span{font-size:.8em;margin-top:.3em}
+.ov.cgrid .st i{display:block;width:1.8em;height:.2em;border-radius:1em;margin-top:.4em;box-shadow:0 0 .5em currentColor}
+/* Card: a stacked list */
+.ov.cstack{display:inline-flex;flex-direction:column;min-width:14em}
+.ov.cstack .tag{margin-bottom:.45em}
+.ov.cstack .it{display:grid;grid-template-columns:.22em 1fr auto;align-items:center;column-gap:.7em;padding:.28em 0;border-top:1px solid rgba(255,255,255,.16)}
+.ov.cstack .it:first-of-type{border-top:0}
+.ov.cstack .it i{height:1.5em;border-radius:1em;box-shadow:0 0 .5em currentColor}
+.ov.cstack .it span{font-size:.85em}.ov.cstack .it b{font-size:1.9em;line-height:1;text-align:right;min-width:2ch}
+/* Minimal: small and compact */
+.ov.cmin{display:inline-grid;grid-template-columns:auto auto;justify-items:start;justify-content:start;column-gap:.55em;row-gap:.1em;align-items:center}
+.ov.cmin .tag{grid-column:1/-1;margin-bottom:.25em;font-size:.75em}
+.ov.cmin .it{display:contents}
+.ov.cmin .it b{font-size:1.45em;line-height:1.15;text-align:left}
+.ov.cmin .it span{font-size:.78em;display:flex;align-items:center;gap:.45em}
+.ov.cmin .it i{display:inline-block;width:.4em;height:.4em;border-radius:50%;box-shadow:0 0 .35em currentColor}
+.ov.clean{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.35em;font-family:"Barlow Condensed","Bebas Neue",Barlow,sans-serif}
+.ov.clean .tag{display:flex;align-items:center;gap:.4em;font-size:.85em;font-weight:700;letter-spacing:.22em;color:#ffb066;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .15em rgba(0,0,0,.7);padding-left:.9em}
+.ov.clean .tag img{width:1.3em;height:1.3em;border-radius:.25em}
+.ov.clean .row{display:flex;align-items:stretch}
+.ov.clean .st{display:flex;flex-direction:column;align-items:center;min-width:4.2em;padding:0 .9em;position:relative}
+.ov.clean .st+.st::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:rgba(255,255,255,.28)}
+.ov.clean .st b{display:block;font-size:3.1em;line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 .05em 0 rgba(0,0,0,.6),0 0 .25em rgba(0,0,0,.55)}
+.ov.clean .st span{font-size:.8em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 .07em 0 rgba(0,0,0,.9),0 0 .12em rgba(0,0,0,.75);margin-top:.3em;white-space:nowrap}
+.ov.clean .st i{display:block;width:1.8em;height:.2em;border-radius:1em;margin-top:.4em;box-shadow:0 0 .5em currentColor}
+.ov.clean .st.k i{background:#fff;color:#fff}.ov.clean .st.r i{background:#d19bff;color:#d19bff}.ov.clean .st.s i{background:#ffa040;color:#ffa040}.ov.clean .st.d i{background:#7fd8ff;color:#7fd8ff}.ov.clean .st.g i{background:#ffd34d;color:#ffd34d}
+.ov.clean .st b.c-k,.ov.clean .st b.c-r,.ov.clean .st b.c-s,.ov.clean .st b.c-d,.ov.clean .st b.c-g{color:#fff}
+.ov.strip{display:inline-flex;align-items:stretch;background:rgba(12,10,8,.92);border:.1em solid var(--or);border-radius:.6em;overflow:hidden;box-shadow:0 .3em 1em rgba(0,0,0,.45)}
+.ov.strip .tag{background:var(--or);color:#160a00;font-size:1.25em;padding:.45em .7em;display:flex;align-items:center}
+.ov.strip .it{display:flex;align-items:center;gap:.35em;padding:.45em .9em;font-size:1.25em;border-left:.06em solid rgba(255,255,255,.1)}
+.ov.strip .it span{font-weight:600;color:#d8d0c4;font-size:.85em}.ov.strip .it b{font-size:1.25em;display:inline-block}
+/* tiles */
+.ov.tiles .head{margin-bottom:.4em;text-shadow:0 .08em .3em rgba(0,0,0,.8)}.ov.tiles .tag{font-size:1.4em}.ov.tiles .sub{font-size:1em}
+.ov.tiles .grid{display:grid;grid-template-columns:repeat(5,6em);gap:.45em}
+.ov.tiles .tl{background:rgba(12,10,8,.92);border-radius:.55em;border-top:.25em solid currentColor;padding:.45em .3em .5em;text-align:center;box-shadow:0 .25em .8em rgba(0,0,0,.45)}
+.ov.tiles .tl b{display:block;font-size:2.4em;line-height:1}.ov.tiles .tl span{display:block;white-space:nowrap;color:#e9e2d8;font-size:.85em;font-weight:600;margin-top:.15em}
+/* minimal */
+.ov.min{text-shadow:0 .06em .08em #000,0 0 .35em rgba(0,0,0,.9)}
+.ov.min .tag{font-size:1.3em}.ov.min .sub{font-size:1em;margin-bottom:.2em}
+.ov.min .rows{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.5em;font-size:1.55em;line-height:1.2;align-items:center}.ov.min .rows b{text-align:right;min-width:2.2ch}.ov.min .rows span{font-weight:700}
+/* pop-up */
+.flash{margin-top:.5em;font-family:"Barlow Condensed",Impact,sans-serif;font-size:2.3em;font-weight:800;text-align:center;border-radius:.3em;padding:.12em .5em;background:var(--or);color:#1a0d00;animation:pop .5s ease-out;box-shadow:0 .2em .8em rgba(0,0,0,.5)}
+.flash.go{background:var(--gold)}.flash.diamond{background:var(--dia)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+</style>
+</head>
+<body class="ovmode">
+<div id="ovRoot"></div>
+<script>
+(() => {
+  /* Where the numbers come from:
+     ?preview  - the overlay designer in the app sends them (postMessage)
+     otherwise - the tracker on this PC (http://127.0.0.1:<port>/ovdata), for the backup links */
+  const Q = new URLSearchParams(location.search);
+  const PREVIEW = Q.has('preview');
+  const FIT = !PREVIEW || Q.has('fit'); // the links (and the small preview) fill their box
+  let BASE = '__BASE__'; if (BASE.startsWith('__')) BASE = '';
+  const DEF_LOGO = BASE ? BASE + '/logo.png' : 'logo.png';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeImg = (u) => (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u) || u === DEF_LOGO) ? u : '';
+  const safeColor = (c, d) => (/^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : d);
+  const safeBg = (c) => (c === 'transparent' || /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : 'transparent');
+  let D = null, ovPrev = {}, lastSeen = null, first = true, demo = false;
+
+  function render() {
+    if (!D || !D.st) return;
+    const bg = safeBg(D.bg);
+    document.documentElement.style.setProperty('background', bg, 'important'); document.body.style.setProperty('background', bg, 'important');
+    const st = D.st, style = D.style, root = $('ovRoot');
+    if (!FIT) root.style.fontSize = (16 * (+D.size || 100) / 100) + 'px';
+    const items = [['Kills', st.h, 'k'], ['Rares', st.r, 'r'], ['Super rares', st.sr, 's'], ['Diamonds', st.d, 'd'], ['Great Ones', st.g, 'g']];
+    const sub = esc(D.sub), head = D.head !== false;
+    const ttl = esc(D.title || '#TEAMDNGL'), lg = D.logoOff ? '' : safeImg(D.logo || DEF_LOGO);
+    root.style.setProperty('--ov-acc', safeColor(D.accent, '#ffb066')); root.style.setProperty('--ov-num', safeColor(D.numc, '#ffffff'));
+    const anim = ['pop', 'slide', 'flip', 'count', 'glow', 'shake', 'none'].includes(D.anim) ? D.anim : 'pop';
+    const key = { k: 'h', r: 'r', s: 'sr', d: 'd', g: 'g' };
+    const up = (c) => demo || (ovPrev[c] !== undefined && (st[key[c]] ?? 0) > ovPrev[c]);
+    const num = (v, c) => `<b class="c-${c}${up(c) && anim !== 'none' ? ' an-' + anim : ''}"${up(c) && anim === 'count' ? ` data-from="${+ovPrev[c] || 0}" data-to="${+v || 0}"` : ''}>${up(c) && anim === 'count' ? (+ovPrev[c] || 0) : (+v || 0)}</b>`;
+    const tag = (extra) => (head ? `<div class="tag">${lg ? `<img src="${lg}" alt="">` : ''}${ttl}${extra || ''}</div>` : '');
+    let h = '';
+    if (style === 'clean') h = `<div class="ov clean">${tag()}<div class="row">${items.map(([l, v, c]) => `<div class="st ${c}">${num(v, c)}<span>${l}</span><i></i></div>`).join('')}</div></div>`;
+    else if (style === 'bar') h = `<div class="ov cbar">${tag()}${items.map(([l, v, c]) => `<div class="it ${c}"><i></i>${num(v, c)}<span>${l}</span></div>`).join('')}</div>`;
+    else if (style === 'tiles') h = `<div class="ov cgrid">${tag(`<em>${sub}</em>`)}<div class="grid">${items.map(([l, v, c]) => `<div class="st ${c}">${num(v, c)}<span>${l}</span><i></i></div>`).join('')}</div></div>`;
+    else if (style === 'min') h = `<div class="ov cmin">${tag()}${items.map(([l, v, c]) => `<div class="it ${c}">${num(v, c)}<span><i></i>${l}</span></div>`).join('')}</div>`;
+    else h = `<div class="ov cstack">${tag(`<em>${sub}</em>`)}${items.map(([l, v, c]) => `<div class="it ${c}"><i></i><span>${l}</span>${num(v, c)}</div>`).join('')}</div>`;
+    if (!$('ovMain')) root.innerHTML = '<div id="ovMain"></div><div id="ovFlash"></div>';
+    if (render.lastH !== h) {
+      $('ovMain').innerHTML = h; render.lastH = h; fit();
+      $('ovMain').querySelectorAll('b[data-to]').forEach((b) => {
+        const a = +b.dataset.from, z = +b.dataset.to, t0 = performance.now(), T = Math.min(1400, 400 + (z - a) * 120);
+        const step = (t) => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(a + (z - a) * e); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+    }
+    ovPrev = Object.fromEntries(items.map(([, v, c]) => [c, v]));
+    const last = D.last;
+    if (last && last.id !== lastSeen) {
+      lastSeen = last.id;
+      if (Date.now() - last.t < 15000 && ['go', 'diamond', 'sr'].includes(last.k)) {
+        const word = last.k === 'go' ? 'GREAT ONE!' : last.k === 'sr' ? 'SUPER RARE!' : 'DIAMOND!';
+        $('ovFlash').innerHTML = `<div class="flash ${last.k === 'go' ? 'go' : last.k === 'diamond' ? 'diamond' : ''}">${word}</div>`;
+        clearTimeout(render.t); render.t = setTimeout(() => { $('ovFlash').innerHTML = ''; }, 5000);
+      }
+    }
+  }
+  /* the links draw at the full size of the LIVE Studio source, so they stay sharp instead of being stretched */
+  function fit() {
+    if (!FIT) return;
+    const r = $('ovRoot'), el = $('ovMain') && $('ovMain').firstElementChild; if (!el) return;
+    r.style.fontSize = '16px'; const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+    if (innerWidth < 60 || innerHeight < 40) return;
+    const k = Math.min((innerWidth - 28) / w, (innerHeight - 28) / h); r.style.fontSize = (16 * Math.max(.25, Math.min(k, 12))).toFixed(2) + 'px';
+  }
+  const take = (d) => { if (!d || !d.st) return; if (first) { lastSeen = d.last ? d.last.id : ''; first = false; } D = d; render(); };
+  addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit); setInterval(fit, 2000);
+  if (PREVIEW) {
+    addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.dnglData) take(e.data.dnglData);
+      if (e.data.dnglDemo && D) { for (const c in ovPrev) ovPrev[c] = Math.max(0, ovPrev[c] - 1); render.lastH = ''; demo = true; render(); demo = false; }
+    });
+  } else {
+    const tick = async () => {
+      try { take(await (await fetch(BASE + '/ovdata', { cache: 'no-store' })).json()); } catch (e) { /* tracker closed */ }
+      setTimeout(tick, 400);
+    };
+    tick();
+  }
+})();
+</script>
+</body>
+</html>
