@@ -16,6 +16,22 @@ body{color:#fff}
 #ovRoot .ov .tag{color:var(--ov-acc,#ffb066)!important}
 #ovRoot .ov b{color:var(--ov-num,#fff)!important}
 #ovRoot .ov .tag img{object-fit:contain;border-radius:.2em}
+/* right-aligned overlay (Align: Right in the designer): sits on the right of its box and mirrors the rows */
+#ovRoot.al-r{text-align:right}
+#ovRoot.al-r .ov{text-align:left}
+#ovRoot.al-r .ov .tag{justify-content:flex-end}
+#ovRoot.al-r .ov.cstack .it{grid-template-columns:auto 1fr .22em}
+#ovRoot.al-r .ov.cstack .it b{grid-column:1;grid-row:1;text-align:left}
+#ovRoot.al-r .ov.cstack .it span{grid-column:2;grid-row:1;text-align:right}
+#ovRoot.al-r .ov.cstack .it i{grid-column:3;grid-row:1}
+#ovRoot.al-r .ov.cmin{grid-auto-flow:dense;justify-items:end;justify-content:end}
+#ovRoot.al-r .ov.cmin .tag{grid-column:1/-1}
+#ovRoot.al-r .ov.cmin .it span{grid-column:1;flex-direction:row-reverse}
+#ovRoot.al-r .ov.cmin .it b{grid-column:2;text-align:right}
+#ovRoot.al-r .ov.cgrid,#ovRoot.al-r .ov.clean{align-items:flex-end}
+#ovRoot.al-r .ov.cgrid .grid{justify-content:end}
+#ovRoot.al-r .ov.clean .tag{padding-left:0;padding-right:.9em}
+#ovRoot.al-r .ov.cbar .tag{order:9;padding-right:0;margin-right:0;padding-left:1em;margin-left:.2em;border-right:0;border-left:1px solid rgba(255,255,255,.28)}
 /* overlay mode */
 html:has(body.ovmode),body.ovmode{background:transparent!important}
 body.ovmode>*:not(#ovRoot){display:none!important}
@@ -144,6 +160,7 @@ body.ovmode #ovRoot{display:block;padding:14px}
     const items = [['Kills', st.h, 'k'], ['Rares', st.r, 'r'], ['Super rares', st.sr, 's'], ['Diamonds', st.d, 'd'], ['Great Ones', st.g, 'g']];
     const sub = esc(D.sub), head = D.head !== false;
     const ttl = esc(D.title || '#TEAMDNGL'), lg = D.logoOff ? '' : safeImg(D.logo || DEF_LOGO);
+    root.classList.toggle('al-r', D.align === 'right');
     root.style.setProperty('--ov-acc', safeColor(D.accent, '#ffb066')); root.style.setProperty('--ov-num', safeColor(D.numc, '#ffffff'));
     const anim = ['pop', 'slide', 'flip', 'count', 'glow', 'shake', 'none'].includes(D.anim) ? D.anim : 'pop';
     const key = { k: 'h', r: 'r', s: 'sr', d: 'd', g: 'g' };

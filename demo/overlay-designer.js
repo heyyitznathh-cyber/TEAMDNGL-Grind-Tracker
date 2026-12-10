@@ -27,7 +27,7 @@
     const d = {
       st: { h: c.harvests || 0, r: c.rares || 0, sr: c.supers || 0, d: c.diamonds || 0, g: c.greats || 0 },
       sub: sc === 'species' ? (S.grind || 'This grind') : sc === 'all' ? 'All time' : `${sp} · ${S.map || ''}`,
-      style: OV.style || 'card', size: OV.size || 100, head: OV.head !== false, bg: OV.bg || 'transparent', title: OV.title || '',
+      style: OV.style || 'card', size: OV.size || 100, head: OV.head !== false, align: OV.align === 'right' ? 'right' : 'left', bg: OV.bg || 'transparent', title: OV.title || '',
       anim: OV.anim || 'pop', accent: OV.accent || '', numc: OV.numc || '', logoV: OV.logo ? OV.logoV || 1 : 0, logoOff: !!OV.logoOff,
       last: S.last_ev || null, ts: Date.now(),
     };
@@ -104,7 +104,7 @@
   const titleShow = () => { const own = OV.titleMode === 'own'; $('ovTitleMode').value = own ? 'own' : 'team'; $('ovTitle').hidden = !own; };
   function fillForm() {
     $('ovStyle').value = OV.style || 'card'; $('bgSel').value = OV.bg || 'transparent'; $('ovScope').value = OV.scope || 'species';
-    $('ovSize').value = OV.size || 100; $('ovSizeV').textContent = (OV.size || 100) + '%'; $('ovHead').checked = OV.head !== false;
+    $('ovSize').value = OV.size || 100; $('ovSizeV').textContent = (OV.size || 100) + '%'; $('ovHead').checked = OV.head !== false; $('ovAlign').value = OV.align === 'right' ? 'right' : 'left';
     $('ovTitle').value = OV.ownTitle || OV.title || ''; if (OV.title && !OV.titleMode) OV.titleMode = 'own'; titleShow();
     $('ovAcc').value = OV.accent || '#ffb066'; $('ovNum').value = OV.numc || '#ffffff'; $('ovAnim').value = OV.anim || 'pop'; logoShow();
   }
@@ -113,6 +113,7 @@
   $('ovScope').onchange = (e) => { OV.scope = e.target.value; save(); };
   $('ovSize').oninput = (e) => { OV.size = +e.target.value; $('ovSizeV').textContent = OV.size + '%'; save(); };
   $('ovHead').onchange = (e) => { OV.head = e.target.checked; save(); };
+  $('ovAlign').onchange = (e) => { OV.align = e.target.value; save(); };
   $('ovTitleMode').onchange = (e) => { OV.titleMode = e.target.value; OV.title = OV.titleMode === 'own' ? $('ovTitle').value.slice(0, 24) : ''; titleShow(); save(); if (OV.titleMode === 'own') $('ovTitle').focus(); };
   $('ovTitle').oninput = (e) => { OV.ownTitle = e.target.value.slice(0, 24); if (OV.titleMode === 'own') { OV.title = OV.ownTitle; save(); } };
   $('ovAcc').oninput = (e) => { OV.accent = e.target.value; save(); };

@@ -33,6 +33,22 @@ button.pri{background:var(--or);border-color:var(--or);color:#1a0d00}
 #ovRoot .ov .tag{color:var(--ov-acc,#ffb066)!important}
 #ovRoot .ov b{color:var(--ov-num,#fff)!important}
 #ovRoot .ov .tag img{object-fit:contain;border-radius:.2em}
+/* right-aligned overlay (Align: Right in the designer): sits on the right of its box and mirrors the rows */
+#ovRoot.al-r{text-align:right}
+#ovRoot.al-r .ov{text-align:left}
+#ovRoot.al-r .ov .tag{justify-content:flex-end}
+#ovRoot.al-r .ov.cstack .it{grid-template-columns:auto 1fr .22em}
+#ovRoot.al-r .ov.cstack .it b{grid-column:1;grid-row:1;text-align:left}
+#ovRoot.al-r .ov.cstack .it span{grid-column:2;grid-row:1;text-align:right}
+#ovRoot.al-r .ov.cstack .it i{grid-column:3;grid-row:1}
+#ovRoot.al-r .ov.cmin{grid-auto-flow:dense;justify-items:end;justify-content:end}
+#ovRoot.al-r .ov.cmin .tag{grid-column:1/-1}
+#ovRoot.al-r .ov.cmin .it span{grid-column:1;flex-direction:row-reverse}
+#ovRoot.al-r .ov.cmin .it b{grid-column:2;text-align:right}
+#ovRoot.al-r .ov.cgrid,#ovRoot.al-r .ov.clean{align-items:flex-end}
+#ovRoot.al-r .ov.cgrid .grid{justify-content:end}
+#ovRoot.al-r .ov.clean .tag{padding-left:0;padding-right:.9em}
+#ovRoot.al-r .ov.cbar .tag{order:9;padding-right:0;margin-right:0;padding-left:1em;margin-left:.2em;border-right:0;border-left:1px solid rgba(255,255,255,.28)}
 .ovopts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .ovopts input[type=color]{width:42px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;min-height:0}
 .ovopts input[type=text]{width:170px}
@@ -401,6 +417,7 @@ dialog h2{font-size:28px;margin-bottom:4px}
       <div class="row" style="margin-top:8px">
         <label class="row">Size <input type="range" id="ovSize" min="60" max="200" step="5" style="min-height:0;padding:0;width:140px"> <span id="ovSizeV" class="muted"></span></label>
         <label class="row"><input type="checkbox" id="ovHead" style="min-height:0;width:20px;height:20px"> Show title</label>
+        <label class="row">Align <select id="ovAlign"><option value="left">Left</option><option value="right">Right</option></select></label>
       </div>
       <div class="ovopts">
         <label class="row">Title <select id="ovTitleMode"><option value="team">#TEAMDNGL</option><option value="own">My own title</option></select></label><input type="text" id="ovTitle" maxlength="24" placeholder="Type your title" aria-label="Your own title">
@@ -853,7 +870,7 @@ let ovPrev={};
 /* everything the overlay needs, so it can also be sent to the live link */
 function overlayData(){const sc=S.ov.scope,st=statsFor(sc),l=S.events[S.events.length-1];
   return{st:{h:st.h,r:st.r,sr:st.sr,d:st.d,g:st.g},sub:sc==='species'&&curGrind()?curGrind().name:sc==='all'?'All time':S.species+' · '+S.map,
-    style:S.ov.style||'card',size:S.ov.size||100,head:S.ov.head!==false,bg:S.ov.bg,title:S.ov.title||'',anim:S.ov.anim||'pop',accent:S.ov.accent||'',numc:S.ov.numc||'',logoV:S.ov.logo?S.ov.logoV||1:0,logoOff:!!S.ov.logoOff,logo:OVMODE&&!new URLSearchParams(location.search).get('live')?S.ov.logo||'':undefined,last:l?{id:l.id,k:l.k,t:l.t}:null};}
+    style:S.ov.style||'card',size:S.ov.size||100,head:S.ov.head!==false,bg:S.ov.bg,title:S.ov.title||'',align:S.ov.align==='right'?'right':'left',anim:S.ov.anim||'pop',accent:S.ov.accent||'',numc:S.ov.numc||'',logoV:S.ov.logo?S.ov.logoV||1:0,logoOff:!!S.ov.logoOff,logo:OVMODE&&!new URLSearchParams(location.search).get('live')?S.ov.logo||'':undefined,last:l?{id:l.id,k:l.k,t:l.t}:null};}
 let liveData=null;
 function renderOverlay(){
   let D;if(LIVE){if(!liveData)return;D=liveData;}else{load();D=overlayData();}
@@ -865,6 +882,7 @@ function renderOverlay(){
   const head=D.head;
   /* the streamer's own title, logo and colours */
   const ttl=esc(D.title||'#TEAMDNGL'),lg=D.logoOff?'':(D.logo||OVLOGO||(D.logoV?'':'logo.png'));
+  $('ovRoot').classList.toggle('al-r',D.align==='right');
   $('ovRoot').style.setProperty('--ov-acc',D.accent||'#ffb066');$('ovRoot').style.setProperty('--ov-num',D.numc||'#ffffff');
   const anim=D.anim||'pop',up=c=>window.__demoBump||ovPrev[c]!==undefined&&(st[{k:'h',r:'r',s:'sr',d:'d',g:'g'}[c]]??0)>ovPrev[c];
   const num=(v,c)=>`<b class="c-${c}${up(c)&&anim!=='none'?' an-'+anim:''}"${up(c)&&anim==='count'?` data-from="${ovPrev[c]}" data-to="${v}"`:''}>${up(c)&&anim==='count'?ovPrev[c]:v}</b>`;
@@ -1073,6 +1091,7 @@ $('bgSel').onchange=e=>{S.ov.bg=e.target.value;save();};
 $('ovScope').onchange=e=>{S.ov.scope=e.target.value;save();};
 $('ovStyle').value=S.ov.style||'card';$('ovStyle').onchange=e=>{S.ov.style=e.target.value;save();};
 $('ovSize').value=S.ov.size||100;$('ovSizeV').textContent=(S.ov.size||100)+'%';$('ovSize').oninput=e=>{S.ov.size=+e.target.value;$('ovSizeV').textContent=S.ov.size+'%';save();};
+$('ovAlign').value=S.ov.align==='right'?'right':'left';$('ovAlign').onchange=e=>{S.ov.align=e.target.value;save();};
 $('ovHead').checked=S.ov.head!==false;$('ovHead').onchange=e=>{S.ov.head=e.target.checked;save();};
 /* your own title, colours and logo */
 const ovLogoShow=()=>{$('ovLogoImg').src=S.ov.logoOff?'noimage.jpg':(S.ov.logo||'logo.png');$('ovLogoImg').style.opacity=S.ov.logoOff?.3:1;};
