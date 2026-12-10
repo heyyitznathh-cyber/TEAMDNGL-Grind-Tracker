@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · #TEAMDNGL Grind Tracker</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Admin for NOTIINATE: who's waiting, who's approved, who downloaded. Everything goes through the
+   passcode-checked admin functions in Supabase (setup/admin.sql and setup/admin-downloads.sql). */
+:root{--bg:#0b0907;--bg2:#12100d;--panel:#18140f;--panel2:#201a14;--line:#2e2720;--ink:#f6efe6;--dim:#b4a797;--mute:#7d7266;
+  --or:#ff7a1a;--or2:#ffb066;--ok:#5fd68a;--bad:#ff6b5c;--gold:#ffd34d;--dia:#7fd8ff;
+  --head:"Bebas Neue","Barlow Condensed",Impact,sans-serif;--cond:"Barlow Condensed",Impact,sans-serif;--body:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{accent-color:var(--or)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--or2)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+button:hover{border-color:var(--or)}
+button:disabled{opacity:.5;cursor:default}
+button.pri{background:var(--or);border-color:var(--or);color:#170a00}
+button.good{border-color:rgba(95,214,138,.5);color:var(--ok)}
+button.warn{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+input,select{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:0 12px}
+.wrap{width:min(1160px,100% - 32px);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:rgba(11,9,7,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{height:30px;width:auto}.brand .mark{width:34px;height:34px;border-radius:8px}
+.brand b{font:400 24px/1 var(--head);letter-spacing:.06em;color:var(--or)}
+.small{font-size:14px;color:var(--mute)}
+h1,h2{font-family:var(--head);font-weight:400;letter-spacing:.03em;margin:0;line-height:1}
+h1{font-size:46px}h2{font-size:30px}
+
+/* login */
+.login{min-height:calc(100vh - 66px);display:grid;place-items:center;padding:30px 16px}
+.lbox{width:min(400px,100%);background:var(--panel);border:1px solid rgba(255,122,26,.4);border-radius:18px;padding:28px;display:grid;gap:14px}
+.lbox input{width:100%;font-size:17px}
+.msg{min-height:1.2em;font-size:14px;color:var(--bad)}
+.msg.ok{color:var(--ok)}
+
+/* dashboard */
+main{padding:28px 0 60px;display:grid;gap:22px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:2px}
+.tile b{font:400 46px/1 var(--head)}
+.tile span{font:600 13px/1.2 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tile.wait b{color:var(--or2)}.tile.ok b{color:var(--ok)}.tile.dl b{color:var(--dia)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px;background:transparent;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--or);color:#170a00}
+.seg button .n{opacity:.75;margin-left:4px;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{width:230px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:600 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.acts{text-align:right;white-space:nowrap}
+td.acts button{min-height:34px;padding:0 11px;font-size:14px;margin-left:6px}
+.tag b{display:block}.tag small{color:var(--mute);word-break:break-all}
+.pill{display:inline-block;font:700 12px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.pill.ok{background:rgba(95,214,138,.14);color:var(--ok)}.pill.wait{background:rgba(255,176,102,.14);color:var(--or2)}
+.empty{color:var(--mute);padding:18px 8px}
+.scroll{overflow:auto;max-height:560px}
+@media (max-width:700px){
+  thead{display:none}
+  tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:2px 0}
+  td.acts{grid-column:1/-1;text-align:left}td.acts button{margin:4px 6px 0 0}
+}
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.add input{flex:1 1 200px}
+.note{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--dim);font-size:15px}
+.note code{color:var(--or2)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--panel2);border:1px solid var(--or);padding:12px 18px;border-radius:12px;font-weight:600;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img class="mark" src="logo.png" alt="" width="34" height="34"><img src="wordmark.png" alt="#TEAMDNGL Grind Tracker" width="107" height="30"><b>Admin</b></a>
+    <button type="button" id="refresh" hidden>Refresh</button>
+    <button type="button" id="lock" hidden>Lock</button>
+  </div>
+</header>
+
+<section class="login" id="login">
+  <form class="lbox" id="loginForm">
+    <h1>Admin</h1>
+    <p class="small" style="margin:0">Enter your admin passcode. It's the same one as the old admin panel.</p>
+    <input type="password" id="pass" autocomplete="current-password" aria-label="Admin passcode" placeholder="Passcode">
+    <button class="pri" type="submit" id="go">Open admin</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<main class="wrap" id="dash" hidden>
+  <div class="top">
+    <div><h1>Grind Tracker admin</h1><p class="small" style="margin:6px 0 0" id="updated"></p></div>
+  </div>
+  <div class="tiles">
+    <div class="tile wait"><b id="nWait">0</b><span>Waiting for you</span></div>
+    <div class="tile ok"><b id="nOk">0</b><span>Approved</span></div>
+    <div class="tile dl"><b id="nDl">–</b><span>Downloads</span></div>
+    <div class="tile"><b id="nDl7">–</b><span>Downloads, last 7 days</span></div>
+  </div>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>People</h2>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-f="wait" aria-pressed="true">Waiting<span class="n" id="cWait"></span></button>
+          <button type="button" data-f="ok" aria-pressed="false">Approved<span class="n" id="cOk"></span></button>
+          <button type="button" data-f="all" aria-pressed="false">Everyone<span class="n" id="cAll"></span></button>
+        </div>
+        <input type="search" id="q" placeholder="Search email or gamer tag" aria-label="Search people">
+      </div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Gamer tag &amp; email</th><th>Asked</th><th>Status</th><th></th></tr></thead><tbody id="people"></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Add someone</h2><span class="small">Adds and approves them in one go. Good for people you already know.</span></div>
+    <form class="add" id="addForm">
+      <input type="email" id="addEmail" placeholder="Their email" aria-label="Email to add" required>
+      <input type="text" id="addTag" maxlength="40" placeholder="Gamer tag (optional)" aria-label="Gamer tag">
+      <button class="pri" type="submit">Add &amp; approve</button>
+    </form>
+    <p class="msg" id="addMsg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Downloads</h2><span class="small" id="dlNote">Every time someone downloads the app or updates it from inside the app.</span></div>
+    <div id="dlSetup" class="note" hidden>To see downloads here, run <code>setup/admin-downloads.sql</code> once in Supabase › SQL Editor. It uses your same passcode.</div>
+    <div class="scroll" id="dlWrap"><table><thead><tr><th>Gamer tag &amp; email</th><th>Version</th><th>When</th></tr></thead><tbody id="dls"></tbody></table></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sb = window.supabase.createClient('https://haixnzewjzxhinhxonkt.supabase.co', 'sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx', { auth: { persistSession: false } });
+  const KEY = 'dngl-adm'; // same as the old admin panel, so one unlock covers both while the tab is open
+  let pass = ''; try { pass = sessionStorage.getItem(KEY) || ''; } catch (e) { /* fine */ }
+  let people = [], dls = null, filter = 'wait';
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.className = 'toast on'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.className = 'toast'; }, 2400); };
+  const when = (d) => { const t = new Date(d), s = (Date.now() - t) / 1000;
+    if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    if (s < 7 * 86400) return Math.floor(s / 86400) + ' days ago'; return t.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+  function locked(msg) {
+    pass = ''; try { sessionStorage.removeItem(KEY); } catch (e) { /* fine */ }
+    $('dash').hidden = true; $('login').hidden = false; $('refresh').hidden = true; $('lock').hidden = true;
+    $('loginMsg').textContent = msg || ''; $('pass').value = ''; $('pass').focus();
+  }
+  async function load() {
+    const { data, error } = await sb.rpc('admin_list', { p_pass: pass });
+    if (error) { locked(/passcode/i.test(error.message) ? 'Wrong passcode.' : 'Could not load: ' + error.message); return false; }
+    try { sessionStorage.setItem(KEY, pass); } catch (e) { /* fine */ }
+    people = data || [];
+    $('login').hidden = true; $('dash').hidden = false; $('refresh').hidden = false; $('lock').hidden = false;
+    const r = await sb.rpc('admin_downloads', { p_pass: pass, p_limit: 1000 });
+    dls = r.error ? null : (r.data || []);
+    $('dlSetup').hidden = !!dls; $('dlWrap').hidden = !dls; $('dlNote').hidden = !dls;
+    $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    draw(); return true;
+  }
+  function draw() {
+    const wait = people.filter((p) => !p.approved), ok = people.filter((p) => p.approved);
+    $('nWait').textContent = wait.length; $('nOk').textContent = ok.length;
+    $('cWait').textContent = wait.length; $('cOk').textContent = ok.length; $('cAll').textContent = people.length;
+    if (dls) { $('nDl').textContent = dls.length; $('nDl7').textContent = dls.filter((d) => Date.now() - new Date(d.at) < 7 * 86400e3).length; }
+    else { $('nDl').textContent = '–'; $('nDl7').textContent = '–'; }
+    document.title = (wait.length ? `(${wait.length}) ` : '') + 'Admin · #TEAMDNGL Grind Tracker';
+    document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+    const q = $('q').value.trim().toLowerCase();
+    let rows = filter === 'wait' ? wait : filter === 'ok' ? ok : people.slice();
+    if (q) rows = rows.filter((p) => (p.email + ' ' + (p.gamer_tag || '')).toLowerCase().includes(q));
+    rows.sort((a, b) => (a.approved - b.approved) || (new Date(b.created_at) - new Date(a.created_at)));
+    $('people').innerHTML = rows.length ? rows.map((p) => `<tr>
+      <td class="tag"><b>${esc(p.gamer_tag || '(no gamer tag)')}</b><small>${esc(p.email)}</small></td>
+      <td class="small">${esc(when(p.created_at))}</td>
+      <td><span class="pill ${p.approved ? 'ok' : 'wait'}">${p.approved ? 'Approved' : 'Waiting'}</span></td>
+      <td class="acts">${p.approved ? `<button type="button" data-a="off" data-e="${esc(p.email)}">Unapprove</button>` : `<button type="button" class="good" data-a="on" data-e="${esc(p.email)}">Approve</button>`}<button type="button" class="warn" data-a="del" data-e="${esc(p.email)}">Remove</button></td>
+    </tr>`).join('') : `<tr><td colspan="4" class="empty">${filter === 'wait' && !q ? "Nobody's waiting. You're all caught up." : 'Nobody matches.'}</td></tr>`;
+    if (dls) $('dls').innerHTML = dls.length ? dls.map((d) => `<tr><td class="tag"><b>${esc(d.gamer_tag || '(no gamer tag)')}</b><small>${esc(d.email)}</small></td><td>${esc(d.version ? 'v' + d.version : '')}</td><td class="small">${esc(when(d.at))}</td></tr>`).join('')
+      : '<tr><td colspan="3" class="empty">No downloads yet.</td></tr>';
+  }
+
+  $('loginForm').onsubmit = async (e) => { e.preventDefault(); pass = $('pass').value; if (!pass) return; $('go').disabled = true; $('loginMsg').textContent = ''; await load(); $('go').disabled = false; };
+  $('refresh').onclick = async () => { if (await load()) toast('Up to date'); };
+  $('lock').onclick = () => locked('');
+  document.querySelector('.seg').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; draw(); };
+  $('q').oninput = draw;
+  $('people').onclick = async (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const email = b.dataset.e, a = b.dataset.a, p = people.find((x) => x.email === email), name = (p && p.gamer_tag) || email;
+    if (a === 'del' && !confirm(`Remove ${name}? They'll have to request access again.`)) return;
+    b.disabled = true;
+    const { error } = a === 'del' ? await sb.rpc('admin_remove', { p_pass: pass, p_email: email }) : await sb.rpc('admin_set', { p_pass: pass, p_email: email, p_approved: a === 'on' });
+    if (error) { b.disabled = false; toast(error.message); if (/passcode/i.test(error.message)) locked('Wrong passcode.'); return; }
+    toast(a === 'on' ? `${name} approved` : a === 'off' ? `${name} unapproved` : `${name} removed`);
+    load();
+  };
+  $('addForm').onsubmit = async (e) => {
+    e.preventDefault(); const email = $('addEmail').value.trim().toLowerCase(), tag = $('addTag').value.trim(), m = $('addMsg');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.className = 'msg'; m.textContent = 'Please enter a valid email.'; return; }
+    const { error } = await sb.rpc('admin_add', { p_pass: pass, p_email: email, p_tag: tag });
+    if (error) { m.className = 'msg'; m.textContent = /admin_add|function/i.test(error.message) ? 'Run setup/admin-downloads.sql in Supabase first, then try again.' : error.message; return; }
+    m.className = 'msg ok'; m.textContent = `${tag || email} is added and approved.`; $('addEmail').value = ''; $('addTag').value = ''; load();
+  };
+  // keep the waiting list fresh while the page is open
+  setInterval(() => { if (pass && !document.hidden && !$('dash').hidden) load(); }, 60000);
+  if (pass) load(); else $('pass').focus();
+})();
+</script>
+</body>
+</html>

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* Old links still work: overlay links (?overlay&live=…), the admin panel and the web tracker now live on app.html. */
+/* Old links still work: overlay links (?overlay&live=…) and the web tracker now live on app.html; #admin opens admin.html. */
 (function(){var q=location.search,h=location.hash;
-  if(/[?&](overlay|live|app|mini)(=|&|$)/.test(q)||h==='#admin'||h==='#tracker'){document.documentElement.style.background='transparent';location.replace('app.html'+q+h);}})();
+  if(h==='#admin'){location.replace('admin.html');return;}
+  if(/[?&](overlay|live|app|mini)(=|&|$)/.test(q)||h==='#tracker'){document.documentElement.style.background='transparent';location.replace('app.html'+q+h);}})();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>#TEAMDNGL Grind Tracker · The kill counter that reads your harvests for you</title>
@@ -339,7 +340,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#top"><img class="mark" src="logo.png" alt="" width="40" height="40"><img class="word" src="wordmark.png" alt="#TEAMDNGL Grind Tracker" width="121" height="34"></a>
-      <nav aria-label="Footer"><a href="https://discord.gg/notiination" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">TikTok</a><a href="app.html">Web tracker</a><a href="#faq">FAQ</a></nav>
+      <nav aria-label="Footer"><a href="https://discord.gg/notiination" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@notiinate" target="_blank" rel="noopener">TikTok</a><a href="app.html">Web tracker</a><a href="#faq">FAQ</a><a href="admin.html" rel="nofollow">Admin</a></nav>
     </div>
     <p>© 2026 NOTIINATE · #TEAMDNGL. A fan-made tool, not connected to Expansive Worlds or Avalanche Studios. theHunter: Call of the Wild is a trademark of its owners.</p>
   </div>
