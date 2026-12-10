@@ -439,7 +439,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
   /* the Supabase function checks the email and hands back a link that only works for a few minutes */
   async function askDownload(email) {
     if (!sb) throw new Error('offline');
-    const { data, error } = await sb.functions.invoke('download', { body: { email } });
+    const { data, error } = await sb.functions.invoke('dynamic-handler', { body: { email } });
     if (error) {
       let m = '', code = error.context && error.context.status;
       try { m = (await error.context.json()).error; } catch (x) { /* none */ }
