@@ -1,0 +1,145 @@
+// #TEAMDNGL: Grind Tracker - window logic. Asks the tracker (app.py) for its state a few times a second
+// and sends button presses back to it. Everything is shown with textContent, never as HTML.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const api = () => (window.pywebview && window.pywebview.api) || null;
+  const act = (name, ...args) => { const a = api(); if (a) a.act(name, ...args); };
+
+  const TALLIES = [['harvests', 'Harvests', ''], ['diamonds', 'Diamonds', 'dia'], ['rares', 'Rares', 'rare'], ['supers', 'Super Rares', 'super'], ['greats', 'Great Ones', 'great']];
+  const OPTS = [['opt_drought', 'Show “since last” counters'], ['opt_sound', 'Play a sound on big harvests'], ['opt_shots', 'Save a picture of big harvests'],
+    ['opt_shots_all', '…of every harvest, not just big ones'], ['opt_species_only', 'Only count the animal I picked'], ['hotkeys', 'F7–F12 hotkeys'], ['topmost', 'Keep this window on top']];
+  let S = {}, scope = 'grind';
+  try { scope = localStorage.getItem('scope') || 'grind'; } catch (e) { /* fine */ }
+
+  /* ---------- buttons that call the tracker ---------- */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const arg = b.dataset.arg; if (arg != null) act(b.dataset.act, arg); else act(b.dataset.act);
+  });
+  $('watch').onclick = () => act('toggle_watch');
+  $('grind').onchange = (e) => act('switch_grind', e.target.value);
+  $('map').onchange = (e) => act('choose_map', e.target.value);
+  $('species').onchange = (e) => act('choose_species', e.target.value);
+  $('pv').onchange = (e) => { const a = api(); if (a) a.preview(e.target.checked); try { localStorage.setItem('pv', e.target.checked ? '1' : '0'); } catch (x) { /* fine */ } };
+  document.querySelectorAll('[data-scope]').forEach((b) => b.addEventListener('click', () => { scope = b.dataset.scope; try { localStorage.setItem('scope', scope); } catch (x) { /* fine */ } draw(); }));
+
+  // + / − rows
+  for (const [k, l, c] of TALLIES) {
+    const r = el('div', 'add ' + c);
+    r.append(el('span', 'l', l));
+    const minus = el('button', '', '−'); minus.type = 'button'; minus.title = 'One less'; minus.onclick = () => act('nudge', k, -1);
+    const n = el('span', 'n', '0'); n.id = 'add_' + k;
+    const plus = el('button', '', '+'); plus.type = 'button'; plus.title = 'One more'; plus.onclick = () => act('nudge', k, 1);
+    r.append(minus, n, plus); $('adds').appendChild(r);
+  }
+  // option switches
+  for (const [k, l] of OPTS) {
+    const lab = el('label', 'chk'); const i = el('input'); i.type = 'checkbox'; i.id = 'o_' + k;
+    i.onchange = () => act('set_opt', k, i.checked); lab.append(i, document.createTextNode(' ' + l)); $('opts').appendChild(lab);
+  }
+
+  /* ---------- drawing ---------- */
+  const fillSelect = (sel, items, cur, label) => {
+    const key = items.join('\n') + '|' + cur;
+    if (sel.dataset.k === key) return; sel.dataset.k = key; sel.textContent = '';
+    for (const it of items) { const o = el('option', '', label ? label(it) : it); o.value = it; sel.appendChild(o); }
+    sel.value = cur;
+  };
+  const MEDAL = { great: 'great', diamond: 'diamond' };
+  const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+
+  function draw() {
+    if (S.fatal) { const b = $('banner'); b.hidden = false; b.textContent = S.fatal; return; }
+    if (!S.counts) return;
+    $('ver').textContent = 'v' + S.version;
+    // top bar
+    fillSelect($('grind'), S.grinds.includes(S.grind) ? S.grinds : [S.grind, ...S.grinds], S.grind);
+    fillSelect($('map'), S.maps, S.map);
+    fillSelect($('species'), S.species_list, S.species, (s) => (s.startsWith('Auto') ? 'Any (read from screen)' : s));
+    $('statusTxt').textContent = S.status.text || (S.watching ? 'Watching' : 'Paused');
+    $('status').style.color = S.status.color || '';
+    const w = $('watch'); w.textContent = S.watching ? 'Pause' : 'Start'; w.classList.toggle('on', S.watching);
+    const ban = $('banner'); const msg = S.ocr_error ? S.ocr_error : (S.note || '');
+    ban.hidden = !msg; ban.textContent = msg;
+
+    // game screen
+    const st = (S.status.text || '').toLowerCase(), sp = $('spot');
+    let cls = '', txt = S.watching ? 'Watching' : (S.ready ? 'Paused' : 'Needs setup');
+    if (S.flash) { cls = 'hit'; txt = 'Harvest counted'; }
+    else if (st.includes('reading')) { cls = 'read'; txt = 'Harvest screen spotted'; }
+    else if (st.includes('counted')) { cls = 'hit'; txt = 'Harvest counted'; }
+    else if (st.includes("can't") || st.includes('error')) { cls = 'bad'; txt = S.status.text; }
+    else if (st.includes('move me')) { cls = 'bad'; txt = 'Move this window off the preview'; }
+    else if (S.watching) cls = 'on';
+    sp.className = 'spot ' + cls; sp.textContent = txt;
+    const img = $('shot');
+    const pvOn = $('pv').checked, live = $('live');
+    if (S.preview && pvOn) { if (img.getAttribute('src') !== S.preview) img.src = S.preview; img.hidden = false; }
+    else img.hidden = true;
+    // no picture: a pulsing circle while it's watching (like the website)
+    live.hidden = !(S.watching && !pvOn) || !!S.flash; // the big pop-up says it already
+    $('empty').hidden = !!(S.watching || (S.preview && pvOn));
+    if (!live.hidden) {
+      live.className = 'live ' + (cls === 'hit' ? 'hit' : cls === 'read' ? 'read' : '');
+      $('liveBig').textContent = cls === 'hit' ? 'HARVEST COUNTED' : cls === 'read' ? 'READING HARVEST' : cls === 'bad' ? 'CHECK SETUP' : 'NOW CAPTURING';
+      const sk = (S.source || {}).kind;
+      $('liveSrc').textContent = sk === 'livestudio' ? 'TikTok LIVE Studio' : sk === 'camera' ? 'Capture card' : sk === 'window' ? ((S.source.title || 'A window') + ' · my own boxes') : sk ? 'Whole screen' : '';
+      const L0 = S.last || {};
+      $('liveLast').textContent = L0.counted ? `Last: ${L0.species || 'Harvest'} · ${L0.counted}${L0.fur ? ' · ' + L0.fur : ''}` : '';
+    }
+    const src = S.source || {};
+    $('srcLive').setAttribute('aria-pressed', String(src.kind === 'livestudio'));
+    $('srcCard').setAttribute('aria-pressed', String(src.kind === 'camera'));
+    $('srcOther').setAttribute('aria-pressed', String(!!src.kind && src.kind !== 'camera' && src.kind !== 'livestudio'));
+    $('src').textContent = src.kind === 'livestudio' ? (S.live_note || 'Reading: LIVE Studio') : src.kind === 'camera' ? `Reading: capture card${S.card_res && S.card_res.length ? ` (${S.card_res[0]}×${S.card_res[1]})` : ''}` : src.kind === 'window' ? `Reading: ${src.title || 'a window'}` : src.kind ? 'Reading: whole screen' : '';
+    const fl = $('flash');
+    if (S.flash) { fl.hidden = false; fl.textContent = S.flash; const c = S.last ? S.last.cls : ''; fl.style.color = c === 'super' ? 'var(--super)' : c === 'great' ? 'var(--gold)' : c === 'diamond' ? 'var(--dia)' : 'var(--rare)'; }
+    else fl.hidden = true;
+
+    // what it reads
+    const L = S.last || {};
+    const TIER = { great_one: 'Great One', very_rare: 'Very rare', rare: 'Rare', uncommon: 'Uncommon', common: 'Common' };
+    const furTxt = L.fur ? (L.tier ? `${L.fur} (${TIER[L.tier] || L.tier})` : L.fur) : '';
+    const f = [['Animal', L.species], ['Medal', cap(L.badge) || (L.kind === 'great' ? 'Great One' : ''), MEDAL[L.kind] || ''], ['Trophy rating', L.rating],
+      ['Fur', furTxt, L.cls === 'super' ? 'super' : L.rare ? 'rare' : L.kind === 'great' ? 'great' : ''], ['Counted as', L.counted, L.cls]];
+    const g = $('fields'); g.textContent = '';
+    for (const [l, v, c] of f) { const d = el('div', 'f'); d.append(el('span', '', l)); const b = el('b', '', v || '—'); if (c) b.style.color = `var(--${c === 'diamond' ? 'dia' : c === 'great' ? 'gold' : c})`; d.append(b); g.appendChild(d); }
+
+    // stats
+    document.querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === scope)));
+    $('statsT').textContent = scope === 'stream' ? 'This stream' : (S.grind || 'This grind');
+    const counts = scope === 'stream' ? S.stream : S.counts, sg = $('stats'); sg.textContent = '';
+    for (const [k, l, c] of TALLIES) { const d = el('div', 'stat ' + c); d.append(el('b', '', String(counts[k] || 0)), el('span', '', l)); sg.appendChild(d); }
+    for (const [k] of TALLIES) { const n = $('add_' + k); if (n) n.textContent = String(S.counts[k] || 0); }
+    const dr = $('drought'); dr.hidden = !S.show_drought;
+    if (S.show_drought) dr.textContent = `Since last:  ◆ Diamond ${S.drought.diamond}   ·   Super Rare ${S.drought.super}   ·   ♛ Great One ${S.drought.great}`;
+
+    // kills
+    const tb = $('kills'); tb.textContent = '';
+    $('killsN').textContent = S.history.length ? `${S.history.length} shown` : '';
+    if (!S.history.length) { const tr = el('tr', 'none'); const td = el('td', '', 'No kills yet this grind. Good luck out there.'); td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr); }
+    for (const e of S.history) {
+      const tr = el('tr');
+      const fur = el('td', e.cls === 'super' ? 'super' : e.rare ? 'rare' : e.kind === 'great' ? 'great' : '', e.fur || '—');
+      if (e.tier) fur.appendChild(el('span', 'tier', e.tier));
+      tr.append(el('td', '', e.time), el('td', '', e.species || '—'), el('td', MEDAL[e.kind] || '', cap(e.badge) || (e.kind === 'great' ? 'Great One' : '—')),
+        el('td', 'num', e.rating || '—'), fur, el('td', e.cls, e.counted));
+      tb.appendChild(tr);
+    }
+
+    // options
+    for (const [k] of OPTS) { const i = $('o_' + k); if (i && document.activeElement !== i) i.checked = !!S.opts[k]; }
+    const every = $('o_opt_shots_all'); if (every) every.parentElement.hidden = !S.opts.opt_shots;
+  }
+
+  async function poll() {
+    const a = api();
+    if (a) { try { S = await a.get_state(); draw(); window.dispatchEvent(new CustomEvent('dngl-state', { detail: S })); } catch (e) { /* tracker still starting */ } }
+    setTimeout(poll, 300);
+  }
+  window.addEventListener('pywebviewready', () => {
+    let pv = false; try { pv = localStorage.getItem('pv') === '1'; } catch (e) { /* fine */ }
+    $('pv').checked = pv; api().preview(pv); poll();
+  });
+})();

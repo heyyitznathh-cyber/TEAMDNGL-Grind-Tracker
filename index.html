@@ -72,30 +72,28 @@ section{position:relative}
 .hero-bg{position:absolute;inset:0;z-index:-2}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,9,7,.96) 0%,rgba(11,9,7,.82) 42%,rgba(11,9,7,.35) 70%,rgba(11,9,7,.6) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(64px,9.5vw,132px);line-height:.86}
+.hero .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,7.2vw,104px);line-height:.86}
 .hero h1 .o{color:var(--or);display:block}
 .hero .lead{margin-top:24px;font-size:20px;color:#ddd1c3}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .chips{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;color:var(--dim);font-size:15px}
 .chips span{display:flex;align-items:center;gap:7px}
 .chips i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{margin:10px auto 0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
 
-/* the phone: what your viewers see on TikTok LIVE */
-.phone{width:min(320px,80vw);aspect-ratio:9/18.5;border-radius:42px;padding:10px;background:linear-gradient(160deg,#3a3129,#14110d);box-shadow:0 40px 80px -30px #000,0 0 0 1px #4a3f35,inset 0 0 0 1px #000;justify-self:end;transform:rotate(3deg)}
-.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000 url(bg-phone.jpg) center/cover}
-.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.55))}
-.live-top{position:absolute;z-index:2;top:16px;left:14px;right:14px;display:flex;align-items:center;gap:8px;font:600 12px/1 var(--body)}
-.live-top .av{width:30px;height:30px;border-radius:50%;background:url(logo.png) center/cover;border:2px solid var(--or)}
-.live-top b{display:block;font-size:13px}.live-top small{opacity:.8}
-.live-pill{margin-left:auto;background:#fe2c55;padding:5px 8px;border-radius:6px;font-weight:800;letter-spacing:.04em}
-.viewers{background:rgba(0,0,0,.45);padding:5px 8px;border-radius:6px}
-.screen iframe{position:absolute;z-index:1;left:6%;top:12%;width:88%;height:40%;border:0;pointer-events:none}
-.chat{position:absolute;z-index:2;left:12px;right:60px;bottom:16px;display:grid;gap:6px;font-size:12.5px;line-height:1.3}
-.chat p{background:rgba(0,0,0,.42);padding:6px 9px;border-radius:12px;width:fit-content;max-width:100%;animation:chatIn .4s ease-out}
-.chat b{color:var(--or2);margin-right:5px}
-@keyframes chatIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* the real app window (demo/ is the app's own window on a pretend tracker) */
+.appwin{border-radius:12px;overflow:hidden;background:#0b0d0c;border:1px solid #2c332e;box-shadow:0 50px 100px -30px #000,0 0 0 1px rgba(255,255,255,.03),0 0 80px -20px rgba(255,122,26,.35)}
+.appwin .tb{display:flex;align-items:center;height:34px;white-space:nowrap;overflow:hidden;background:#1b1f1c;border-bottom:1px solid #232925;font:500 13px/1 "Segoe UI",system-ui,sans-serif;color:#c9cfc4;padding-left:12px;gap:8px}
+.appwin .tb img{width:16px;height:16px;border-radius:3px}
+.appwin .tb .wc{margin-left:auto;display:flex;height:100%}
+.appwin .tb .wc i{width:44px;display:grid;place-items:center;font-style:normal;color:#9aa39a;font-size:13px}
+.appwin .tb .wc i:last-child:hover{background:#c42b1c;color:#fff}
+.fit{position:relative;overflow:hidden}
+.fit iframe{position:absolute;left:0;top:0;width:1320px;height:860px;border:0;transform-origin:0 0;background:#0b0d0c}
+.hero-win{transform:perspective(1600px) rotateY(-9deg) rotateX(2deg);transform-origin:left center;width:118%;max-width:none}
+.hero-win .fit iframe{pointer-events:none}
+@media (max-width:900px){.hero-win{transform:none;width:100%}}
 
 /* tally strip */
 .strip{border-block:1px solid var(--line);background:var(--bg2)}
@@ -107,104 +105,18 @@ section{position:relative}
 @media (max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
 
 /* demo */
-.demo{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
-@media (max-width:980px){.demo{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.card-h h3{font-size:24px;letter-spacing:.06em;color:var(--dim)}
-.tag{font:700 12px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--panel2);color:var(--dim)}
-.tag.on{background:rgba(255,122,26,.15);color:var(--or2)}
-.tag.hit{background:rgba(95,214,138,.15);color:var(--ok)}
-
-/* the harvest screen (our own drawing of the idea, not the game's art) */
-.harvest{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0f0d0a url(bg-pc.jpg) center/cover;isolation:isolate}
-.harvest::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,7,5,.92) 0%,rgba(8,7,5,.7) 55%,rgba(8,7,5,.35) 100%)}
-.hv-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);font-family:var(--cond);font-size:20px;letter-spacing:.12em;text-transform:uppercase}
-.scope{width:110px;height:110px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(255,255,255,.35);position:relative;box-shadow:0 0 0 2000px rgba(0,0,0,.25) inset}
-.scope::before,.scope::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
-.scope::before{left:50%;top:8%;bottom:8%;width:1.5px;transform:translateX(-50%)}
-.scope::after{top:50%;left:8%;right:8%;height:1.5px;transform:translateY(-50%)}
-.harvest.shot .scope{animation:recoil .35s ease-out}
-@keyframes recoil{30%{transform:translateY(-10px) scale(1.05)}}
-.flashshot{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
-.flashshot.go{animation:fs .45s ease-out}
-@keyframes fs{0%{opacity:.7}100%{opacity:0}}
-.hv{position:absolute;inset:0;padding:4% 5%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:8px 14px;opacity:0;transition:opacity .35s}
-.hv.show{opacity:1}
-.hv-title{grid-column:1/-1;font:700 clamp(12px,1.6vw,16px)/1 var(--cond);letter-spacing:.3em;color:var(--dim);text-transform:uppercase;padding:6px 10px;border:1px solid rgba(255,255,255,.15);border-radius:6px;width:fit-content}
-.hv-det{align-self:center;display:grid;gap:6px;padding:10px 12px;border-radius:8px}
-.hv-det .sp{font:400 clamp(22px,3.1vw,38px)/1 var(--head)}
-.hv-det dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:clamp(12px,1.4vw,15px)}
-.hv-det dt{color:var(--mute)}.hv-det dd{margin:0;font-weight:600}
-.hv-badge{align-self:center;display:grid;justify-items:center;gap:4px;padding:8px 12px;border-radius:10px;text-align:center}
-.medal{width:clamp(46px,6.4vw,70px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 clamp(14px,2vw,20px)/1 var(--head);color:#120a00;box-shadow:0 0 0 4px rgba(0,0,0,.4),0 0 30px -4px currentColor}
-.medal.bronze{background:radial-gradient(circle at 35% 30%,#f2b48a,#a8602f);color:#a8602f}
-.medal.silver{background:radial-gradient(circle at 35% 30%,#fff,#9aa3ab);color:#cfd6dc}
-.medal.gold{background:radial-gradient(circle at 35% 30%,#fff1b0,#d6a422);color:#f0c35a}
-.medal.diamond{background:radial-gradient(circle at 35% 30%,#fff,#57c4ea);color:#7fd8ff}
-.medal.go{background:radial-gradient(circle at 35% 30%,#fff4c4,#e0a100);color:#ffd34d}
-.medal span{color:#120a00}
-.hv-badge b{font:400 clamp(18px,2.4vw,26px)/1 var(--head);letter-spacing:.06em}
-.hv-badge small{color:var(--dim);font-size:clamp(11px,1.3vw,14px)}
-.hv-badge .score{font:700 clamp(16px,2vw,22px)/1 var(--cond)}
-/* reading boxes, like the app's setup boxes */
-.box{position:absolute;border:2px dashed transparent;border-radius:8px;pointer-events:none;transition:border-color .2s,background .2s}
-.box.read{border-color:var(--dia);background:rgba(127,216,255,.07)}
-.box.done{border-color:var(--ok);background:rgba(95,214,138,.06)}
-.box label{position:absolute;top:-11px;left:8px;white-space:nowrap;font:700 10px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:var(--bg);padding:3px 6px;border-radius:4px;color:var(--dia);opacity:0}
-.box.read label,.box.done label{opacity:1}.box.done label{color:var(--ok)}
-.scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--dia),transparent);box-shadow:0 0 18px var(--dia);top:0;opacity:0}
-.scanline.go{animation:scan 1s ease-in-out;opacity:1}
-@keyframes scan{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.controls select{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 16px var(--body);padding:0 14px}
-.controls .btn{min-height:52px}
-.lucky{border-color:rgba(255,211,77,.4)!important;color:var(--gold)!important}
-.reset{background:none!important;border:0!important;color:var(--mute)!important;text-decoration:underline;min-height:0!important;padding:0 6px!important}
-
-/* mini app */
-.app-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.app-top img{height:26px;width:auto}
-.pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:700 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--panel2);padding:7px 11px;border-radius:999px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(95,214,138,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(95,214,138,0)}100%{box-shadow:0 0 0 0 rgba(95,214,138,0)}}
-.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.t{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;display:grid;gap:2px}
-.t b{font:400 40px/1 var(--head);color:var(--ink);transition:color .3s}
-.t span{font:600 13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.t.dia b{color:var(--dia)}.t.rare b{color:var(--rare)}.t.sr b{color:var(--sr)}.t.go b{color:var(--gold)}
-.t.bump{animation:tb .6s ease-out}
-@keyframes tb{30%{transform:scale(1.08);border-color:var(--or)}}
-.reads{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.reads div{background:var(--bg2);border-radius:10px;padding:8px 10px}
-.reads span{display:block;font:600 11px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
-.reads b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-@media (max-width:520px){.reads{grid-template-columns:1fr 1fr}.tally{grid-template-columns:1fr 1fr}}
-.log{margin-top:14px;max-height:186px;overflow:auto;border-top:1px solid var(--line)}
-.log table{width:100%;border-collapse:collapse;font-size:14px}
-.log td{padding:7px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
-.log td:last-child{text-align:right;font-weight:600}
-.log tr.new{animation:rowIn .5s ease-out}
-@keyframes rowIn{from{background:rgba(255,122,26,.18)}to{background:none}}
-.log .none td{color:var(--mute);text-align:left;white-space:normal}
-.c-dia{color:var(--dia)}.c-rare{color:var(--rare)}.c-sr{color:var(--sr)}.c-go{color:var(--gold)}
-
-/* overlay stage */
-.ov-stage{grid-column:1/-1;display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:stretch}
-@media (max-width:980px){.ov-stage{grid-template-columns:1fr}}
-.styles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.styles button,.swatches button{font:700 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer}
-.styles button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#170a00}
-.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.swatches button{width:36px;height:36px;padding:0;border-radius:50%;border:3px solid var(--panel)}
-.swatches button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
-.field{display:flex;gap:10px;align-items:center;margin-top:12px}
-.field input{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 16px var(--body);padding:0 12px}
-.stage{position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:#0f0d0a url(hero.jpg) 30% 50%/cover}
+.demo-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.demo-bar .lucky{border-color:rgba(255,211,77,.4);color:var(--gold)}
+.demo-bar .hint{color:var(--dim);font-size:15px;flex:1 1 280px}
+.kbd{font:600 12px/1 ui-monospace,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;color:var(--ink)}
+.small-only{display:none}
+@media (max-width:760px){.small-only{display:flex}}
+.stream{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center;margin-top:28px}
+@media (max-width:900px){.stream{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:16px;overflow:hidden;min-height:320px;background:#0f0d0a url(hero.jpg) 30% 50%/cover;border:1px solid var(--line)}
 .stage::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
-.stage iframe{position:absolute;inset:4% 4%;width:92%;height:92%;border:0;pointer-events:none}
-.linkbar{margin-top:16px;display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font:500 14px/1.3 ui-monospace,Consolas,monospace;color:var(--dim);overflow:hidden}
-.linkbar b{color:var(--or2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage iframe{position:absolute;inset:4%;width:92%;height:92%;border:0;pointer-events:none}
+.stage .live-pill{position:absolute;z-index:2;top:14px;right:14px;background:#fe2c55;padding:5px 9px;border-radius:6px;font:800 12px/1 var(--body);letter-spacing:.04em}
 
 /* features */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -273,7 +185,6 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
 .discord{background:#5865F2!important;border-color:#5865F2!important;color:#fff!important}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media (max-width:560px){.harvest{aspect-ratio:4/3.4}.hv{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:4%}.hv-badge{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:12px}.hv-badge .medal{grid-row:span 3}#bxDet{height:44%!important;width:94%!important}#bxBadge{top:68%!important;left:3%;right:auto!important;width:94%!important;height:29%!important}.card{padding:16px}}
 </style>
 </head>
 <body>
@@ -301,13 +212,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
       </div>
       <div class="chips"><span><i></i>Invite only</span><span><i></i>PS5, Xbox &amp; PC</span><span><i></i>Built for TikTok LIVE Studio</span><span><i></i>Made by NOTIINATE</span></div>
     </div>
-    <div class="phone" aria-label="Example: the overlay on a TikTok LIVE stream">
-      <div class="screen">
-        <div class="live-top"><span class="av" aria-hidden="true"></span><span><b>NOTIINATE</b><small>#TEAMDNGL</small></span><span class="viewers" id="viewers">1.2K</span><span class="live-pill">LIVE</span></div>
-        <iframe id="phoneOv" src="overlay-preview.html?preview&amp;fit" title="Stream overlay example" tabindex="-1" aria-hidden="true"></iframe>
-        <div class="chat" id="chat" aria-hidden="true"></div>
-      </div>
-    </div>
+    <div class="appwin hero-win"><div class="tb"><img src="logo.png" alt="">#TEAMDNGL: Grind Tracker<span class="wc" aria-hidden="true"><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></span></div><div class="fit"><iframe src="demo/?auto" title="The Grind Tracker app counting harvests" tabindex="-1" aria-hidden="true" loading="eager"></iframe></div></div>
   </div>
 </section>
 
@@ -325,52 +230,23 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
     <div class="sec-head reveal">
       <p class="eyebrow">Try it right here</p>
       <h2>Take the shot.<br>Watch it count.</h2>
-      <p class="lead">This is how the app works on stream. Pick an animal and pull the trigger: the harvest screen comes up, the tracker reads it, the counts go up and the overlay reacts. Demo kills are made up, but the luck feels real.</p>
+      <p class="lead">This is the real Grind Tracker app, right in your browser. On stream it reads your game; here, you pull the trigger. Every kill is counted, the rares and diamonds pop, and the overlay below reacts. The kills are made up, but the luck feels real.</p>
     </div>
 
-    <div class="demo reveal">
-      <div class="card">
-        <div class="card-h"><h3>Your game</h3><span class="tag" id="gameTag">Waiting for a harvest</span></div>
-        <div class="harvest" id="harvest">
-          <div class="hv-wait" id="hvWait"><div><div class="scope" aria-hidden="true"></div>Line up your shot</div></div>
-          <div class="hv" id="hv" aria-live="polite">
-            <div class="hv-title">Harvest</div>
-            <div class="hv-det"><div class="sp" id="hvSp">—</div><dl><dt>Fur</dt><dd id="hvFur">—</dd><dt>Level</dt><dd id="hvLvl">—</dd><dt>Reserve</dt><dd>Goodnight Ranch</dd></dl></div>
-            <div class="hv-badge"><div class="medal" id="hvMedal"><span>★</span></div><b id="hvBadge">—</b><small>Trophy rating</small><div class="score" id="hvScore">—</div></div>
-          </div>
-          <div class="box" id="bxMark" style="left:3%;top:3%;width:30%;height:16%"><label>Harvest screen</label></div>
-          <div class="box" id="bxDet" style="left:3%;top:22%;width:60%;height:72%"><label>Animal &amp; fur</label></div>
-          <div class="box" id="bxBadge" style="right:3%;top:22%;width:31%;height:72%"><label>Medal &amp; score</label></div>
-          <div class="scanline" id="scan"></div>
-          <div class="flashshot" id="flashShot"></div>
-        </div>
-        <div class="controls">
-          <select id="demoSp" aria-label="Animal to hunt"></select>
-          <button class="btn pri" type="button" id="shoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>Take the shot</button>
-          <button class="btn lucky" type="button" id="lucky" title="Better odds of a rare, a diamond or a Great One">Feeling lucky</button>
-          <button class="btn reset" type="button" id="resetDemo">Reset</button>
-        </div>
+    <div class="demo-bar reveal">
+      <button class="btn pri" type="button" id="shoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>Take the shot</button>
+      <button class="btn lucky" type="button" id="lucky" title="Better odds of a rare, a diamond or a Great One">Feeling lucky</button>
+      <p class="hint">Everything in the window works: pick an animal, fix the last kill, use <b>+</b> and <b>&minus;</b>, or press <b>Set up overlay</b>.</p>
+      <a class="btn small-only" href="demo/" target="_blank" rel="noopener">Open the demo full screen</a>
+    </div>
+    <div class="reveal"><div class="appwin "><div class="tb"><img src="logo.png" alt="">#TEAMDNGL: Grind Tracker<span class="wc" aria-hidden="true"><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></span></div><div class="fit"><iframe src="demo/" title="Try the Grind Tracker app" loading="lazy"></iframe></div></div></div>
+    <div class="stream reveal" id="overlay">
+      <div>
+        <p class="eyebrow">On your stream</p>
+        <h3 style="font-size:46px;margin-top:10px">Your viewers see this.</h3>
+        <p class="lead" style="font-size:17px;margin-top:12px">This is the overlay from the demo above, live. Change its look with <b>Set up overlay</b> in the app and watch it change here. On stream it's one link pasted into TikTok LIVE Studio, and it updates by itself.</p>
       </div>
-
-      <div class="card">
-        <div class="app-top"><img src="wordmark.png" alt="#TEAMDNGL Grind Tracker" width="93" height="26"><span class="small" id="grindName">Grind: Scimitar Horned Oryx</span><span class="pill"><i></i>Watching</span></div>
-        <div class="tally" id="tally"></div>
-        <div class="reads" id="reads"></div>
-        <div class="log"><table><tbody id="log"><tr class="none"><td colspan="4">No kills yet. Take the shot.</td></tr></tbody></table></div>
-      </div>
-
-      <div class="ov-stage" id="overlay">
-        <div class="card">
-          <p class="eyebrow">Your overlay</p>
-          <h3 style="font-size:44px;margin-top:8px">Looks like your stream.</h3>
-          <p class="small" style="margin-top:10px;font-size:16px;color:var(--dim)">Pick a style, your colour and your own title. The overlay on the right is the real one, updating from the demo.</p>
-          <div class="styles" id="styles" role="group" aria-label="Overlay style"></div>
-          <div class="swatches" id="swatches" role="group" aria-label="Title colour"></div>
-          <div class="field"><input id="ovTitle" maxlength="24" placeholder="Your title (e.g. your name)" aria-label="Overlay title"></div>
-          <div class="linkbar"><span>Your link:</span><b>teamdngltracker.com/?overlay&amp;live=dngl…</b></div>
-        </div>
-        <div class="stage"><iframe id="stageOv" src="overlay-preview.html?preview&amp;fit" title="Overlay preview" tabindex="-1"></iframe></div>
-      </div>
+      <div class="stage"><span class="live-pill">LIVE</span><iframe id="stageOv" src="overlay-preview.html?preview&amp;fit" title="The overlay from the demo" tabindex="-1"></iframe></div>
     </div>
   </div>
 </section>
@@ -514,126 +390,31 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- nav + reveal ---------- */
   const nav = $('nav'); const onScroll = () => nav.classList.toggle('solid', scrollY > 30); addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
   document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
 
-  /* ---------- overlay previews (the real overlay page, fed with demo numbers) ---------- */
-  const OV = { style: 'card', accent: '#ffb066', title: '' };
-  const send = (frame, d) => { try { frame.contentWindow.postMessage({ dnglData: d }, '*'); } catch (e) { /* not ready */ } };
-  const ovData = (st, sub, last, o) => Object.assign({ st, sub, size: 100, head: true, bg: 'transparent', anim: 'pop', numc: '', logoV: 0, logoOff: false, last, title: '' }, o);
-
-  /* hero phone: a stream that keeps grinding on its own */
-  const P = { h: 386, r: 7, sr: 1, d: 11, g: 0 }; let pLast = null, pTick = 0;
-  const CHAT = [['oryxhunter', 'how many kills in?'], ['dngl_grinder', 'diamond incoming 🔥'], ['xMossyx', 'that overlay is clean'], ['TheTrophyGuy', 'GO when??'], ['huntwithkay', 'just followed!'], ['PS5Paul', 'what tracker is that?']];
-  function phone() {
-    const roll = Math.random(); let k = 'normal';
-    P.h++;
-    if (pTick > 0 && pTick % 9 === 0) { P.d++; k = 'diamond'; } else if (roll < .08) { P.r++; k = 'rare'; }
-    pLast = { id: 'p' + pTick, k, t: Date.now() };
-    send($('phoneOv'), ovData({ ...P }, 'Scimitar Horned Oryx', pLast, { style: 'card', accent: '#ffb066' }));
-    const c = $('chat'), m = k === 'diamond' ? ['NOTIINATE', 'DIAMOND!! 💎'] : rnd(CHAT);
-    const p = document.createElement('p'); p.innerHTML = `<b>${esc(m[0])}</b>${esc(m[1])}`; c.appendChild(p); while (c.children.length > 4) c.firstChild.remove();
-    $('viewers').textContent = (1.1 + Math.random() * .4).toFixed(1) + 'K';
-    pTick++;
+  /* ---------- the app windows: scale the real app (1320 × 860) to fit ---------- */
+  function fitWins() {
+    document.querySelectorAll('.fit').forEach((f) => {
+      const k = f.clientWidth / 1320; const ifr = f.querySelector('iframe');
+      ifr.style.transform = `scale(${k})`; f.style.height = Math.round(860 * k) + 'px';
+    });
   }
-  $('phoneOv').addEventListener('load', () => { send($('phoneOv'), ovData({ ...P }, 'Scimitar Horned Oryx', null, { style: 'card' })); if (!reduce) setInterval(phone, 3200); });
-
-  /* ---------- the demo ---------- */
-  const FURS = {"Scimitar Horned Oryx":{"common":["Red","Dark Red","Light Red"],"rare":["Piebald","Leucistic","Albino","Golden","Melanistic"],"great_one":["Fabled Caliche","Fabled Haboob","Fabled Sandweaver","Fabled Sirocco","Fabled Thunderstone","Fabled Wadi"]},"Whitetail Deer":{"common":["Dark Brown","Red Brown","Brown","Tan"],"rare":["Piebald"],"very_rare":["Albino","Melanistic"],"great_one":["Fabled Piebald"]},"Blackbuck":{"common":["Brown","Dark Brown","Beige"],"uncommon":["Beige"],"very_rare":["Piebald","Leucistic","Melanistic","Albino"]},"Axis Deer":{"common":["Spotted"],"uncommon":["Orange","Dark"],"rare":["Piebald"],"very_rare":["Albino","Melanistic"]},"Ankole-Watusi":{"common":["Mahogany","Speckled Mahogany","Dark Brown","Speckled Brown","Speckled Black","Black And White"],"rare":["Brindle","Brindle Piebald","Albino","Melanistic"]},"Rio Grande Turkey":{"common":["Buff","Brown","Light Brown","Light Buff","Lightbuff"],"rare":["Albino","Melanistic","Leucistic"]}};
-  const SP = Object.keys(FURS);
-  const LV = { 'Scimitar Horned Oryx': 5, 'Whitetail Deer': 5, Blackbuck: 5, 'Axis Deer': 5, 'Ankole-Watusi': 5, 'Rio Grande Turkey': 3 };
-  const LVN = ['Trivial', 'Minor', 'Very Easy', 'Easy', 'Medium', 'Hard', 'Very Hard', 'Mythical', 'Legendary', 'Fabled'];
-  const SCORE = { 'Scimitar Horned Oryx': [180, 345], 'Whitetail Deer': [100, 265], Blackbuck: [40, 82], 'Axis Deer': [80, 205], 'Ankole-Watusi': [200, 520], 'Rio Grande Turkey': [3, 11] };
-  let S = { h: 0, d: 0, r: 0, sr: 0, g: 0, since: 0 }, busy = false, n = 0, last = null;
-  $('demoSp').innerHTML = SP.map((s) => `<option>${esc(s)}</option>`).join('');
-  $('demoSp').onchange = () => { $('grindName').textContent = 'Grind: ' + $('demoSp').value; };
-
-  const TALLY = [['h', 'Kills', ''], ['d', 'Diamonds', 'dia'], ['r', 'Rares', 'rare'], ['sr', 'Super rares', 'sr'], ['g', 'Great Ones', 'go'], ['since', 'Since last GO', '']];
-  function drawTally(bump) {
-    $('tally').innerHTML = TALLY.map(([k, l, c]) => `<div class="t ${c}${bump && bump.includes(k) ? ' bump' : ''}"><b>${S[k]}</b><span>${l}</span></div>`).join('');
-  }
-  function drawReads(x) {
-    const f = [['Animal', x ? x.sp : '—', ''], ['Medal', x ? x.medalName : '—', x ? x.mc : ''], ['Rating', x ? x.score : '—', ''], ['Fur', x ? x.fur : '—', x ? x.fc : '']];
-    $('reads').innerHTML = f.map(([l, v, c]) => `<div><span>${l}</span><b class="${c}">${esc(v)}</b></div>`).join('');
-  }
-  function pick(sp, lucky) {
-    const t = FURS[sp]; const has = (k) => t[k] && t[k].length;
-    let r = Math.random(), tier = 'common';
-    const go = lucky ? .07 : .004, vr = lucky ? .12 : .012, ra = lucky ? .3 : .06;
-    if (has('great_one') && r < go) tier = 'great_one';
-    else if (has('very_rare') && r < go + vr) tier = 'very_rare';
-    else if (has('rare') && r < go + vr + ra) tier = 'rare';
-    else if (has('uncommon') && r < .2) tier = 'uncommon';
-    const fur = rnd(t[tier] || t.common);
-    const maxL = LV[sp] || 5; let lvl = tier === 'great_one' ? 10 : Math.min(maxL, 1 + Math.floor(Math.pow(Math.random(), lucky ? .5 : 1.1) * maxL));
-    let medal; const m = Math.random();
-    if (tier === 'great_one') medal = 'go';
-    else if (lvl === maxL && m < (lucky ? .55 : .3)) medal = 'diamond';
-    else medal = m < .4 ? 'bronze' : m < .72 ? 'silver' : 'gold';
-    if (lucky && medal !== 'go' && Math.random() < .3) { medal = 'diamond'; lvl = maxL; }
-    const [a, b] = SCORE[sp] || [50, 200]; const k = { bronze: .25, silver: .5, gold: .72, diamond: .9, go: 1.05 }[medal];
-    const score = (a + (b - a) * (k + Math.random() * .08)).toFixed(2);
-    const rare = tier === 'rare' || tier === 'very_rare';
-    return { sp, fur, tier, lvl, medal, score, rare };
-  }
-  const MEDAL = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', diamond: 'Diamond', go: 'Great One' };
-  const TIERN = { common: '', uncommon: 'Uncommon', rare: 'Rare', very_rare: 'Very rare', great_one: 'Great One' };
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
-  async function shoot(lucky) {
-    if (busy) return; busy = true;
-    const x = pick($('demoSp').value, lucky);
-    const hv = $('harvest'), tag = $('gameTag');
-    ['bxMark', 'bxDet', 'bxBadge'].forEach((b) => { $(b).className = 'box'; });
-    $('hv').classList.remove('show'); $('hvWait').hidden = false;
-    hv.classList.remove('shot'); void hv.offsetWidth; hv.classList.add('shot');
-    $('flashShot').classList.remove('go'); void hv.offsetWidth; $('flashShot').classList.add('go');
-    tag.className = 'tag'; tag.textContent = 'Shot fired';
-    await wait(700);
-    $('hvWait').hidden = true;
-    $('hvSp').textContent = x.sp; $('hvFur').textContent = x.fur + (TIERN[x.tier] ? ` · ${TIERN[x.tier]}` : '');
-    $('hvLvl').textContent = `${x.lvl} · ${LVN[x.lvl - 1]}`; $('hvBadge').textContent = MEDAL[x.medal].toUpperCase(); $('hvScore').textContent = x.score;
-    $('hvMedal').className = 'medal ' + x.medal; $('hvMedal').innerHTML = `<span>${x.medal === 'go' ? '♛' : x.medal === 'diamond' ? '◆' : '★'}</span>`;
-    $('hv').classList.add('show');
-    tag.className = 'tag on'; tag.textContent = 'Harvest screen spotted';
-    $('scan').classList.remove('go'); void hv.offsetWidth; $('scan').classList.add('go');
-    for (const b of ['bxMark', 'bxDet', 'bxBadge']) { $(b).className = 'box read'; await wait(330); $(b).className = 'box done'; }
-    // count it, the way the app does
-    const dia = x.medal === 'diamond', go = x.medal === 'go', sr = dia && x.rare, bump = ['h'];
-    S.h++; if (dia) { S.d++; bump.push('d'); } if (x.rare) { S.r++; bump.push('r'); } if (sr) { S.sr++; bump.push('sr'); }
-    if (go) { S.g++; S.since = 0; bump.push('g', 'since'); } else { S.since++; bump.push('since'); }
-    drawTally(bump);
-    const fc = go ? 'c-go' : sr ? 'c-sr' : x.rare ? 'c-rare' : '', mc = go ? 'c-go' : dia ? 'c-dia' : '';
-    drawReads({ sp: x.sp, medalName: MEDAL[x.medal], score: x.score, fur: x.fur, fc, mc });
-    const counted = go ? 'Great One' : sr ? 'Super rare' : dia ? 'Diamond' : x.rare ? 'Rare' : 'Harvest';
-    const lg = $('log'); if (lg.querySelector('.none')) lg.innerHTML = '';
-    const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    lg.insertAdjacentHTML('afterbegin', `<tr class="new"><td>${t}</td><td>${esc(x.sp)}</td><td class="${fc}">${esc(x.fur)}</td><td class="${go ? 'c-go' : sr ? 'c-sr' : dia ? 'c-dia' : x.rare ? 'c-rare' : ''}">${counted}</td></tr>`);
-    while (lg.children.length > 40) lg.lastChild.remove();
-    tag.className = 'tag hit'; tag.textContent = 'Counted: ' + counted;
-    n++; last = { id: 'd' + n, k: go ? 'go' : sr ? 'sr' : dia ? 'diamond' : x.rare ? 'rare' : 'normal', t: Date.now() };
-    pushStage();
-    busy = false;
-  }
-  function pushStage() { send($('stageOv'), ovData({ h: S.h, r: S.r, sr: S.sr, d: S.d, g: S.g }, $('demoSp').value, last, { style: OV.style, accent: OV.accent, title: OV.title })); }
-  $('shoot').onclick = () => shoot(false);
-  $('lucky').onclick = () => shoot(true);
-  $('resetDemo').onclick = () => { S = { h: 0, d: 0, r: 0, sr: 0, g: 0, since: 0 }; last = null; drawTally(); drawReads(); $('log').innerHTML = '<tr class="none"><td colspan="4">No kills yet. Take the shot.</td></tr>'; $('hv').classList.remove('show'); $('hvWait').hidden = false; $('gameTag').className = 'tag'; $('gameTag').textContent = 'Waiting for a harvest'; ['bxMark', 'bxDet', 'bxBadge'].forEach((b) => { $(b).className = 'box'; }); pushStage(); };
-  drawTally(); drawReads();
-
-  /* overlay designer bits */
-  const STYLES = [['clean', 'Clean'], ['card', 'Card'], ['bar', 'Slim bar'], ['tiles', 'Tiles'], ['min', 'Minimal']];
-  $('styles').innerHTML = STYLES.map(([v, l]) => `<button type="button" data-st="${v}" aria-pressed="${v === OV.style}">${l}</button>`).join('');
-  $('styles').onclick = (e) => { const b = e.target.closest('[data-st]'); if (!b) return; OV.style = b.dataset.st; $('styles').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pushStage(); };
-  const SW = ['#ffb066', '#ff7a1a', '#ffd34d', '#7fd8ff', '#d19bff', '#ff4fd8', '#5fd68a', '#ffffff'];
-  $('swatches').innerHTML = SW.map((c) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Title colour ${c}" aria-pressed="${c === OV.accent}"></button>`).join('');
-  $('swatches').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; OV.accent = b.dataset.c; $('swatches').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pushStage(); };
-  $('ovTitle').oninput = (e) => { OV.title = e.target.value.slice(0, 24); pushStage(); };
-  $('stageOv').addEventListener('load', pushStage);
+  addEventListener('resize', fitWins); fitWins();
+  const demoWin = document.querySelector('.appwin:not(.hero-win) iframe');
+  const shot = (lucky) => { try { demoWin.contentWindow.postMessage({ demoShot: lucky }, '*'); } catch (e) { /* loading */ } };
+  $('shoot').onclick = () => shot(false);
+  $('lucky').onclick = () => shot(true);
+  /* the demo app sends its overlay (with the look picked in Set up overlay) to the stream preview */
+  let ovLast = null;
+  addEventListener('message', (e) => {
+    if (!e.data || !e.data.dnglOv || e.source !== demoWin.contentWindow) return;
+    ovLast = e.data.dnglOv; try { $('stageOv').contentWindow.postMessage({ dnglData: ovLast }, '*'); } catch (x) { /* loading */ }
+  });
+  $('stageOv').addEventListener('load', () => { if (ovLast) $('stageOv').contentWindow.postMessage({ dnglData: ovLast }, '*'); });
 
   /* ---------- access + locked download (Supabase) ---------- */
   const SB_URL = 'https://haixnzewjzxhinhxonkt.supabase.co', SB_KEY = 'sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx', NOTIFY = 'heyyitznathh@gmail.com';

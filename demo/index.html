@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#TEAMDNGL: Grind Tracker</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="demo.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="logo.png" alt="" class="mark"><img src="wordmark.png" alt="#TEAMDNGL Grind Tracker" class="word"></div>
+  <div class="pickers">
+    <label>Grind<select id="grind" aria-label="Grind"></select></label>
+    <button class="ghost sm" data-act="new_grind" type="button">+ New</button>
+    <label>Map<select id="map" aria-label="Map"></select></label>
+    <label>Animal<select id="species" aria-label="Animal"></select></label>
+  </div>
+  <div class="go">
+    <span class="pill" id="status"><i></i><span id="statusTxt">Starting…</span></span>
+    <button class="pri" id="watch" type="button">Start</button>
+  </div>
+</header>
+
+<p class="banner" id="banner" hidden></p>
+
+<main class="grid">
+  <div class="col">
+    <section class="panel">
+      <div class="head"><h2>Your game screen</h2><span class="spot" id="spot">Paused</span></div>
+      <div class="screen" id="screen">
+        <img id="shot" alt="What the tracker is looking at" hidden>
+        <div class="flash" id="flash" hidden></div>
+        <div class="live" id="live" hidden aria-live="polite"><div class="ring"><i></i></div><div class="big" id="liveBig">NOW CAPTURING</div><div class="sub" id="liveSrc"></div><div class="lastk" id="liveLast"></div></div>
+        <div class="empty" id="empty">
+          <p><b>Press Start</b> and the tracker watches your game screen for harvests.</p>
+          <p class="mut">First time? Pick where to read from below. For LIVE Studio's vertical layout, open <b>Setup › Draw boxes</b>.</p>
+        </div>
+      </div>
+      <div class="row small srcrow">
+        <span class="mut">Read from</span>
+        <div class="seg" role="group" aria-label="Read the game from">
+          <button type="button" id="srcLive" data-act="use_live_studio" aria-pressed="false" title="Finds the Landscape preview in TikTok LIVE Studio by itself. LIVE Studio keeps the capture card to itself.">LIVE Studio (automatic)</button>
+          <button type="button" id="srcCard" data-act="use_card" aria-pressed="false">Capture card</button>
+          <button type="button" id="srcOther" data-act="setup" aria-pressed="false">My own boxes (Setup)</button>
+        </div>
+      </div>
+      <div class="row between small">
+        <label class="chk"><input type="checkbox" id="pv"> Show live picture (uses more CPU)</label>
+        <span class="mut" id="src"></span>
+      </div>
+
+      <div class="reads">
+        <h3>What it reads</h3>
+        <div class="fields" id="fields"></div>
+        <div class="fix">
+          <span class="mut">Wrong? Fix the last one:</span>
+          <button type="button" class="sm" data-act="fix_kind" data-arg="normal">Normal</button>
+          <button type="button" class="sm dia" data-act="fix_kind" data-arg="diamond">◆ Diamond</button>
+          <button type="button" class="sm gold" data-act="fix_kind" data-arg="great">♛ Great One</button>
+          <button type="button" class="sm rare" data-act="fix_rare">Rare on / off</button>
+          <button type="button" class="sm" data-act="undo">Undo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head"><h2 id="statsT">This grind</h2>
+        <div class="seg" role="group" aria-label="Show counts for"><button type="button" data-scope="grind" aria-pressed="true">Grind</button><button type="button" data-scope="stream" aria-pressed="false">This stream</button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <p class="mut small" id="drought" hidden></p>
+    </section>
+
+    <section class="panel">
+      <div class="head"><h2>Kills</h2><span class="mut small" id="killsN"></span></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Time</th><th>Animal</th><th>Medal</th><th class="num">Rating</th><th>Fur</th><th>Counted as</th></tr></thead>
+          <tbody id="kills"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="panel">
+      <div class="head"><h2>Add by hand</h2><span class="mut small">or F7–F12</span></div>
+      <div class="adds" id="adds"></div>
+    </section>
+
+    <section class="panel" id="overlay">
+      <div class="head"><h2>Stream overlay</h2><span class="mut small" id="ovLive"></span></div>
+      <p class="mut small" style="margin:8px 0 0">Design your overlay and get your link for TikTok LIVE Studio. It's the same overlay and the same link as on teamdngltracker.com.</p>
+      <div class="ovmini"><iframe id="ovMini" title="Overlay preview" src="overlay.html?preview&amp;fit" tabindex="-1"></iframe></div>
+      <div class="row"><button type="button" class="pri" id="ovSetup">Set up overlay</button><button type="button" id="ovQuick">Copy my link</button></div>
+    </section>
+
+    <section class="panel">
+      <div class="head"><h2>Options</h2></div>
+      <div class="opts" id="opts"></div>
+    </section>
+
+    <section class="panel">
+      <div class="head"><h2>Tools</h2></div>
+      <div class="tools">
+        <button type="button" data-act="setup">Setup</button>
+        <button type="button" data-act="history">Grind history</button>
+        <button type="button" data-act="pictures">Harvest pictures</button>
+        <button type="button" data-act="card">Summary card</button>
+        <button type="button" data-act="edit_counts">Type in counts</button>
+        <button type="button" data-act="update">Check for updates</button>
+        <button type="button" class="danger" data-act="reset">Reset grind</button>
+      </div>
+    </section>
+    <p class="foot">© 2026 NOTIINATE · #TEAMDNGL · <span id="ver"></span> · <span id="who"></span> <button type="button" class="linkish" id="logOut">Log out</button></p>
+  </div>
+</main>
+<dialog id="linkDlg" aria-labelledby="linkDlgT">
+  <div id="ovStep1">
+    <h2 class="dt" id="linkDlgT">Design your overlay</h2>
+    <p class="mut" style="margin:0 0 12px">Pick how it looks. The preview updates as you go.</p>
+    <div class="row">
+      <label class="sel">Style <select id="ovStyle"><option value="clean">Clean</option><option value="card">Card</option><option value="bar">Slim bar</option><option value="tiles">Tiles</option><option value="min">Minimal</option></select></label>
+      <label class="sel">Background <select id="bgSel"><option value="transparent">Transparent</option><option value="#00ff00">Green screen</option><option value="#000000">Black</option></select></label>
+      <label class="sel">Shows <select id="ovScope"><option value="session">Session</option><option value="species">This grind</option><option value="all">All time</option></select></label>
+    </div>
+    <div class="row">
+      <label class="sel">Size <input type="range" id="ovSize" min="60" max="200" step="5"> <span id="ovSizeV" class="mut"></span></label>
+      <label class="chk"><input type="checkbox" id="ovHead"> Show title</label>
+    </div>
+    <div class="ovopts">
+      <label class="sel">Title <select id="ovTitleMode"><option value="team">#TEAMDNGL</option><option value="own">My own title</option></select></label><input type="text" id="ovTitle" maxlength="24" placeholder="Type your title" aria-label="Your own title">
+      <label class="sel">Title colour <input type="color" id="ovAcc" value="#ffb066"></label>
+      <label class="sel">Number colour <input type="color" id="ovNum" value="#ffffff"></label>
+      <label class="sel">Animation <select id="ovAnim"><option value="pop">Pop</option><option value="slide">Slide down</option><option value="flip">Flip</option><option value="count">Count up</option><option value="glow">Glow</option><option value="shake">Shake</option><option value="none">None</option></select></label>
+      <button type="button" class="sm" id="ovAnimTest">Preview animation</button>
+      <div class="ovlogo"><img id="ovLogoImg" alt="Your logo" src="logo.png"><label class="btnlike">Upload logo<input type="file" id="ovLogoIn" accept="image/*" hidden></label><button type="button" class="sm" id="ovLogoDef">Default</button><button type="button" class="sm" id="ovLogoOff">No logo</button><button type="button" class="sm" id="ovReset">Reset colours</button></div>
+    </div>
+    <p class="mut small" id="ovLogoMsg" hidden></p>
+    <div class="ovprev"><iframe id="ovPrev" title="Overlay preview" src="overlay.html?preview"></iframe></div>
+    <div class="row between" style="margin-top:14px"><button id="linkClose" type="button">Close</button><button class="pri" id="ovGetLink" type="button">Get my link</button></div>
+  </div>
+  <div id="ovStep2" hidden>
+    <h2 class="dt">Add it to TikTok LIVE Studio</h2>
+    <p class="mut" style="margin:0">This is your personal overlay link. It shows your live counts and updates by itself.</p>
+    <div class="row" style="margin:14px 0"><input id="linkIn" readonly aria-label="Your overlay link"><button class="pri" id="linkCopy" type="button">Copy link</button></div>
+    <ol class="steps">
+      <li>In TikTok LIVE Studio, click <b>Add source</b> and choose <b>Link</b>.</li>
+      <li>Paste the link and set the size to <b id="linkSize">about 720 × 760</b>. The overlay fills whatever size you set, so bigger is sharper.</li>
+      <li>To make it smaller on stream, shrink it in your scene. Don't stretch a small one bigger, that makes it blurry.</li>
+      <li>Place it where you want it on your stream.</li>
+      <li>Keep this tracker open while you're live. It sends your counts to the overlay.</li>
+    </ol>
+    <p class="mut" style="margin:6px 0 0">Want a different look later? Open this again and change it. Your link stays the same and the overlay updates by itself.</p>
+    <details class="more">
+      <summary>Already have a link from the website?</summary>
+      <p class="mut small">Paste your overlay link from teamdngltracker.com and the app sends to that one too, so you don't have to change it in LIVE Studio.</p>
+      <div class="row"><input id="ovUseIn" placeholder="https://teamdngltracker.com/?overlay&amp;live=…" aria-label="Your website overlay link"><button type="button" id="ovUse">Use this link</button></div>
+      <p class="mut small" id="ovUseMsg"></p>
+    </details>
+    <details class="more">
+      <summary>Backup links (no internet needed)</summary>
+      <p class="mut small">Only if the link above won't load. These work on this PC only.</p>
+      <div class="row"><input id="ovLocal" readonly aria-label="Link on this PC"><button type="button" id="ovLocalCopy">Copy</button></div>
+      <p class="mut small">If LIVE Studio says “enter correct URL”: in the Link source turn on <b>Local file</b> and pick this file:</p>
+      <div class="row"><input id="ovFile" readonly aria-label="Overlay file on this PC"><button type="button" id="ovFileCopy">Copy path</button></div>
+    </details>
+    <div class="row between" style="margin-top:10px"><button id="ovBack" type="button">Back to design</button><button id="linkClose2" type="button">Done</button></div>
+  </div>
+</dialog>
+<script src="furs.js"></script>
+<script src="demo-mock.js"></script>
+<script src="app.js"></script>
+<script src="overlay-designer.js"></script>
+
+</body>
+</html>
