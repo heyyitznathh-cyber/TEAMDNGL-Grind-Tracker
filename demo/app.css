@@ -149,3 +149,6 @@ details.more summary{cursor:pointer;color:var(--or2);font-weight:600}
 #gate .gmsg{color:var(--red);min-height:1em;margin:10px 0 0;font-size:14px}
 body.locked{overflow:hidden}
 .linkish{background:none;border:0;padding:0;min-height:0;color:var(--mut);text-decoration:underline;font-size:inherit}
+
+/* overlay previews stay see-through (their colour scheme has to match the overlay page's) */
+iframe{color-scheme:normal!important}
