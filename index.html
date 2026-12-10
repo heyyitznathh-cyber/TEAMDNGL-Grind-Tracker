@@ -463,7 +463,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
     curEmail = email; if (!quiet) view('Work');
     try {
       const r = await askDownload(email);
-      if (r.status === 'approved' && r.url) { remember(email); start(r.url, r.file); return; }
+      if (r.status === 'approved' && r.url) { remember(email); start(r.url, r.version ? `the Grind Tracker v${r.version}` : r.file); return; }
       if (r.status === 'pending') { remember(email); view('Wait'); pollT = setTimeout(() => unlock(email, true), 20000); return; }
       $('dlReqEmail').value = email; setMsg($('dlReqMsg'), ''); view('None');
     } catch (e) {
