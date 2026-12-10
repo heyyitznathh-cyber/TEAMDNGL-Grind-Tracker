@@ -21,7 +21,7 @@
     counts: AUTO ? { harvests: 412, diamonds: 9, greats: 0, rares: 6, supers: 1 } : zero(), stream: zero(),
     drought: AUTO ? { diamond: 23, super: 168, great: 412 } : { diamond: 0, super: 0, great: 0 },
     history: [], status: '', statusColor: '', flash: null, flashUntil: 0, source: { kind: 'camera', index: 0 },
-    opts: { opt_drought: true, opt_sound: true, opt_shots: true, opt_shots_all: false, opt_species_only: false, hotkeys: false, topmost: false },
+    opts: { opt_drought: true, opt_sound: true, opt_shots: true, opt_shots_all: false, opt_species_only: false, hotkeys: true, topmost: false },
     ov: { scope: 'species', style: 'card', bg: 'transparent' }, live: '', grinds: ['Oryx Great One grind', 'Blackbuck diamonds', 'Whitetail rares'],
   };
   const toast = (t) => {
@@ -136,9 +136,14 @@
     open_url: (u) => { if (/^https:\/\//.test(u)) window.open(u, '_blank', 'noopener'); return true; },
   } };
   addEventListener('message', (e) => { if (e.data && 'demoShot' in e.data) shot(!!e.data.demoShot); });
-  // F7–F12 like the app's hotkeys
-  addEventListener('keydown', (e) => { const k = { F7: 'rare', F9: 'harvest', F10: 'diamond', F11: 'great' }[e.key]; if (!k) return; e.preventDefault();
-    if (k === 'harvest') shot(false); else if (k === 'diamond') { shot(false); } else shot(true); });
+  // F7–F12 like the app's hotkeys: they add by hand, the same way the app's do
+  addEventListener('keydown', (e) => {
+    const k = { F7: 'rare', F8: 'super', F9: 'normal', F10: 'diamond', F11: 'great', F12: 'undo' }[e.key]; if (!k) return; e.preventDefault();
+    if (k === 'undo') { acts.undo(); return; }
+    const sp = st.species.startsWith('Auto') ? null : st.species;
+    record({ time: new Date(), species: sp || 'Hand added', fur: '', tier: k === 'rare' || k === 'super' ? 'rare' : '', badge: k === 'great' ? 'Great One' : k === 'diamond' || k === 'super' ? 'Diamond' : '',
+      rating: '', level: '', kind: k === 'super' ? 'diamond' : k === 'rare' ? 'normal' : k, rare: k === 'rare' || k === 'super' });
+  });
   addEventListener('DOMContentLoaded', () => {
     setTimeout(() => window.dispatchEvent(new Event('pywebviewready')), 50);
     if (AUTO) { st.watching = true; setInterval(() => shot(Math.random() < .25), 4200); setTimeout(() => shot(true), 1500); }

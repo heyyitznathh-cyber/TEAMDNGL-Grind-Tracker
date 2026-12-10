@@ -17,6 +17,9 @@
     const b = e.target.closest('[data-act]'); if (!b) return;
     const arg = b.dataset.arg; if (arg != null) act(b.dataset.act, arg); else act(b.dataset.act);
   });
+  // F7-F12 are the tracker's hotkeys (picked up by the tracker itself, even in the game): stop the window's
+  // browser engine using them too (F7 would ask about caret browsing)
+  document.addEventListener('keydown', (e) => { if (/^F(7|8|9|10|11|12)$/.test(e.key)) e.preventDefault(); });
   $('watch').onclick = () => act('toggle_watch');
   $('grind').onchange = (e) => act('switch_grind', e.target.value);
   $('map').onchange = (e) => act('choose_map', e.target.value);
@@ -130,6 +133,7 @@
 
     // options
     for (const [k] of OPTS) { const i = $('o_' + k); if (i && document.activeElement !== i) i.checked = !!S.opts[k]; }
+    const hk = $('hkHelp'); if (hk) { hk.className = 'mut small hk' + (S.opts.hotkeys ? ' on' : ''); hk.lastChild.textContent = S.opts.hotkeys ? '  On: they work in the game too.' : '  Turn on “F7–F12 hotkeys” in Options.'; }
     const every = $('o_opt_shots_all'); if (every) every.parentElement.hidden = !S.opts.opt_shots;
   }
 
