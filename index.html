@@ -442,7 +442,7 @@ dialog ol{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:15px;line
     const { data, error } = await sb.functions.invoke('dynamic-handler', { body: { email } });
     if (error) {
       let m = '', code = error.context && error.context.status;
-      try { m = (await error.context.json()).error; } catch (x) { /* none */ }
+      try { const j = await error.context.json(); m = j.error ? j.error + (j.detail ? ` (${j.detail})` : '') : ''; } catch (x) { /* none */ }
       throw new Error(m || "Downloads aren't switched on just yet. Request access below and you'll be first in line." + (code ? ` (code ${code})` : ''));
     }
     return data;

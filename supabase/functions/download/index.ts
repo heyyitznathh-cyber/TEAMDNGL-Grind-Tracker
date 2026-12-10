@@ -5,10 +5,11 @@
 //
 // Needs one secret (Supabase > Edge Functions > Secrets): GITHUB_TOKEN, a fine-grained GitHub token with
 // read-only "Contents" access to heyyitznathh-cyber/TEAMDNGL-Grind-Tracker-App and nothing else.
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are filled in by Supabase.
+// SUPABASE_URL and the project keys are filled in by Supabase.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const REPO = "heyyitznathh-cyber/TEAMDNGL-Grind-Tracker-App";
+const PUBLIC_KEY = "sb_publishable_6j6XqUHdhHYN2YtnCoRr3g_U4IytPwx"; // the website's public key (safe to share)
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -29,6 +30,16 @@ async function gh(path: string, accept = "application/vnd.github+json") {
   });
 }
 
+// Supabase gives functions their keys in one of two ways, depending on the project's key setup
+function fromList(name: string) {
+  try {
+    const j = JSON.parse(Deno.env.get(name) || "{}");
+    return String(j.default || Object.values(j)[0] || "");
+  } catch { return ""; }
+}
+const secretKey = () => fromList("SUPABASE_SECRET_KEYS") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+const publicKey = () => fromList("SUPABASE_PUBLISHABLE_KEYS") || Deno.env.get("SUPABASE_ANON_KEY") || "";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
@@ -41,13 +52,30 @@ Deno.serve(async (req) => {
   } catch { /* empty body */ }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 200) return json({ error: "Please enter a valid email." }, 400);
 
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
-    auth: { persistSession: false },
-  });
-  const { data: row, error } = await sb.from("access").select("approved").eq("email", email).maybeSingle();
-  if (error) return json({ error: "Could not check your access. Try again in a moment." }, 500);
-  if (!row) return json({ status: "none" });
-  if (!row.approved) return json({ status: "pending" });
+  const sbUrl = Deno.env.get("SUPABASE_URL")!;
+  let status = "", why = "";
+  // 1) read the access list directly (needs the project's secret key)
+  try {
+    const key = secretKey();
+    if (!key) throw new Error("no secret key");
+    const sb = createClient(sbUrl, key, { auth: { persistSession: false } });
+    const { data: row, error } = await sb.from("access").select("approved").eq("email", email).maybeSingle();
+    if (error) throw error;
+    status = !row ? "none" : row.approved ? "approved" : "pending";
+  } catch (e) { why = String((e as Error).message || e); }
+  // 2) otherwise ask the same way the website and the app do (the public access_status check)
+  if (!status) {
+    try {
+      const pub = createClient(sbUrl, req.headers.get("apikey") || publicKey() || PUBLIC_KEY, { auth: { persistSession: false } });
+      const r = await pub.rpc("access_status", { p_email: email });
+      if (r.error) throw r.error;
+      status = String(r.data);
+    } catch (e) {
+      return json({ error: "Could not check your access. Try again in a moment.", detail: `${why} / ${String((e as Error).message || e)}` }, 500);
+    }
+  }
+  if (status !== "approved") return json({ status: status === "pending" ? "pending" : "none" });
+  const sb = createClient(sbUrl, secretKey() || PUBLIC_KEY, { auth: { persistSession: false } }); // for the download log
 
   // newest published release on the private app repo
   const rel = await gh(`/repos/${REPO}/releases/latest`);
