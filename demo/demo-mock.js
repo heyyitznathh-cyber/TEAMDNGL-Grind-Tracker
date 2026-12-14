@@ -53,11 +53,11 @@
     const list = Object.keys(FUR[st.map] || {}).sort();
     const all = {}; for (const k in st.counts) all[k] = st.counts[k] + ({ harvests: 2290, diamonds: 41, greats: 2, rares: 19, supers: 3 }[k] || 0);
     return {
-      version: '2.1 demo', status: { text: st.status || (st.watching ? 'Watching' : 'Paused'), color: st.statusColor },
+      version: '2.5 demo', status: { text: st.status || (st.watching ? 'Watching' : 'Paused'), color: st.statusColor },
       watching: st.watching, ready: true, ocr_error: '', grind: st.grind, grinds: st.grinds, map: st.map, maps: Object.keys(FUR).sort(),
       species: st.species, species_list: ['Auto (read from the screen)', ...list], counts: { ...st.counts }, stream: { ...st.stream },
       drought: { ...st.drought }, show_drought: st.opts.opt_drought, history: hist, last: hist[0] || null, flash: flashText(), note: '',
-      source: st.source, card_size: 'keep', live_note: st.source.kind === 'livestudio' ? "Reading LIVE Studio's game picture (1280×720)" : '',
+      source: st.source, card_size: 'keep', live_note: st.source.kind === 'game' ? `Reading ${st.source.title} (1920×1080)` : '',
       card_res: st.source.kind === 'camera' ? [1920, 1080] : [], opts: { ...st.opts },
       overlay: { local: 'http://127.0.0.1:7878/overlay', file: 'C:\\Users\\you\\AppData\\Roaming\\NotiinateTracker\\TEAMDNGL overlay.html' },
       ov: st.ov, alltime: all, last_ev: lastEv(), preview: st.want_preview ? '../bg-pc.jpg' : null,
@@ -119,14 +119,16 @@
     choose_map: (m) => { if (FUR[m]) { st.map = m; st.species = Object.keys(FUR[m]).sort()[0]; } },
     choose_species: (s) => { st.species = s; },
     switch_grind: (g) => { st.grind = g; },
-    use_live_studio: () => { st.source = { kind: 'livestudio', title: 'TikTok LIVE Studio' }; },
-    use_card: () => { st.source = { kind: 'camera', index: 0 }; },
+    use_game: (t) => { st.source = { kind: 'game', index: 0, title: t }; },
+    use_card: (i, t) => { st.source = { kind: 'camera', index: i || 0, title: t || '' }; },
     set_opt: (k, v) => { if (k in st.opts) st.opts[k] = !!v; },
   };
   const WINDOWS = { new_grind: 'New grind', setup: 'Setup', history: 'Grind history', pictures: 'Harvest pictures', card: 'Summary card', edit_counts: 'Type in counts', update: 'Check for updates', extras: 'Extras', overlay: 'Overlay' };
   let ovLast = '';
   window.pywebview = { api: {
     get_state: async () => snapshot(),
+    list_cards: async () => ['Game Capture 4K S', 'Integrated Webcam'],
+    list_game_windows: async () => ['theHunter: Call of the Wild™', 'Discord', 'Google Chrome', 'TikTok LIVE Studio'],
     act: (name, ...a) => { if (acts[name]) acts[name](...a); else if (WINDOWS[name]) toast(`In the app, "${WINDOWS[name]}" opens its own window.`); return true; },
     preview: (on) => { st.want_preview = !!on; return true; },
     copy: (t) => { try { navigator.clipboard.writeText(t); } catch (e) { /* demo */ } return true; },
