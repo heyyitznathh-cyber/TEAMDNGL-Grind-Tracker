@@ -8,7 +8,7 @@
 
   const TALLIES = [['harvests', 'Harvests', ''], ['diamonds', 'Diamonds', 'dia'], ['rares', 'Rares', 'rare'], ['supers', 'Super Rares', 'super'], ['greats', 'Great Ones', 'great']];
   const OPTS = [['opt_drought', 'Show “since last” counters'], ['opt_sound', 'Play a sound on big harvests'], ['opt_shots', 'Save a picture of big harvests'],
-    ['opt_shots_all', '…of every harvest, not just big ones'], ['opt_species_only', 'Only count the animal I picked'], ['hotkeys', 'F7–F12 hotkeys'], ['topmost', 'Keep this window on top']];
+    ['opt_shots_all', '…of every harvest, not just big ones'], ['opt_species_only', 'Only count the animal I picked'], ['hotkeys', 'F7–F12 hotkeys'], ['topmost', 'Keep this window on top'], ['opt_mini', 'Shrink to a mini tracker when I press Start']];
   let S = {}, scope = 'grind';
   try { scope = localStorage.getItem('scope') || 'grind'; } catch (e) { /* fine */ }
 
@@ -21,6 +21,33 @@
   // browser engine using them too (F7 would ask about caret browsing)
   document.addEventListener('keydown', (e) => { if (/^F(7|8|9|10|11|12)$/.test(e.key)) e.preventDefault(); });
   $('watch').onclick = () => act('toggle_watch');
+  /* mini tracker: while capturing the window shrinks to a small always-on-top tracker */
+  let mini = false, wasWatching = null, miniDismissed = false;
+  function setMini(on) {
+    if (on === mini) return; mini = on;
+    document.body.classList.toggle('is-mini', on); $('mini').hidden = !on;
+    const a = api(); if (a && a.set_mini) a.set_mini(on);
+  }
+  $('mFull').onclick = () => { miniDismissed = true; setMini(false); };
+  $('mStop').onclick = () => act('toggle_watch');
+  const MINI_T = [['harvests', 'Harvests', ''], ['diamonds', 'Diamonds', 'dia'], ['rares', 'Rares', 'rare'], ['supers', 'Super', 'super'], ['greats', 'GO', 'great']];
+  for (const [k, l, c] of MINI_T) { const d = el('div', 'mc ' + c); d.append(el('b', '', '0'), el('span', '', l)); d.firstChild.id = 'm_' + k; $('mCounts').appendChild(d); }
+  function drawMini() {
+    const w = !!S.watching;
+    if (wasWatching !== null && w !== wasWatching) {
+      if (w && S.opts && S.opts.opt_mini) { miniDismissed = false; setMini(true); }
+      if (!w) setMini(false);
+    }
+    wasWatching = w;
+    if (!mini) return;
+    const c = S.counts || {};
+    for (const [k] of MINI_T) $('m_' + k).textContent = String(c[k] || 0);
+    $('mGrind').textContent = [S.grind, S.species && !/^Auto/.test(S.species) ? S.species : ''].filter(Boolean).join(' · ');
+    const st = S.status || {}; $('mStatusTxt').textContent = (st.text || '').replace(/^●\s*/, '') || (w ? 'Watching' : 'Paused');
+    $('mStatus').style.color = st.color || '';
+    const L = S.last || {};
+    $('mLast').textContent = S.flash ? S.flash : (L.counted ? `Last: ${L.species || 'Harvest'} · ${L.counted}${L.fur ? ' · ' + L.fur : ''}` : 'No harvests yet');
+  }
   $('grind').onchange = (e) => act('switch_grind', e.target.value);
   $('map').onchange = (e) => act('choose_map', e.target.value);
   $('species').onchange = (e) => act('choose_species', e.target.value);
@@ -77,6 +104,7 @@
   const cap = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 
   function draw() {
+    drawMini();
     if (S.fatal) { const b = $('banner'); b.hidden = false; b.textContent = S.fatal; return; }
     if (!S.counts) return;
     $('ver').textContent = 'v' + S.version;
@@ -119,7 +147,7 @@
     $('srcGame').setAttribute('aria-pressed', String(src.kind === 'game'));
     $('srcCard').setAttribute('aria-pressed', String(src.kind === 'camera'));
     $('srcOther').setAttribute('aria-pressed', String(!!src.kind && src.kind !== 'camera' && src.kind !== 'game'));
-    $('src').textContent = src.kind === 'game' ? (S.live_note || `Reading: ${src.title || 'PC game'}`) : src.kind === 'camera' ? `Reading: capture card${S.card_res && S.card_res.length ? ` (${S.card_res[0]}×${S.card_res[1]})` : ''}` : src.kind === 'window' ? `Reading: ${src.title || 'a window'}` : src.kind ? 'Reading: whole screen' : '';
+    $('src').textContent = src.kind === 'game' ? (S.live_note || `Reading: ${src.title || 'PC game'}`) : src.kind === 'camera' ? `Reading: ${src.title || 'capture card'}${S.card_res && S.card_res.length ? ` (${S.card_res[0]}×${S.card_res[1]})` : ''}` : src.kind === 'window' ? `Reading: ${src.title || 'a window'}` : src.kind ? 'Reading: whole screen' : '';
     const fl = $('flash');
     if (S.flash) { fl.hidden = false; fl.textContent = S.flash; const c = S.last ? S.last.cls : ''; fl.style.color = c === 'super' ? 'var(--super)' : c === 'great' ? 'var(--gold)' : c === 'diamond' ? 'var(--dia)' : 'var(--rare)'; }
     else fl.hidden = true;

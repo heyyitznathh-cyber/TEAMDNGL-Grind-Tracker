@@ -158,3 +158,20 @@ iframe{color-scheme:normal!important}
 .hk span{color:var(--mut)}.hk.on span{color:var(--green)}
 .gamepick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 .gamepick select{max-width:340px}
+
+/* mini tracker (while capturing) */
+body.is-mini{overflow:hidden;min-width:0}
+body.is-mini>header,body.is-mini>main,body.is-mini>.banner,body.is-mini>dialog{display:none!important}
+#mini{padding:10px 12px;display:flex;flex-direction:column;gap:7px;height:100vh;box-sizing:border-box}
+#mini .mtop{display:flex;align-items:center;gap:8px}
+#mini .mmark{width:26px;height:26px}
+#mini .pill{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mini #mFull{min-height:28px;padding:2px 9px;font-size:15px}
+#mini .mgrind{font-size:12px;color:var(--mut,#9aa39c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mcounts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#mini .mc{border:1px solid var(--line);border-radius:6px;text-align:center;padding:4px 2px}
+#mini .mc b{display:block;font-size:20px;line-height:1.1}
+#mini .mc span{font-size:10px;color:var(--mut,#9aa39c)}
+#mini .mc.dia b{color:var(--dia)}#mini .mc.rare b{color:var(--rare)}#mini .mc.super b{color:var(--super)}#mini .mc.great b{color:var(--gold)}
+#mini .mlast{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mbtns{display:flex;gap:6px;margin-top:auto}#mini .mbtns button{flex:1;min-height:30px}
