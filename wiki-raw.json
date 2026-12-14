@@ -448,7 +448,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -1160,6 +1160,42 @@
 ],
 "files": [
 {
+"name": "Red_deer.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/df/Red_deer.jpg/revision/latest?cb=20171011024334",
+"w": 549,
+"h": 278
+},
+{
+"name": "Red_deer2.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/65/Red_deer2.jpg/revision/latest?cb=20200612204129",
+"w": 259,
+"h": 194
+},
+{
+"name": "Red_deer_albino.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/18/Red_deer_albino.jpg/revision/latest?cb=20180925051820",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Red_deer_caller_ingame.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3e/Red_deer_caller_ingame.jpg/revision/latest?cb=20171111155728",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Red_deer_caller_usage.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9c/Red_deer_caller_usage.jpg/revision/latest?cb=20171111155728",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Red_deer_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3d/Red_deer_shot_scheme.png/revision/latest?cb=20240501140012",
+"w": 719,
+"h": 895
+},
+{
 "name": "RedDeer.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/97/RedDeer.png/revision/latest?cb=20251209182149",
 "w": 543,
@@ -1356,42 +1392,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/08/RedDeer_PiebaldVariation2MaleRightSide.png/revision/latest?cb=20251213115924",
 "w": 525,
 "h": 622
-},
-{
-"name": "Red_deer.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/df/Red_deer.jpg/revision/latest?cb=20171011024334",
-"w": 549,
-"h": 278
-},
-{
-"name": "Red_deer2.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/65/Red_deer2.jpg/revision/latest?cb=20200612204129",
-"w": 259,
-"h": 194
-},
-{
-"name": "Red_deer_albino.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/18/Red_deer_albino.jpg/revision/latest?cb=20180925051820",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Red_deer_caller_ingame.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3e/Red_deer_caller_ingame.jpg/revision/latest?cb=20171111155728",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Red_deer_caller_usage.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9c/Red_deer_caller_usage.jpg/revision/latest?cb=20171111155728",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Red_deer_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3d/Red_deer_shot_scheme.png/revision/latest?cb=20240501140012",
-"w": 719,
-"h": 895
 },
 {
 "name": "Red_Deer_Need_Zone_Emeral_Coast.png",
@@ -1868,7 +1868,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -2580,24 +2580,6 @@
 ],
 "files": [
 {
-"name": "Roe_Deer_Close_Up.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/03/Roe_Deer_Close_Up.jpg/revision/latest?cb=20181228003956",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Roe_Deer_Halloween.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/99/Roe_Deer_Halloween.jpg/revision/latest?cb=20181228004138",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Roe_Deer_Need_Zone_Hirschfelden.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/Roe_Deer_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120431",
-"w": 229,
-"h": 586
-},
-{
 "name": "RoeDeer.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4f/RoeDeer.png/revision/latest?cb=20251209182411",
 "w": 543,
@@ -2830,6 +2812,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c6/Roe_deer_shot_scheme.png/revision/latest?cb=20240501144527",
 "w": 795,
 "h": 787
+},
+{
+"name": "Roe_Deer_Close_Up.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/03/Roe_Deer_Close_Up.jpg/revision/latest?cb=20181228003956",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Roe_Deer_Halloween.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/99/Roe_Deer_Halloween.jpg/revision/latest?cb=20181228004138",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Roe_Deer_Need_Zone_Hirschfelden.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/Roe_Deer_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120431",
+"w": 229,
+"h": 586
 },
 {
 "name": "Deer's_Eye_Lake_Lodge.png",
@@ -3336,7 +3336,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -4710,7 +4710,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -5422,6 +5422,36 @@
 ],
 "files": [
 {
+"name": "Wild_boar.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8b/Wild_boar.jpg/revision/latest?cb=20171011023144",
+"w": 550,
+"h": 275
+},
+{
+"name": "Wild_boar_caller_ingame.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/25/Wild_boar_caller_ingame.jpg/revision/latest?cb=20171111155729",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Wild_boar_caller_usage.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/dc/Wild_boar_caller_usage.jpg/revision/latest?cb=20171111155730",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Wild_boar_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bc/Wild_boar_shot_scheme.png/revision/latest?cb=20240501191407",
+"w": 1144,
+"h": 722
+},
+{
+"name": "Wild_Boar_Need_Zone_Hirschfelden.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Wild_Boar_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120707",
+"w": 231,
+"h": 602
+},
+{
 "name": "WildBoar.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/WildBoar.png/revision/latest?cb=20251209182241",
 "w": 542,
@@ -5648,36 +5678,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0a/WildBoar_Purplegrey.png/revision/latest?cb=20251213115230",
 "w": 707,
 "h": 435
-},
-{
-"name": "Wild_boar.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8b/Wild_boar.jpg/revision/latest?cb=20171011023144",
-"w": 550,
-"h": 275
-},
-{
-"name": "Wild_boar_caller_ingame.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/25/Wild_boar_caller_ingame.jpg/revision/latest?cb=20171111155729",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Wild_boar_caller_usage.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/dc/Wild_boar_caller_usage.jpg/revision/latest?cb=20171111155730",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Wild_boar_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bc/Wild_boar_shot_scheme.png/revision/latest?cb=20240501191407",
-"w": 1144,
-"h": 722
-},
-{
-"name": "Wild_Boar_Need_Zone_Hirschfelden.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Wild_Boar_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120707",
-"w": 231,
-"h": 602
 }
 ]
 },
@@ -6039,7 +6039,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -6751,12 +6751,6 @@
 ],
 "files": [
 {
-"name": "European_Bison_Need_Zone_Hirschfelden.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/13/European_Bison_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120918",
-"w": 235,
-"h": 595
-},
-{
 "name": "EuropeanBison.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6e/EuropeanBison.png/revision/latest?cb=20230211003558",
 "w": 632,
@@ -6845,6 +6839,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/11/EuropeanBison_PiebaldMale.png/revision/latest?cb=20230413113541",
 "w": 1028,
 "h": 733
+},
+{
+"name": "European_Bison_Need_Zone_Hirschfelden.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/13/European_Bison_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504120918",
+"w": 235,
+"h": 595
 },
 {
 "name": "Bison_shot_scheme.png",
@@ -7296,7 +7296,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -8008,24 +8008,6 @@
 ],
 "files": [
 {
-"name": "Red_Fox.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9f/Red_Fox.jpg/revision/latest?cb=20180312231347",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Red_Fox_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/06/Red_Fox_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513175249",
-"w": 297,
-"h": 748
-},
-{
-"name": "Red_Fox_Need_Zone_Hirschfelden.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/13/Red_Fox_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504115002",
-"w": 232,
-"h": 608
-},
-{
 "name": "RedFox.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/RedFox.png/revision/latest?cb=20230202232058",
 "w": 632,
@@ -8192,6 +8174,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4d/Red_fox_shot_scheme.png/revision/latest?cb=20240512143828",
 "w": 1046,
 "h": 728
+},
+{
+"name": "Red_Fox.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9f/Red_Fox.jpg/revision/latest?cb=20180312231347",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Red_Fox_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/06/Red_Fox_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513175249",
+"w": 297,
+"h": 748
+},
+{
+"name": "Red_Fox_Need_Zone_Hirschfelden.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/13/Red_Fox_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504115002",
+"w": 232,
+"h": 608
 }
 ]
 },
@@ -8525,7 +8525,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -9871,7 +9871,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -11216,7 +11216,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -11928,6 +11928,18 @@
 ],
 "files": [
 {
+"name": "Canada_Goose_Need_Zone_Hirschfelden.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e7/Canada_Goose_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504115714",
+"w": 219,
+"h": 654
+},
+{
+"name": "Canada_Goose_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/11/Canada_Goose_shot_scheme.png/revision/latest?cb=20250504161537",
+"w": 511,
+"h": 454
+},
+{
 "name": "CanadaGoose.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/57/CanadaGoose.png/revision/latest?cb=20250622070140",
 "w": 546,
@@ -12058,18 +12070,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/CanadaGoose_WhiteHybridFront.png/revision/latest?cb=20250630161200",
 "w": 644,
 "h": 713
-},
-{
-"name": "Canada_Goose_Need_Zone_Hirschfelden.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e7/Canada_Goose_Need_Zone_Hirschfelden.png/revision/latest?cb=20250504115714",
-"w": 219,
-"h": 654
-},
-{
-"name": "Canada_Goose_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/11/Canada_Goose_shot_scheme.png/revision/latest?cb=20250504161537",
-"w": 511,
-"h": 454
 },
 {
 "name": "Canada_goose_flight_cropped_and_NR.jpg",
@@ -12570,7 +12570,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -13282,18 +13282,6 @@
 ],
 "files": [
 {
-"name": "Whitetail_deer.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/79/Whitetail_deer.jpg/revision/latest?cb=20171011020837",
-"w": 547,
-"h": 276
-},
-{
-"name": "Whitetail_deer_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a8/Whitetail_deer_shot_scheme.png/revision/latest?cb=20240530145103",
-"w": 710,
-"h": 796
-},
-{
 "name": "WhitetailDeer.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/92/WhitetailDeer.png/revision/latest?cb=20230210195531",
 "w": 632,
@@ -13430,6 +13418,18 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b9/WhitetailDeer_TanMaleRightSide.png/revision/latest?cb=20240416105044",
 "w": 823,
 "h": 831
+},
+{
+"name": "Whitetail_deer.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/79/Whitetail_deer.jpg/revision/latest?cb=20171011020837",
+"w": 547,
+"h": 276
+},
+{
+"name": "Whitetail_deer_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a8/Whitetail_deer_shot_scheme.png/revision/latest?cb=20240530145103",
+"w": 710,
+"h": 796
 },
 {
 "name": "Whitetail_Deer_Need_Zone_Askiy_Ridge.png",
@@ -14047,7 +14047,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -15483,7 +15483,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -16757,7 +16757,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -17853,889 +17853,889 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f0/BlackBear_FabledSpotted.png/revision/latest?cb=20230416094135"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class1Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/ba/Class1Icon.png/revision/latest?cb=20221208175515"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CinnamonTealIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/19/CinnamonTealIcon.png/revision/latest?cb=20241215102750"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EurasianTealIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/49/EurasianTealIcon.png/revision/latest?cb=20241215105312"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EurasianWigeonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1e/EurasianWigeonIcon.png/revision/latest?cb=20241215105414"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "FerruginousDuckIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/10/FerruginousDuckIcon.png/revision/latest?cb=20241204120124"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GadwallIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/96/GadwallIcon.png/revision/latest?cb=20241204120132"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GoldeneyeIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ad/GoldeneyeIcon.png/revision/latest?cb=20240530130524"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GreenWingTealIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/GreenWingTealIcon.png/revision/latest?cb=20240530130538"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "HarlequinDuckIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b0/HarlequinDuckIcon.png/revision/latest?cb=20241215105957"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MallardIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e8/MallardIcon.png/revision/latest?cb=20240530130530"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "NorthernPintailIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/41/NorthernPintailIcon.png/revision/latest?cb=20250622071204"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "TuftedDuckIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3b/TuftedDuckIcon.png/revision/latest?cb=20241215112811"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WoodDuckIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/WoodDuckIcon.png/revision/latest?cb=20250622071149"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CanadaGooseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/60/CanadaGooseIcon.png/revision/latest?cb=20241215102250"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GreylagGooseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5e/GreylagGooseIcon.png/revision/latest?cb=20240619072053"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MagpieGoose frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/de/MagpieGoose_frame.png/revision/latest?cb=20240511185817"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SnowGooseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/01/SnowGooseIcon.png/revision/latest?cb=20250622071158"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "TundraBeanGooseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/TundraBeanGooseIcon.png/revision/latest?cb=20241215112918"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RockPtarmiganIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RockPtarmiganIcon.png/revision/latest?cb=20241215111503"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WillowPtarmiganIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f5/WillowPtarmiganIcon.png/revision/latest?cb=20241215113410"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BobwhiteQuailIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/BobwhiteQuailIcon.png/revision/latest?cb=20240530130457"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "StubbleQuail frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/94/StubbleQuail_frame.png/revision/latest?cb=20240511185834"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BlackGrouseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/82/BlackGrouseIcon.png/revision/latest?cb=20241215101930"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "DuskyGrouseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f5/DuskyGrouseIcon.png/revision/latest?cb=20250622071219"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "HazelGrouseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a0/HazelGrouseIcon.png/revision/latest?cb=20241215110048"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WesternCapercaillieIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bf/WesternCapercaillieIcon.png/revision/latest?cb=20241215113314"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EasternWildTurkeyIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/33/EasternWildTurkeyIcon.png/revision/latest?cb=20240530130517"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Merriam'sTurkeyIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f2/Merriam%27sTurkeyIcon.png/revision/latest?cb=20241215110405"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RioGrandeTurkeyIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/2b/RioGrandeTurkeyIcon.png/revision/latest?cb=20241215111420"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Ring-NeckedPheasantIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/79/Ring-NeckedPheasantIcon.png/revision/latest?cb=20240501150750"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EurasianWoodcockIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ee/EurasianWoodcockIcon.png/revision/latest?cb=20251210102555"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EasternCottontailRabbitIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e5/EasternCottontailRabbitIcon.png/revision/latest?cb=20240530130545"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EuropeanHareIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/EuropeanHareIcon.png/revision/latest?cb=20241216162656"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EuropeanRabbitIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/EuropeanRabbitIcon.png/revision/latest?cb=20241216163228"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MountainHareIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/06/MountainHareIcon.png/revision/latest?cb=20241215110631"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "ScrubHareIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/53/ScrubHareIcon.png/revision/latest?cb=20241216163044"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "White-tailedJackrabbitIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/White-tailedJackrabbitIcon.png/revision/latest?cb=20241216163320"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "AntelopeJackrabbitIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/aa/AntelopeJackrabbitIcon.png/revision/latest?cb=20241215101710"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WoollyHareIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e0/WoollyHareIcon.png/revision/latest?cb=20240619072121"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "AmericanMinkIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/94/AmericanMinkIcon.png/revision/latest?cb=20251210102623"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EurasianPineMartenIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/46/EurasianPineMartenIcon.png/revision/latest?cb=20251210102629"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GreaterGrisonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/GreaterGrisonIcon.png/revision/latest?cb=20261021230207"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Western Mountain Coati.webp",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/38/Western_Mountain_Coati.webp/revision/latest?cb=20261110035947"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class2Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e2/Class2Icon.png/revision/latest?cb=20221208175635"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BobcatIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5a/BobcatIcon.png/revision/latest?cb=20240530131009"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CommonRaccoonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/CommonRaccoonIcon.png/revision/latest?cb=20240530130807"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CoyoteIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/84/CoyoteIcon.png/revision/latest?cb=20240530130728"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EuropeanBadgerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d4/EuropeanBadgerIcon.png/revision/latest?cb=20251210102602"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GrayFoxIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/GrayFoxIcon.png/revision/latest?cb=20240530130721"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MexicanBobcatIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/45/MexicanBobcatIcon.png/revision/latest?cb=20240530130740"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "NorthernRedMuntjacIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7a/NorthernRedMuntjacIcon.png/revision/latest?cb=20240619072148"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "NorthAmericanBeaverIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/NorthAmericanBeaverIcon.png/revision/latest?cb=20250622071212"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RaccoonDogIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/40/RaccoonDogIcon.png/revision/latest?cb=20241215111214"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RedFoxIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bb/RedFoxIcon.png/revision/latest?cb=20240511190011"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SiberianMuskDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/SiberianMuskDeerIcon.png/revision/latest?cb=20241215111938"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Side-stripedJackalIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fb/Side-stripedJackalIcon.png/revision/latest?cb=20241215112248"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "TibetanFoxIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6b/TibetanFoxIcon.png/revision/latest?cb=20240619072211"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class3Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9d/Class3Icon.png/revision/latest?cb=20221208175711"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "AxisDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f6/AxisDeerIcon.png/revision/latest?cb=20240511190347"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BlackbuckIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4c/BlackbuckIcon.png/revision/latest?cb=20240619072228"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "ChamoisIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/ChamoisIcon.png/revision/latest?cb=20241216165730"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CollaredPeccaryIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ef/CollaredPeccaryIcon.png/revision/latest?cb=20241215104943"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EurasianLynxIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fe/EurasianLynxIcon.png/revision/latest?cb=20241215105220"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "FeralGoatIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/83/FeralGoatIcon.png/revision/latest?cb=20240511190626"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "HogDeer frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7f/HogDeer_frame.png/revision/latest?cb=20240511190213"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "PronghornIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/PronghornIcon.png/revision/latest?cb=20241215111039"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RoeDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d8/RoeDeerIcon.png/revision/latest?cb=20240501144535"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SpringbokIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/SpringbokIcon.png/revision/latest?cb=20241215112647"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class4Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e5/Class4Icon.png/revision/latest?cb=20240313030347"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BeceiteIbexIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f2/BeceiteIbexIcon.png/revision/latest?cb=20240501135136"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BlacktailDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/BlacktailDeerIcon.png/revision/latest?cb=20241215102031"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BlueSheepIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/db/BlueSheepIcon.png/revision/latest?cb=20240619072252"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Kangaroo frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b9/Kangaroo_frame.png/revision/latest?cb=20240512070741"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "FallowDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f6/FallowDeerIcon.png/revision/latest?cb=20240511191152"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GredosIbexIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/61/GredosIbexIcon.png/revision/latest?cb=20240504161113"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "IberianMouflonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b0/IberianMouflonIcon.png/revision/latest?cb=20240501152104"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "LesserKuduIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bd/LesserKuduIcon.png/revision/latest?cb=20241215110143"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MountainGoatIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b8/MountainGoatIcon.png/revision/latest?cb=20241215110520"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RondaIbexIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/RondaIbexIcon.png/revision/latest?cb=20240503111058"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SikaDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9e/SikaDeerIcon.png/revision/latest?cb=20241215112503"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SnowLeopardIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/SnowLeopardIcon.png/revision/latest?cb=20240619072307"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SoutheasternSpanishIbexIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/SoutheasternSpanishIbexIcon.png/revision/latest?cb=20240506080224"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "TahrIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/TahrIcon.png/revision/latest?cb=20240619072322"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WarthogIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/WarthogIcon.png/revision/latest?cb=20241215113006"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WhitetailDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/WhitetailDeerIcon.png/revision/latest?cb=20240530130747"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class5Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e9/Class5Icon.png/revision/latest?cb=20221208175738"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "DesertBighornSheepIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/59/DesertBighornSheepIcon.png/revision/latest?cb=20251120111913"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "FeralPigIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/dc/FeralPigIcon.png/revision/latest?cb=20240511190745"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "JavanRusa frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/32/JavanRusa_frame.png/revision/latest?cb=20240511190852"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MountainLionIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0c/MountainLionIcon.png/revision/latest?cb=20241215110733"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MuleDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b1/MuleDeerIcon.png/revision/latest?cb=20241215110820"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "PumaIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c6/PumaIcon.png/revision/latest?cb=20241215111124"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RockyMountainBighornSheepIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/17/RockyMountainBighornSheepIcon.png/revision/latest?cb=20251120111923"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WildBoarIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0e/WildBoarIcon.png/revision/latest?cb=20240501185458"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WildHogIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/34/WildHogIcon.png/revision/latest?cb=20241216163533"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class6Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b5/Class6Icon.png/revision/latest?cb=20221208175816"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BarasinghaIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e4/BarasinghaIcon.png/revision/latest?cb=20240619072345"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BlueWildebeestIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/da/BlueWildebeestIcon.png/revision/latest?cb=20241215102127"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GrantCaribouIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4c/GrantCaribouIcon.png/revision/latest?cb=20241215102412"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GemsbokIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/GemsbokIcon.png/revision/latest?cb=20241215105615"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GrayWolfIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bc/GrayWolfIcon.png/revision/latest?cb=20241215105706"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "IberianWolfIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cf/IberianWolfIcon.png/revision/latest?cb=20240501185449"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "NilgaiIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/15/NilgaiIcon.png/revision/latest?cb=20240619072401"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RedDeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/63/RedDeerIcon.png/revision/latest?cb=20240501140211"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MountainReindeerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/MountainReindeerIcon.png/revision/latest?cb=20241215111313"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WoodlandCaribouIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/51/WoodlandCaribouIcon.png/revision/latest?cb=20250628234048"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class7Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5d/Class7Icon.png/revision/latest?cb=20221208175903"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "AmericanAlligatorIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6e/AmericanAlligatorIcon.png/revision/latest?cb=20241215101545"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "ManitobanElkIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a7/ManitobanElkIcon.png/revision/latest?cb=20250622071141"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RockyMountainElkIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e1/RockyMountainElkIcon.png/revision/latest?cb=20241215111622"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "RooseveltElkIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c4/RooseveltElkIcon.png/revision/latest?cb=20241215111824"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "SambarIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/ce/SambarIcon.png/revision/latest?cb=20240511191122"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class8Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/57/Class8Icon.png/revision/latest?cb=20221208175931"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "GrizzlyBearIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/75/GrizzlyBearIcon.png/revision/latest?cb=20241215105847"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "MooseIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/38/MooseIcon.png/revision/latest?cb=20240530130801"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Crocodile frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/Crocodile_frame.png/revision/latest?cb=20240511191241"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Class9Icon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/26/Class9Icon.png/revision/latest?cb=20221208175950"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "Banteng frame.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/52/Banteng_frame.png/revision/latest?cb=20240511191312"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "BengalTigerIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/BengalTigerIcon.png/revision/latest?cb=20240619072416"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "CapeBuffaloIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7b/CapeBuffaloIcon.png/revision/latest?cb=20241216165550"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "EuropeanBisonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/EuropeanBisonIcon.png/revision/latest?cb=20241215105518"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "LionIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1a/LionIcon.png/revision/latest?cb=20241215110227"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "PlainsBisonIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/46/PlainsBisonIcon.png/revision/latest?cb=20241215110925"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WaterBuffaloIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/WaterBuffaloIcon.png/revision/latest?cb=20240619072431"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WildYakIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/df/WildYakIcon.png/revision/latest?cb=20240619072447"
 },
 {
-"h2": "Trivia [ ]",
+"h2": "References [ ]",
 "h": "",
 "cap": "",
 "name": "WoodBisonIcon.png",
@@ -18834,6 +18834,12 @@
 "h": 580
 },
 {
+"name": "Black_Bear_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b4/Black_Bear_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709092721",
+"w": 257,
+"h": 581
+},
+{
 "name": "Black_bear.jpg",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1c/Black_bear.jpg/revision/latest?cb=20171011022137",
 "w": 549,
@@ -18850,12 +18856,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/57/Black_bear_walking.jpg/revision/latest?cb=20180523025821",
 "w": 1920,
 "h": 1080
-},
-{
-"name": "Black_Bear_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b4/Black_Bear_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709092721",
-"w": 257,
-"h": 581
 },
 {
 "name": "Bear.jpg",
@@ -19276,7 +19276,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -20558,7 +20558,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -21750,7 +21750,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -22510,12 +22510,6 @@
 "h": 1440
 },
 {
-"name": "Eastern_Wild_Turkey_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Eastern_Wild_Turkey_shot_scheme.png/revision/latest?cb=20240530174321",
-"w": 917,
-"h": 693
-},
-{
 "name": "EasternWildTurkey.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/80/EasternWildTurkey.png/revision/latest?cb=20230202225100",
 "w": 548,
@@ -22622,6 +22616,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/50/EasternWildTurkey_MelanisticMale.png/revision/latest?cb=20230405174341",
 "w": 737,
 "h": 866
+},
+{
+"name": "Eastern_Wild_Turkey_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Eastern_Wild_Turkey_shot_scheme.png/revision/latest?cb=20240530174321",
+"w": 917,
+"h": 693
 }
 ]
 },
@@ -23053,7 +23053,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -24261,7 +24261,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -25337,7 +25337,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -26489,7 +26489,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -27704,7 +27704,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -28814,7 +28814,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -30117,7 +30117,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -30829,12 +30829,6 @@
 ],
 "files": [
 {
-"name": "Gray_wolf.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/Gray_wolf.jpg/revision/latest?cb=20190628204546",
-"w": 493,
-"h": 247
-},
-{
 "name": "GrayWolf.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/97/GrayWolf.png/revision/latest?cb=20250619025958",
 "w": 984,
@@ -30989,6 +30983,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ed/GrayWolf_RedBrown.png/revision/latest?cb=20250626135043",
 "w": 900,
 "h": 541
+},
+{
+"name": "Gray_wolf.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/Gray_wolf.jpg/revision/latest?cb=20190628204546",
+"w": 493,
+"h": 247
 },
 {
 "name": "Gray_Wolf.jpg",
@@ -31381,7 +31381,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -32538,7 +32538,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -33250,10 +33250,28 @@
 ],
 "files": [
 {
-"name": "Lesser_Kudu.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1b/Lesser_Kudu.png/revision/latest?cb=20250624081302",
-"w": 984,
-"h": 488
+"name": "Lesser_kudu.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f7/Lesser_kudu.jpg/revision/latest?cb=20180830110836",
+"w": 493,
+"h": 248
+},
+{
+"name": "Lesser_kudu_albino.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/09/Lesser_kudu_albino.jpg/revision/latest?cb=20180906001708",
+"w": 2560,
+"h": 1080
+},
+{
+"name": "Lesser_kudu_icon.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a1/Lesser_kudu_icon.jpg/revision/latest?cb=20180830163916",
+"w": 81,
+"h": 91
+},
+{
+"name": "Lesser_kudu_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1b/Lesser_kudu_shot_scheme.png/revision/latest?cb=20180905164451",
+"w": 721,
+"h": 549
 },
 {
 "name": "LesserKuduIcon.png",
@@ -33316,28 +33334,10 @@
 "h": 565
 },
 {
-"name": "Lesser_kudu.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f7/Lesser_kudu.jpg/revision/latest?cb=20180830110836",
-"w": 493,
-"h": 248
-},
-{
-"name": "Lesser_kudu_albino.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/09/Lesser_kudu_albino.jpg/revision/latest?cb=20180906001708",
-"w": 2560,
-"h": 1080
-},
-{
-"name": "Lesser_kudu_icon.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a1/Lesser_kudu_icon.jpg/revision/latest?cb=20180830163916",
-"w": 81,
-"h": 91
-},
-{
-"name": "Lesser_kudu_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1b/Lesser_kudu_shot_scheme.png/revision/latest?cb=20180905164451",
-"w": 721,
-"h": 549
+"name": "Lesser_Kudu.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1b/Lesser_Kudu.png/revision/latest?cb=20250624081302",
+"w": 984,
+"h": 488
 }
 ]
 },
@@ -33685,7 +33685,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -34810,7 +34810,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -35522,30 +35522,6 @@
 ],
 "files": [
 {
-"name": "Cape_buffalo.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/17/Cape_buffalo.jpg/revision/latest?cb=20180830105917",
-"w": 493,
-"h": 247
-},
-{
-"name": "Cape_buffalo_albino.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1a/Cape_buffalo_albino.jpg/revision/latest?cb=20180926195752",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Cape_buffalo_albino_2.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0b/Cape_buffalo_albino_2.jpg/revision/latest?cb=20190207172626",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Cape_buffalo_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5c/Cape_buffalo_shot_scheme.png/revision/latest?cb=20201229100608",
-"w": 719,
-"h": 361
-},
-{
 "name": "CapeBuffalo.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3e/CapeBuffalo.png/revision/latest?cb=20230211004758",
 "w": 632,
@@ -35592,6 +35568,30 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5f/CapeBuffalo_Leucistic.png/revision/latest?cb=20230407134845",
 "w": 1176,
 "h": 722
+},
+{
+"name": "Cape_buffalo.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/17/Cape_buffalo.jpg/revision/latest?cb=20180830105917",
+"w": 493,
+"h": 247
+},
+{
+"name": "Cape_buffalo_albino.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1a/Cape_buffalo_albino.jpg/revision/latest?cb=20180926195752",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Cape_buffalo_albino_2.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0b/Cape_buffalo_albino_2.jpg/revision/latest?cb=20190207172626",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Cape_buffalo_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5c/Cape_buffalo_shot_scheme.png/revision/latest?cb=20201229100608",
+"w": 719,
+"h": 361
 }
 ]
 },
@@ -35939,7 +35939,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -37052,7 +37052,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -38146,7 +38146,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -39263,7 +39263,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -40388,7 +40388,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -41100,6 +41100,12 @@
 ],
 "files": [
 {
+"name": "Side_striped_jackal_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/66/Side_striped_jackal_shot_scheme.png/revision/latest?cb=20180905143432",
+"w": 720,
+"h": 396
+},
+{
 "name": "SideStripedJackal.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/23/SideStripedJackal.png/revision/latest?cb=20230202232559",
 "w": 632,
@@ -41140,12 +41146,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a2/SideStripedJackal_Unnamed.png/revision/latest?cb=20230407111930",
 "w": 769,
 "h": 597
-},
-{
-"name": "Side_striped_jackal_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/66/Side_striped_jackal_shot_scheme.png/revision/latest?cb=20180905143432",
-"w": 720,
-"h": 396
 }
 ]
 },
@@ -41451,7 +41451,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -42163,6 +42163,18 @@
 ],
 "files": [
 {
+"name": "Scrub_Hare_-_Brown.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d0/Scrub_Hare_-_Brown.jpg/revision/latest?cb=20190504200619",
+"w": 2560,
+"h": 1440
+},
+{
+"name": "Scrub_Hare_Real.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f0/Scrub_Hare_Real.jpg/revision/latest?cb=20200611172214",
+"w": 858,
+"h": 1024
+},
+{
 "name": "ScrubHare.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/08/ScrubHare.png/revision/latest?cb=20230202231202",
 "w": 632,
@@ -42203,18 +42215,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/ScrubHare_LightGrey.png/revision/latest?cb=20230407110638",
 "w": 412,
 "h": 266
-},
-{
-"name": "Scrub_Hare_-_Brown.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d0/Scrub_Hare_-_Brown.jpg/revision/latest?cb=20190504200619",
-"w": 2560,
-"h": 1440
-},
-{
-"name": "Scrub_Hare_Real.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f0/Scrub_Hare_Real.jpg/revision/latest?cb=20200611172214",
-"w": 858,
-"h": 1024
 },
 {
 "name": "Scrub_hare_shot_scheme.png",
@@ -42539,7 +42539,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -43730,7 +43730,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -44969,7 +44969,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -45681,6 +45681,24 @@
 ],
 "files": [
 {
+"name": "Water_Buffalo_Need_Zone_Sundarpatan.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8a/Water_Buffalo_Need_Zone_Sundarpatan.png/revision/latest?cb=20240619140807",
+"w": 245,
+"h": 708
+},
+{
+"name": "Water_Buffalo_Remaster.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/00/Water_Buffalo_Remaster.jpg/revision/latest?cb=20240529115351",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Water_Buffalo_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/ff/Water_Buffalo_shot_scheme.png/revision/latest?cb=20240623095200",
+"w": 802,
+"h": 471
+},
+{
 "name": "Water_buffalo.jpg",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1d/Water_buffalo.jpg/revision/latest?cb=20181216115923",
 "w": 493,
@@ -45763,24 +45781,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c4/WaterBuffalo_OrangeMale.png/revision/latest?cb=20240630112340",
 "w": 993,
 "h": 616
-},
-{
-"name": "Water_Buffalo_Need_Zone_Sundarpatan.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8a/Water_Buffalo_Need_Zone_Sundarpatan.png/revision/latest?cb=20240619140807",
-"w": 245,
-"h": 708
-},
-{
-"name": "Water_Buffalo_Remaster.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/00/Water_Buffalo_Remaster.jpg/revision/latest?cb=20240529115351",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Water_Buffalo_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/ff/Water_Buffalo_shot_scheme.png/revision/latest?cb=20240623095200",
-"w": 802,
-"h": 471
 }
 ]
 },
@@ -46135,7 +46135,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -46847,24 +46847,6 @@
 ],
 "files": [
 {
-"name": "Axis_deer.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/97/Axis_deer.jpg/revision/latest?cb=20181216115922",
-"w": 493,
-"h": 247
-},
-{
-"name": "Axis_Deer_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/58/Axis_Deer_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513175203",
-"w": 283,
-"h": 799
-},
-{
-"name": "Axis_Deer_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9a/Axis_Deer_shot_scheme.png/revision/latest?cb=20240512145134",
-"w": 815,
-"h": 923
-},
-{
 "name": "AxisDeer.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/17/AxisDeer.png/revision/latest?cb=20230203170848",
 "w": 632,
@@ -46959,6 +46941,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/87/AxisDeer_SpottedMale.png/revision/latest?cb=20230415155711",
 "w": 640,
 "h": 642
+},
+{
+"name": "Axis_deer.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/97/Axis_deer.jpg/revision/latest?cb=20181216115922",
+"w": 493,
+"h": 247
+},
+{
+"name": "Axis_Deer_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/58/Axis_Deer_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513175203",
+"w": 283,
+"h": 799
+},
+{
+"name": "Axis_Deer_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9a/Axis_Deer_shot_scheme.png/revision/latest?cb=20240512145134",
+"w": 815,
+"h": 923
 },
 {
 "name": "Deer's_Eye_Lake_Lodge.png",
@@ -47339,7 +47339,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -48434,7 +48434,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -49146,24 +49146,6 @@
 ],
 "files": [
 {
-"name": "Cinnamon_teal.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Cinnamon_teal.jpg/revision/latest?cb=20181216115923",
-"w": 494,
-"h": 248
-},
-{
-"name": "Cinnamon_teal_red_female.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7b/Cinnamon_teal_red_female.jpg/revision/latest?cb=20190211094814",
-"w": 570,
-"h": 476
-},
-{
-"name": "Cinnamon_teal_red_male.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/59/Cinnamon_teal_red_male.jpg/revision/latest?cb=20190211095021",
-"w": 570,
-"h": 476
-},
-{
 "name": "CinnamonTeal.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e8/CinnamonTeal.png/revision/latest?cb=20250624080507",
 "w": 984,
@@ -49276,6 +49258,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/2f/CinnamonTeal_RedMaleFront.png/revision/latest?cb=20241203141334",
 "w": 516,
 "h": 356
+},
+{
+"name": "Cinnamon_teal.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Cinnamon_teal.jpg/revision/latest?cb=20181216115923",
+"w": 494,
+"h": 248
+},
+{
+"name": "Cinnamon_teal_red_female.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7b/Cinnamon_teal_red_female.jpg/revision/latest?cb=20190211094814",
+"w": 570,
+"h": 476
+},
+{
+"name": "Cinnamon_teal_red_male.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/59/Cinnamon_teal_red_male.jpg/revision/latest?cb=20190211095021",
+"w": 570,
+"h": 476
 }
 ]
 },
@@ -49623,7 +49623,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -50803,7 +50803,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -51947,7 +51947,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -53164,7 +53164,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -53876,6 +53876,12 @@
 ],
 "files": [
 {
+"name": "Harlequin_duck.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/be/Harlequin_duck.jpg/revision/latest?cb=20190718172525",
+"w": 493,
+"h": 246
+},
+{
 "name": "HarlequinDuck.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/21/HarlequinDuck.png/revision/latest?cb=20230202222642",
 "w": 632,
@@ -54012,12 +54018,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bd/HarlequinDuck_PiebaldMaleFront.png/revision/latest?cb=20230411122448",
 "w": 722,
 "h": 487
-},
-{
-"name": "Harlequin_duck.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/be/Harlequin_duck.jpg/revision/latest?cb=20190718172525",
-"w": 493,
-"h": 246
 }
 ]
 },
@@ -54365,7 +54365,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Fur Variant Rarity [ ]",
@@ -55486,7 +55486,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Fur Variant Rarity [ ]",
@@ -56601,7 +56601,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Fur Variant Rarity [ ]",
@@ -57313,6 +57313,12 @@
 ],
 "files": [
 {
+"name": "Ronda_Ibex_shot_sceme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/26/Ronda_Ibex_shot_sceme.png/revision/latest?cb=20240503111746",
+"w": 705,
+"h": 648
+},
+{
 "name": "RondaIbex.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bd/RondaIbex.png/revision/latest?cb=20230210203910",
 "w": 632,
@@ -57377,12 +57383,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b4/RondaIbex_Melanistic.png/revision/latest?cb=20230413175006",
 "w": 799,
 "h": 630
-},
-{
-"name": "Ronda_Ibex_shot_sceme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/26/Ronda_Ibex_shot_sceme.png/revision/latest?cb=20240503111746",
-"w": 705,
-"h": 648
 }
 ]
 },
@@ -57737,7 +57737,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -58891,7 +58891,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Fur Variant Rarity [ ]",
@@ -59603,12 +59603,6 @@
 ],
 "files": [
 {
-"name": "Gredos_Ibex_shot_sceme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/49/Gredos_Ibex_shot_sceme.png/revision/latest?cb=20240504161021",
-"w": 908,
-"h": 736
-},
-{
 "name": "GredosIbex.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/09/GredosIbex.png/revision/latest?cb=20230210203311",
 "w": 632,
@@ -59691,6 +59685,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/19/GredosIbex_MelanisticMale.png/revision/latest?cb=20230413113246",
 "w": 882,
 "h": 715
+},
+{
+"name": "Gredos_Ibex_shot_sceme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/49/Gredos_Ibex_shot_sceme.png/revision/latest?cb=20240504161021",
+"w": 908,
+"h": 736
 }
 ]
 },
@@ -60045,7 +60045,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -61171,7 +61171,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -62316,7 +62316,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -63595,7 +63595,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -64307,6 +64307,12 @@
 ],
 "files": [
 {
+"name": "Bighorn_Sheep_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/02/Bighorn_Sheep_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183149",
+"w": 265,
+"h": 677
+},
+{
 "name": "BighornSheep.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/BighornSheep.png/revision/latest?cb=20230210205112",
 "w": 632,
@@ -64377,12 +64383,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cc/BighornSheep_GreyMale.png/revision/latest?cb=20230412191332",
 "w": 751,
 "h": 642
-},
-{
-"name": "Bighorn_Sheep_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/02/Bighorn_Sheep_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183149",
-"w": 265,
-"h": 677
 },
 {
 "name": "RockyMountainBighornSheepIcon.png",
@@ -64852,7 +64852,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -65564,18 +65564,6 @@
 ],
 "files": [
 {
-"name": "Mountain_Goat_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/Mountain_Goat_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183645",
-"w": 263,
-"h": 692
-},
-{
-"name": "Mountain_Goat_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/Mountain_Goat_shot_scheme.png/revision/latest?cb=20250710104845",
-"w": 995,
-"h": 665
-},
-{
 "name": "MountainGoat.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/66/MountainGoat.png/revision/latest?cb=20250618072731",
 "w": 984,
@@ -65628,6 +65616,18 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/55/MountainGoat_White.png/revision/latest?cb=20250626135412",
 "w": 895,
 "h": 654
+},
+{
+"name": "Mountain_Goat_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/Mountain_Goat_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183645",
+"w": 263,
+"h": 692
+},
+{
+"name": "Mountain_Goat_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/Mountain_Goat_shot_scheme.png/revision/latest?cb=20250710104845",
+"w": 995,
+"h": 665
 }
 ]
 },
@@ -66031,7 +66031,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -67275,7 +67275,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -68441,7 +68441,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -69620,7 +69620,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -70332,18 +70332,6 @@
 ],
 "files": [
 {
-"name": "Feral_Goat_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4e/Feral_Goat_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180308",
-"w": 245,
-"h": 702
-},
-{
-"name": "Feral_Goat_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6b/Feral_Goat_shot_scheme.png/revision/latest?cb=20240512144620",
-"w": 820,
-"h": 604
-},
-{
 "name": "FeralGoat.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/eb/FeralGoat.png/revision/latest?cb=20230203172515",
 "w": 632,
@@ -70468,6 +70456,18 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/29/FeralGoat_WhiteMaleRightSide.png/revision/latest?cb=20230415163224",
 "w": 823,
 "h": 681
+},
+{
+"name": "Feral_Goat_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4e/Feral_Goat_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180308",
+"w": 245,
+"h": 702
+},
+{
+"name": "Feral_Goat_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6b/Feral_Goat_shot_scheme.png/revision/latest?cb=20240512144620",
+"w": 820,
+"h": 604
 }
 ]
 },
@@ -70850,7 +70850,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -71562,18 +71562,6 @@
 ],
 "files": [
 {
-"name": "Feral_Pig_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/Feral_Pig_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180216",
-"w": 296,
-"h": 745
-},
-{
-"name": "Feral_Pig_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/ff/Feral_Pig_shot_scheme.png/revision/latest?cb=20240512140639",
-"w": 1165,
-"h": 604
-},
-{
 "name": "FeralPig.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1e/FeralPig.png/revision/latest?cb=20230210205829",
 "w": 548,
@@ -71590,6 +71578,18 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cb/FeralPigIcon2.png/revision/latest?cb=20241216170933",
 "w": 252,
 "h": 255
+},
+{
+"name": "Feral_Pig_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/Feral_Pig_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180216",
+"w": 296,
+"h": 745
+},
+{
+"name": "Feral_Pig_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/ff/Feral_Pig_shot_scheme.png/revision/latest?cb=20240512140639",
+"w": 1165,
+"h": 604
 }
 ]
 },
@@ -71909,7 +71909,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -73015,7 +73015,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -73727,12 +73727,6 @@
 ],
 "files": [
 {
-"name": "Antelope_Jackrabbit.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7d/Antelope_Jackrabbit.png/revision/latest?cb=20210612002535",
-"w": 278,
-"h": 444
-},
-{
 "name": "AntelopeJackrabbit.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5e/AntelopeJackrabbit.png/revision/latest?cb=20230202225904",
 "w": 632,
@@ -73785,6 +73779,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/08/AntelopeJackrabbit_Mottled.png/revision/latest?cb=20230411120151",
 "w": 508,
 "h": 361
+},
+{
+"name": "Antelope_Jackrabbit.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7d/Antelope_Jackrabbit.png/revision/latest?cb=20210612002535",
+"w": 278,
+"h": 444
 },
 {
 "name": "Jackrabbit.jpg",
@@ -74165,7 +74165,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -75359,7 +75359,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -76647,7 +76647,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -77359,12 +77359,6 @@
 ],
 "files": [
 {
-"name": "Eastern_Wild_Turkey_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Eastern_Wild_Turkey_shot_scheme.png/revision/latest?cb=20240530174321",
-"w": 917,
-"h": 693
-},
-{
 "name": "EasternWildTurkey.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/80/EasternWildTurkey.png/revision/latest?cb=20230202225100",
 "w": 548,
@@ -77471,6 +77465,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/50/EasternWildTurkey_MelanisticMale.png/revision/latest?cb=20230405174341",
 "w": 737,
 "h": 866
+},
+{
+"name": "Eastern_Wild_Turkey_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Eastern_Wild_Turkey_shot_scheme.png/revision/latest?cb=20240530174321",
+"w": 917,
+"h": 693
 },
 {
 "name": "WildTurkeyCrowCaller.png",
@@ -77859,7 +77859,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -79008,7 +79008,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -80161,7 +80161,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -80873,12 +80873,6 @@
 ],
 "files": [
 {
-"name": "Eastern_Cottontail_Rabbit_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a7/Eastern_Cottontail_Rabbit_shot_scheme.png/revision/latest?cb=20240530174427",
-"w": 700,
-"h": 768
-},
-{
 "name": "EasternCottontailRabbit.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a8/EasternCottontailRabbit.png/revision/latest?cb=20230202225432",
 "w": 548,
@@ -80955,6 +80949,12 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/be/EasternCottontailRabbit_MelanisticRightSide.png/revision/latest?cb=20230405184214",
 "w": 455,
 "h": 240
+},
+{
+"name": "Eastern_Cottontail_Rabbit_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a7/Eastern_Cottontail_Rabbit_shot_scheme.png/revision/latest?cb=20240530174427",
+"w": 700,
+"h": 768
 }
 ]
 },
@@ -81323,7 +81323,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -82545,7 +82545,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -83803,7 +83803,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -85071,7 +85071,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -85795,6 +85795,18 @@
 "h": 290
 },
 {
+"name": "Eastern_Gray_Kangaroo_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c4/Eastern_Gray_Kangaroo_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180026",
+"w": 245,
+"h": 701
+},
+{
+"name": "Eastern_Gray_Kangaroo_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3c/Eastern_Gray_Kangaroo_shot_scheme.png/revision/latest?cb=20240512144006",
+"w": 907,
+"h": 676
+},
+{
 "name": "EasternGrayKangaroo.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a4/EasternGrayKangaroo.png/revision/latest?cb=20230629050500",
 "w": 632,
@@ -85859,18 +85871,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d7/EasternGrayKangaroo_Melanistic.png/revision/latest?cb=20230721184338",
 "w": 840,
 "h": 946
-},
-{
-"name": "Eastern_Gray_Kangaroo_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c4/Eastern_Gray_Kangaroo_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513180026",
-"w": 245,
-"h": 701
-},
-{
-"name": "Eastern_Gray_Kangaroo_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3c/Eastern_Gray_Kangaroo_shot_scheme.png/revision/latest?cb=20240512144006",
-"w": 907,
-"h": 676
 }
 ]
 },
@@ -86218,7 +86218,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -87351,7 +87351,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -88063,18 +88063,6 @@
 ],
 "files": [
 {
-"name": "Saltwater_Crocodile_Need_Zone_Emeral_Coast.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/Saltwater_Crocodile_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513174844",
-"w": 293,
-"h": 643
-},
-{
-"name": "Saltwater_Crocodile_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/af/Saltwater_Crocodile_shot_scheme.png/revision/latest?cb=20240512140031",
-"w": 1215,
-"h": 207
-},
-{
 "name": "SaltwaterCrocodile.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3e/SaltwaterCrocodile.png/revision/latest?cb=20250624081654",
 "w": 984,
@@ -88133,6 +88121,18 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b7/SaltwaterCrocodile_PiebaldVariation2.png/revision/latest?cb=20230723105816",
 "w": 1555,
 "h": 303
+},
+{
+"name": "Saltwater_Crocodile_Need_Zone_Emeral_Coast.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/Saltwater_Crocodile_Need_Zone_Emeral_Coast.png/revision/latest?cb=20240513174844",
+"w": 293,
+"h": 643
+},
+{
+"name": "Saltwater_Crocodile_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/af/Saltwater_Crocodile_shot_scheme.png/revision/latest?cb=20240512140031",
+"w": 1215,
+"h": 207
 },
 {
 "name": "Crocodile.jpg",
@@ -88575,7 +88575,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -89767,7 +89767,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -90479,36 +90479,6 @@
 ],
 "files": [
 {
-"name": "Snow_Leopard.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/19/Snow_Leopard.jpg/revision/latest?cb=20240529115201",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Snow_Leopard.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/24/Snow_Leopard.png/revision/latest?cb=20240701123720",
-"w": 548,
-"h": 272
-},
-{
-"name": "Snow_Leopard_Holding_Tail.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/34/Snow_Leopard_Holding_Tail.jpg/revision/latest?cb=20241128050009",
-"w": 880,
-"h": 558
-},
-{
-"name": "Snow_Leopard_Need_Zone_Sundarpatan.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b4/Snow_Leopard_Need_Zone_Sundarpatan.png/revision/latest?cb=20240621172706",
-"w": 240,
-"h": 703
-},
-{
-"name": "Snow_Leopard_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Snow_Leopard_shot_scheme.png/revision/latest?cb=20240623095039",
-"w": 1137,
-"h": 488
-},
-{
 "name": "SnowLeopardIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/SnowLeopardIcon.png/revision/latest?cb=20240619072307",
 "w": 200,
@@ -90549,6 +90519,36 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/49/SnowLeopard_Snow.png/revision/latest?cb=20240629085311",
 "w": 1067,
 "h": 447
+},
+{
+"name": "Snow_Leopard.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/19/Snow_Leopard.jpg/revision/latest?cb=20240529115201",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Snow_Leopard.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/24/Snow_Leopard.png/revision/latest?cb=20240701123720",
+"w": 548,
+"h": 272
+},
+{
+"name": "Snow_Leopard_Holding_Tail.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/34/Snow_Leopard_Holding_Tail.jpg/revision/latest?cb=20241128050009",
+"w": 880,
+"h": 558
+},
+{
+"name": "Snow_Leopard_Need_Zone_Sundarpatan.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b4/Snow_Leopard_Need_Zone_Sundarpatan.png/revision/latest?cb=20240621172706",
+"w": 240,
+"h": 703
+},
+{
+"name": "Snow_Leopard_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6d/Snow_Leopard_shot_scheme.png/revision/latest?cb=20240623095039",
+"w": 1137,
+"h": 488
 }
 ]
 },
@@ -90903,7 +90903,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -92166,7 +92166,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -93398,7 +93398,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -94626,7 +94626,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -95338,6 +95338,12 @@
 ],
 "files": [
 {
+"name": "Ferruginous_Duck_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/Ferruginous_Duck_shot_scheme.png/revision/latest?cb=20241204121321",
+"w": 742,
+"h": 432
+},
+{
 "name": "FerruginousDuck.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/FerruginousDuck.png/revision/latest?cb=20250624081455",
 "w": 984,
@@ -95486,12 +95492,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/34/FerruginousDuck_RedBrownMaleFront.png/revision/latest?cb=20241204121742",
 "w": 680,
 "h": 480
-},
-{
-"name": "Ferruginous_Duck_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d5/Ferruginous_Duck_shot_scheme.png/revision/latest?cb=20241204121321",
-"w": 742,
-"h": 432
 }
 ]
 },
@@ -95888,7 +95888,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -97134,7 +97134,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -98413,7 +98413,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -99703,7 +99703,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -100931,7 +100931,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -102215,7 +102215,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -102927,6 +102927,18 @@
 ],
 "files": [
 {
+"name": "Greylag_Goose_Need_Zone_Sundarpatan.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/88/Greylag_Goose_Need_Zone_Sundarpatan.png/revision/latest?cb=20240621175322",
+"w": 250,
+"h": 900
+},
+{
+"name": "Greylag_Goose_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cb/Greylag_Goose_shot_scheme.png/revision/latest?cb=20240622175417",
+"w": 801,
+"h": 653
+},
+{
 "name": "GreylagGoose.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4f/GreylagGoose.png/revision/latest?cb=20220630061953",
 "w": 632,
@@ -103057,18 +103069,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/26/GreylagGoose_LeucisticVariation5Front.png/revision/latest?cb=20230410191859",
 "w": 605,
 "h": 663
-},
-{
-"name": "Greylag_Goose_Need_Zone_Sundarpatan.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/88/Greylag_Goose_Need_Zone_Sundarpatan.png/revision/latest?cb=20240621175322",
-"w": 250,
-"h": 900
-},
-{
-"name": "Greylag_Goose_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cb/Greylag_Goose_shot_scheme.png/revision/latest?cb=20240622175417",
-"w": 801,
-"h": 653
 }
 ]
 },
@@ -103486,7 +103486,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -104827,7 +104827,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -105539,24 +105539,6 @@
 ],
 "files": [
 {
-"name": "Northern_Pintail.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b1/Northern_Pintail.png/revision/latest?cb=20250618062325",
-"w": 984,
-"h": 488
-},
-{
-"name": "Northern_Pintail_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/54/Northern_Pintail_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250715142055",
-"w": 215,
-"h": 754
-},
-{
-"name": "Northern_Pintail_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/85/Northern_Pintail_shot_scheme.png/revision/latest?cb=20250710102221",
-"w": 737,
-"h": 456
-},
-{
 "name": "NorthernPintailIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/41/NorthernPintailIcon.png/revision/latest?cb=20250622071204",
 "w": 200,
@@ -105729,6 +105711,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bf/NorthernPintail_PiebaldMaleFront.png/revision/latest?cb=20250625162611",
 "w": 771,
 "h": 610
+},
+{
+"name": "Northern_Pintail.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b1/Northern_Pintail.png/revision/latest?cb=20250618062325",
+"w": 984,
+"h": 488
+},
+{
+"name": "Northern_Pintail_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/54/Northern_Pintail_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250715142055",
+"w": 215,
+"h": 754
+},
+{
+"name": "Northern_Pintail_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/85/Northern_Pintail_shot_scheme.png/revision/latest?cb=20250710102221",
+"w": 737,
+"h": 456
 }
 ]
 },
@@ -106104,7 +106104,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -107425,7 +107425,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -108137,6 +108137,24 @@
 ],
 "files": [
 {
+"name": "Wood_Duck.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9b/Wood_Duck.jpg/revision/latest?cb=20250614224819",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "Wood_Duck_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Wood_Duck_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250715142138",
+"w": 219,
+"h": 754
+},
+{
+"name": "Wood_Duck_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e2/Wood_Duck_shot_scheme.png/revision/latest?cb=20250710102242",
+"w": 512,
+"h": 408
+},
+{
 "name": "WoodDuck.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9b/WoodDuck.png/revision/latest?cb=20250619012058",
 "w": 984,
@@ -108339,24 +108357,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5e/WoodDuck_StandardMaleFront.png/revision/latest?cb=20250630162401",
 "w": 719,
 "h": 464
-},
-{
-"name": "Wood_Duck.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9b/Wood_Duck.jpg/revision/latest?cb=20250614224819",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "Wood_Duck_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1f/Wood_Duck_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250715142138",
-"w": 219,
-"h": 754
-},
-{
-"name": "Wood_Duck_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e2/Wood_Duck_shot_scheme.png/revision/latest?cb=20250710102242",
-"w": 512,
-"h": 408
 }
 ]
 },
@@ -108676,7 +108676,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -109388,6 +109388,30 @@
 ],
 "files": [
 {
+"name": "North_American_Beaver.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5c/North_American_Beaver.jpg/revision/latest?cb=20250614095314",
+"w": 1920,
+"h": 1080
+},
+{
+"name": "North_American_Beaver.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5d/North_American_Beaver.png/revision/latest?cb=20250618064510",
+"w": 984,
+"h": 488
+},
+{
+"name": "North_American_Beaver_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7c/North_American_Beaver_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709181635",
+"w": 256,
+"h": 638
+},
+{
+"name": "North_American_Beaver_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5b/North_American_Beaver_shot_scheme.png/revision/latest?cb=20250713151855",
+"w": 1023,
+"h": 559
+},
+{
 "name": "NorthAmericanBeaverIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/NorthAmericanBeaverIcon.png/revision/latest?cb=20250622071212",
 "w": 200,
@@ -109434,30 +109458,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ed/NorthAmericanBeaver_ReddishBrown.png/revision/latest?cb=20250626135240",
 "w": 731,
 "h": 349
-},
-{
-"name": "North_American_Beaver.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5c/North_American_Beaver.jpg/revision/latest?cb=20250614095314",
-"w": 1920,
-"h": 1080
-},
-{
-"name": "North_American_Beaver.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5d/North_American_Beaver.png/revision/latest?cb=20250618064510",
-"w": 984,
-"h": 488
-},
-{
-"name": "North_American_Beaver_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7c/North_American_Beaver_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709181635",
-"w": 256,
-"h": 638
-},
-{
-"name": "North_American_Beaver_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5b/North_American_Beaver_shot_scheme.png/revision/latest?cb=20250713151855",
-"w": 1023,
-"h": 559
 }
 ]
 },
@@ -109854,7 +109854,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -111082,7 +111082,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -112269,7 +112269,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -112981,24 +112981,6 @@
 ],
 "files": [
 {
-"name": "Wood_Bison.jpg",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8b/Wood_Bison.jpg/revision/latest?cb=20250527203118",
-"w": 2160,
-"h": 1192
-},
-{
-"name": "Wood_Bison_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/Wood_Bison_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709181441",
-"w": 259,
-"h": 584
-},
-{
-"name": "Wood_Bison_shot_scheme.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/Wood_Bison_shot_scheme.png/revision/latest?cb=20250713151804",
-"w": 952,
-"h": 691
-},
-{
 "name": "WoodBison.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/48/WoodBison.png/revision/latest?cb=20250618103938",
 "w": 984,
@@ -113087,6 +113069,24 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0b/WoodBison_PiebaldRightSide.png/revision/latest?cb=20250629162742",
 "w": 1016,
 "h": 709
+},
+{
+"name": "Wood_Bison.jpg",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/8b/Wood_Bison.jpg/revision/latest?cb=20250527203118",
+"w": 2160,
+"h": 1192
+},
+{
+"name": "Wood_Bison_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/Wood_Bison_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709181441",
+"w": 259,
+"h": 584
+},
+{
+"name": "Wood_Bison_shot_scheme.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/Wood_Bison_shot_scheme.png/revision/latest?cb=20250713151804",
+"w": 952,
+"h": 691
 },
 {
 "name": "Bison_shot_scheme.png",
@@ -113447,7 +113447,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -114560,7 +114560,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -115684,7 +115684,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -116806,7 +116806,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Fur Variant Rarity [ ]",
@@ -117926,7 +117926,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Trivia [ ]",
@@ -119074,7 +119074,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "Plumage Variant Rarity [ ]",
@@ -119793,7 +119793,7 @@
 },
 {
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701",
 "w": 200,
 "h": 200
 },
@@ -120044,6 +120044,895 @@
 "cap": "Melanistic",
 "name": "Taruca MelanisticMutations.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/20/Taruca_MelanisticMutations.png/revision/latest?cb=20261201031416"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class1Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/ba/Class1Icon.png/revision/latest?cb=20221208175515"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CinnamonTealIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/19/CinnamonTealIcon.png/revision/latest?cb=20241215102750"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EurasianTealIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/49/EurasianTealIcon.png/revision/latest?cb=20241215105312"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EurasianWigeonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1e/EurasianWigeonIcon.png/revision/latest?cb=20241215105414"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "FerruginousDuckIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/10/FerruginousDuckIcon.png/revision/latest?cb=20241204120124"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GadwallIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/96/GadwallIcon.png/revision/latest?cb=20241204120132"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GoldeneyeIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ad/GoldeneyeIcon.png/revision/latest?cb=20240530130524"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GreenWingTealIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/GreenWingTealIcon.png/revision/latest?cb=20240530130538"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "HarlequinDuckIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b0/HarlequinDuckIcon.png/revision/latest?cb=20241215105957"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MallardIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e8/MallardIcon.png/revision/latest?cb=20240530130530"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "NorthernPintailIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/41/NorthernPintailIcon.png/revision/latest?cb=20250622071204"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "TuftedDuckIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3b/TuftedDuckIcon.png/revision/latest?cb=20241215112811"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WoodDuckIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/WoodDuckIcon.png/revision/latest?cb=20250622071149"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CanadaGooseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/60/CanadaGooseIcon.png/revision/latest?cb=20241215102250"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GreylagGooseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5e/GreylagGooseIcon.png/revision/latest?cb=20240619072053"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MagpieGoose frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/de/MagpieGoose_frame.png/revision/latest?cb=20240511185817"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SnowGooseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/01/SnowGooseIcon.png/revision/latest?cb=20250622071158"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "TundraBeanGooseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/TundraBeanGooseIcon.png/revision/latest?cb=20241215112918"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RockPtarmiganIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RockPtarmiganIcon.png/revision/latest?cb=20241215111503"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WillowPtarmiganIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f5/WillowPtarmiganIcon.png/revision/latest?cb=20241215113410"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BobwhiteQuailIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/BobwhiteQuailIcon.png/revision/latest?cb=20240530130457"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "StubbleQuail frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/94/StubbleQuail_frame.png/revision/latest?cb=20240511185834"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BlackGrouseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/82/BlackGrouseIcon.png/revision/latest?cb=20241215101930"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "DuskyGrouseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f5/DuskyGrouseIcon.png/revision/latest?cb=20250622071219"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "HazelGrouseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a0/HazelGrouseIcon.png/revision/latest?cb=20241215110048"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RedGrouseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WesternCapercaillieIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bf/WesternCapercaillieIcon.png/revision/latest?cb=20241215113314"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EasternWildTurkeyIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/33/EasternWildTurkeyIcon.png/revision/latest?cb=20240530130517"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Merriam'sTurkeyIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f2/Merriam%27sTurkeyIcon.png/revision/latest?cb=20241215110405"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RioGrandeTurkeyIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/2b/RioGrandeTurkeyIcon.png/revision/latest?cb=20241215111420"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Ring-NeckedPheasantIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/79/Ring-NeckedPheasantIcon.png/revision/latest?cb=20240501150750"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EurasianWoodcockIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ee/EurasianWoodcockIcon.png/revision/latest?cb=20251210102555"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EasternCottontailRabbitIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e5/EasternCottontailRabbitIcon.png/revision/latest?cb=20240530130545"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EuropeanHareIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/EuropeanHareIcon.png/revision/latest?cb=20241216162656"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EuropeanRabbitIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/EuropeanRabbitIcon.png/revision/latest?cb=20241216163228"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MountainHareIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/06/MountainHareIcon.png/revision/latest?cb=20241215110631"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "ScrubHareIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/53/ScrubHareIcon.png/revision/latest?cb=20241216163044"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "White-tailedJackrabbitIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/White-tailedJackrabbitIcon.png/revision/latest?cb=20241216163320"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "AntelopeJackrabbitIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/aa/AntelopeJackrabbitIcon.png/revision/latest?cb=20241215101710"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WoollyHareIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e0/WoollyHareIcon.png/revision/latest?cb=20240619072121"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "AmericanMinkIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/94/AmericanMinkIcon.png/revision/latest?cb=20251210102623"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EurasianPineMartenIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/46/EurasianPineMartenIcon.png/revision/latest?cb=20251210102629"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GreaterGrisonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/GreaterGrisonIcon.png/revision/latest?cb=20261021230207"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Western Mountain Coati.webp",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/38/Western_Mountain_Coati.webp/revision/latest?cb=20261110035947"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class2Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e2/Class2Icon.png/revision/latest?cb=20221208175635"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BobcatIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5a/BobcatIcon.png/revision/latest?cb=20240530131009"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CommonRaccoonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/77/CommonRaccoonIcon.png/revision/latest?cb=20240530130807"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CoyoteIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/84/CoyoteIcon.png/revision/latest?cb=20240530130728"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EuropeanBadgerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d4/EuropeanBadgerIcon.png/revision/latest?cb=20251210102602"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GrayFoxIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/GrayFoxIcon.png/revision/latest?cb=20240530130721"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MexicanBobcatIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/45/MexicanBobcatIcon.png/revision/latest?cb=20240530130740"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "NorthernRedMuntjacIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7a/NorthernRedMuntjacIcon.png/revision/latest?cb=20240619072148"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "NorthAmericanBeaverIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/NorthAmericanBeaverIcon.png/revision/latest?cb=20250622071212"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RaccoonDogIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/40/RaccoonDogIcon.png/revision/latest?cb=20241215111214"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RedFoxIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bb/RedFoxIcon.png/revision/latest?cb=20240511190011"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SiberianMuskDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/SiberianMuskDeerIcon.png/revision/latest?cb=20241215111938"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Side-stripedJackalIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fb/Side-stripedJackalIcon.png/revision/latest?cb=20241215112248"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "TibetanFoxIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6b/TibetanFoxIcon.png/revision/latest?cb=20240619072211"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class3Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9d/Class3Icon.png/revision/latest?cb=20221208175711"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "AxisDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f6/AxisDeerIcon.png/revision/latest?cb=20240511190347"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BlackbuckIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4c/BlackbuckIcon.png/revision/latest?cb=20240619072228"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "ChamoisIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/ChamoisIcon.png/revision/latest?cb=20241216165730"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CollaredPeccaryIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ef/CollaredPeccaryIcon.png/revision/latest?cb=20241215104943"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EurasianLynxIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fe/EurasianLynxIcon.png/revision/latest?cb=20241215105220"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "FeralGoatIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/83/FeralGoatIcon.png/revision/latest?cb=20240511190626"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "HogDeer frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7f/HogDeer_frame.png/revision/latest?cb=20240511190213"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "PronghornIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/PronghornIcon.png/revision/latest?cb=20241215111039"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RoeDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d8/RoeDeerIcon.png/revision/latest?cb=20240501144535"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SpringbokIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/SpringbokIcon.png/revision/latest?cb=20241215112647"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class4Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e5/Class4Icon.png/revision/latest?cb=20240313030347"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BeceiteIbexIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f2/BeceiteIbexIcon.png/revision/latest?cb=20240501135136"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BlacktailDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ab/BlacktailDeerIcon.png/revision/latest?cb=20241215102031"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BlueSheepIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/db/BlueSheepIcon.png/revision/latest?cb=20240619072252"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Kangaroo frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b9/Kangaroo_frame.png/revision/latest?cb=20240512070741"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "FallowDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/f6/FallowDeerIcon.png/revision/latest?cb=20240511191152"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GredosIbexIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/61/GredosIbexIcon.png/revision/latest?cb=20240504161113"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "IberianMouflonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b0/IberianMouflonIcon.png/revision/latest?cb=20240501152104"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "LesserKuduIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bd/LesserKuduIcon.png/revision/latest?cb=20241215110143"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MountainGoatIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b8/MountainGoatIcon.png/revision/latest?cb=20241215110520"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RondaIbexIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/RondaIbexIcon.png/revision/latest?cb=20240503111058"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SikaDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/9e/SikaDeerIcon.png/revision/latest?cb=20241215112503"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SnowLeopardIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/SnowLeopardIcon.png/revision/latest?cb=20240619072307"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SoutheasternSpanishIbexIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fa/SoutheasternSpanishIbexIcon.png/revision/latest?cb=20240506080224"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "TahrIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a6/TahrIcon.png/revision/latest?cb=20240619072322"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WarthogIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/ac/WarthogIcon.png/revision/latest?cb=20241215113006"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WhitetailDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/WhitetailDeerIcon.png/revision/latest?cb=20240530130747"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class5Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e9/Class5Icon.png/revision/latest?cb=20221208175738"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "DesertBighornSheepIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/59/DesertBighornSheepIcon.png/revision/latest?cb=20251120111913"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "FeralPigIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/dc/FeralPigIcon.png/revision/latest?cb=20240511190745"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "JavanRusa frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/32/JavanRusa_frame.png/revision/latest?cb=20240511190852"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MountainLionIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0c/MountainLionIcon.png/revision/latest?cb=20241215110733"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MuleDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b1/MuleDeerIcon.png/revision/latest?cb=20241215110820"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "PumaIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c6/PumaIcon.png/revision/latest?cb=20241215111124"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RockyMountainBighornSheepIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/17/RockyMountainBighornSheepIcon.png/revision/latest?cb=20251120111923"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WildBoarIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/0e/WildBoarIcon.png/revision/latest?cb=20240501185458"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WildHogIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/34/WildHogIcon.png/revision/latest?cb=20241216163533"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class6Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/b5/Class6Icon.png/revision/latest?cb=20221208175816"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BarasinghaIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e4/BarasinghaIcon.png/revision/latest?cb=20240619072345"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BlueWildebeestIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/da/BlueWildebeestIcon.png/revision/latest?cb=20241215102127"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GrantCaribouIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/4c/GrantCaribouIcon.png/revision/latest?cb=20241215102412"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GemsbokIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/f/fc/GemsbokIcon.png/revision/latest?cb=20241215105615"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GrayWolfIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/b/bc/GrayWolfIcon.png/revision/latest?cb=20241215105706"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "IberianWolfIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cf/IberianWolfIcon.png/revision/latest?cb=20240501185449"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "NilgaiIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/15/NilgaiIcon.png/revision/latest?cb=20240619072401"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RedDeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/63/RedDeerIcon.png/revision/latest?cb=20240501140211"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MountainReindeerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/74/MountainReindeerIcon.png/revision/latest?cb=20241215111313"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WoodlandCaribouIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/51/WoodlandCaribouIcon.png/revision/latest?cb=20250628234048"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class7Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/5d/Class7Icon.png/revision/latest?cb=20221208175903"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "AmericanAlligatorIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/6e/AmericanAlligatorIcon.png/revision/latest?cb=20241215101545"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "ManitobanElkIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/a/a7/ManitobanElkIcon.png/revision/latest?cb=20250622071141"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RockyMountainElkIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/e1/RockyMountainElkIcon.png/revision/latest?cb=20241215111622"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "RooseveltElkIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/c4/RooseveltElkIcon.png/revision/latest?cb=20241215111824"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "SambarIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/ce/SambarIcon.png/revision/latest?cb=20240511191122"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class8Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/57/Class8Icon.png/revision/latest?cb=20221208175931"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "GrizzlyBearIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/75/GrizzlyBearIcon.png/revision/latest?cb=20241215105847"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "MooseIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/38/MooseIcon.png/revision/latest?cb=20240530130801"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Crocodile frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/3f/Crocodile_frame.png/revision/latest?cb=20240511191241"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Class9Icon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/2/26/Class9Icon.png/revision/latest?cb=20221208175950"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "Banteng frame.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/52/Banteng_frame.png/revision/latest?cb=20240511191312"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "BengalTigerIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/BengalTigerIcon.png/revision/latest?cb=20240619072416"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "CapeBuffaloIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/7/7b/CapeBuffaloIcon.png/revision/latest?cb=20241216165550"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "EuropeanBisonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/3/36/EuropeanBisonIcon.png/revision/latest?cb=20241215105518"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "LionIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/1a/LionIcon.png/revision/latest?cb=20241215110227"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "PlainsBisonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/46/PlainsBisonIcon.png/revision/latest?cb=20241215110925"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WaterBuffaloIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/8/86/WaterBuffaloIcon.png/revision/latest?cb=20240619072431"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WildYakIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/df/WildYakIcon.png/revision/latest?cb=20240619072447"
+},
+{
+"h2": "Fur Variant Rarity [ ]",
+"h": "",
+"cap": "",
+"name": "WoodBisonIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/9/91/WoodBisonIcon.png/revision/latest?cb=20250622071130"
 }
 ],
 "files": [
@@ -120423,7 +121312,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -121567,7 +122456,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -122625,7 +123514,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -123699,7 +124588,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -124684,7 +125573,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -125548,6 +126437,12 @@
 ],
 "files": [
 {
+"name": "VicunaIcon.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cb/VicunaIcon.png/revision/latest?cb=20260715025528",
+"w": 80,
+"h": 87
+},
+{
 "name": "Vicu\u00f1a.jpg",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/ce/Vicu%C3%B1a.jpg/revision/latest?cb=20260623064332",
 "w": 728,
@@ -125556,12 +126451,6 @@
 {
 "name": "Vicu\u00f1aIcon.jpg",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/e/ea/Vicu%C3%B1aIcon.jpg/revision/latest?cb=20260715025138",
-"w": 80,
-"h": 87
-},
-{
-"name": "Vicu\u00f1aIcon1.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/4/46/Vicu%C3%B1aIcon1.png/revision/latest?cb=20260715025528",
 "w": 80,
 "h": 87
 }
@@ -125792,7 +126681,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -126735,7 +127624,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -127713,7 +128602,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -128797,7 +129686,7 @@
 "h": "",
 "cap": "",
 "name": "RedGrouseIcon.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20251210102542"
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/6/69/RedGrouseIcon.png/revision/latest?cb=20261210193701"
 },
 {
 "h2": "References [ ]",
@@ -129509,12 +130398,6 @@
 ],
 "files": [
 {
-"name": "Desert_Bighorn_Sheep.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/18/Desert_Bighorn_Sheep.png/revision/latest?cb=20251026110954",
-"w": 544,
-"h": 271
-},
-{
 "name": "DesertBighornSheepIcon.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/5/59/DesertBighornSheepIcon.png/revision/latest?cb=20251120111913",
 "w": 200,
@@ -129653,6 +130536,18 @@
 "h": 655
 },
 {
+"name": "Desert_Bighorn_Sheep.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/1/18/Desert_Bighorn_Sheep.png/revision/latest?cb=20251026110954",
+"w": 544,
+"h": 271
+},
+{
+"name": "Bighorn_Sheep_Need_Zone_Askiy_Ridge.png",
+"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/02/Bighorn_Sheep_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183149",
+"w": 265,
+"h": 677
+},
+{
 "name": "BighornSheep.png",
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/d/d3/BighornSheep.png/revision/latest?cb=20230210205112",
 "w": 632,
@@ -129723,12 +130618,6 @@
 "u": "https://static.wikia.nocookie.net/thehuntercotw/images/c/cc/BighornSheep_GreyMale.png/revision/latest?cb=20230412191332",
 "w": 751,
 "h": 642
-},
-{
-"name": "Bighorn_Sheep_Need_Zone_Askiy_Ridge.png",
-"u": "https://static.wikia.nocookie.net/thehuntercotw/images/0/02/Bighorn_Sheep_Need_Zone_Askiy_Ridge.png/revision/latest?cb=20250709183149",
-"w": 265,
-"h": 677
 }
 ]
 }
