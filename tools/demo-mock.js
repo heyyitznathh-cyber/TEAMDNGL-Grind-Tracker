@@ -21,7 +21,7 @@
     counts: AUTO ? { harvests: 412, diamonds: 9, greats: 0, rares: 6, supers: 1 } : zero(), stream: zero(),
     drought: AUTO ? { diamond: 23, super: 168, great: 412 } : { diamond: 0, super: 0, great: 0 },
     history: [], status: '', statusColor: '', flash: null, flashUntil: 0, source: { kind: 'camera', index: 0 },
-    opts: { opt_drought: true, opt_sound: true, opt_shots: true, opt_shots_all: false, opt_species_only: false, hotkeys: true, topmost: false },
+    opts: { opt_drought: true, opt_sound: true, opt_shots: true, opt_shots_all: false, opt_species_only: false, hotkeys: true, topmost: false, opt_mini: false },
     ov: { scope: 'species', style: 'card', bg: 'transparent' }, live: '', grinds: ['Oryx Great One grind', 'Blackbuck diamonds', 'Whitetail rares'],
   };
   const toast = (t) => {
@@ -53,7 +53,7 @@
     const list = Object.keys(FUR[st.map] || {}).sort();
     const all = {}; for (const k in st.counts) all[k] = st.counts[k] + ({ harvests: 2290, diamonds: 41, greats: 2, rares: 19, supers: 3 }[k] || 0);
     return {
-      version: '2.5 demo', status: { text: st.status || (st.watching ? 'Watching' : 'Paused'), color: st.statusColor },
+      version: '2.6 demo', status: { text: st.status || (st.watching ? 'Watching' : 'Paused'), color: st.statusColor },
       watching: st.watching, ready: true, ocr_error: '', grind: st.grind, grinds: st.grinds, map: st.map, maps: Object.keys(FUR).sort(),
       species: st.species, species_list: ['Auto (read from the screen)', ...list], counts: { ...st.counts }, stream: { ...st.stream },
       drought: { ...st.drought }, show_drought: st.opts.opt_drought, history: hist, last: hist[0] || null, flash: flashText(), note: '',
