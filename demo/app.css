@@ -156,3 +156,5 @@ iframe{color-scheme:normal!important}
 /* hotkey guide under Add by hand */
 .hk{margin:10px 0 0;line-height:1.7}.hk b{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px}
 .hk span{color:var(--mut)}.hk.on span{color:var(--green)}
+.gamepick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.gamepick select{max-width:340px}

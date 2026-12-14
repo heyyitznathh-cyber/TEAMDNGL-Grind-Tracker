@@ -35,16 +35,28 @@
         <div class="live" id="live" hidden aria-live="polite"><div class="ring"><i></i></div><div class="big" id="liveBig">NOW CAPTURING</div><div class="sub" id="liveSrc"></div><div class="lastk" id="liveLast"></div></div>
         <div class="empty" id="empty">
           <p><b>Press Start</b> and the tracker watches your game screen for harvests.</p>
-          <p class="mut">First time? Pick where to read from below. For LIVE Studio's vertical layout, open <b>Setup › Draw boxes</b>.</p>
+          <p class="mut">First time? Pick where to read from below: <b>Capture card</b> on console, <b>PC game</b> if you play on PC, or <b>My own boxes</b> to draw them yourself.</p>
         </div>
       </div>
       <div class="row small srcrow">
         <span class="mut">Read from</span>
         <div class="seg" role="group" aria-label="Read the game from">
-          <button type="button" id="srcLive" data-act="use_live_studio" aria-pressed="false" title="Finds the Landscape preview in TikTok LIVE Studio by itself. LIVE Studio keeps the capture card to itself.">LIVE Studio (automatic)</button>
-          <button type="button" id="srcCard" data-act="use_card" aria-pressed="false">Capture card</button>
+          <button type="button" id="srcCard" aria-pressed="false" aria-expanded="false" title="For console: pick your capture card and the tracker reads its picture directly.">Capture card</button>
+          <button type="button" id="srcGame" aria-pressed="false" aria-expanded="false" title="For PC: pick theHunter's window and the tracker reads it directly.">PC game</button>
           <button type="button" id="srcOther" data-act="setup" aria-pressed="false">My own boxes (Setup)</button>
         </div>
+      </div>
+      <div class="row small gamepick" id="cardPick" hidden>
+        <label class="sel">Capture card <select id="cardSel"></select></label>
+        <button type="button" id="cardRefresh">Refresh</button>
+        <button type="button" id="cardUse" class="pri">Use this card</button>
+        <p class="mut small" style="flex-basis:100%;margin:4px 0 0">Plug the card in and turn the console on first. The boxes are placed for you.</p>
+      </div>
+      <div class="row small gamepick" id="gamePick" hidden>
+        <label class="sel">Game window <select id="gameWin"></select></label>
+        <button type="button" id="gameRefresh">Refresh</button>
+        <button type="button" id="gameUse" class="pri">Use this window</button>
+        <p class="mut small" style="flex-basis:100%;margin:4px 0 0">Run the game in <b>Windowed</b> or <b>Borderless</b> mode at a 16:9 resolution, and keep it on screen (not minimised) while you play. Exclusive full screen can show up black.</p>
       </div>
       <div class="row between small">
         <label class="chk"><input type="checkbox" id="pv"> Show live picture (uses more CPU)</label>

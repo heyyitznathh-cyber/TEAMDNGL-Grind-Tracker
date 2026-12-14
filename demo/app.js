@@ -24,6 +24,30 @@
   $('grind').onchange = (e) => act('switch_grind', e.target.value);
   $('map').onchange = (e) => act('choose_map', e.target.value);
   $('species').onchange = (e) => act('choose_species', e.target.value);
+  /* PC game picker */
+  async function loadGameWins() {
+    const a = api(); const sel = $('gameWin'); if (!a || !sel) return;
+    let wins = []; try { wins = await a.list_game_windows(); } catch (e) { /* fine */ }
+    const cur = (S && S.source && S.source.kind === 'game') ? S.source.title : '';
+    sel.innerHTML = '';
+    if (!wins.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'No windows found. Start the game, then Refresh'; sel.appendChild(o); return; }
+    wins.forEach((t) => { const o = document.createElement('option'); o.value = t; o.textContent = t; if (t === cur) o.selected = true; sel.appendChild(o); });
+  }
+  async function loadCards() {
+    const a = api(); const sel = $('cardSel'); if (!a || !sel) return;
+    let cards = []; try { cards = await a.list_cards(); } catch (e) { /* fine */ }
+    const cur = (S && S.source && S.source.kind === 'camera') ? S.source.index : -1;
+    sel.innerHTML = '';
+    if (!cards.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'No capture card found. Plug it in, then Refresh'; sel.appendChild(o); return; }
+    cards.forEach((t, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = t; if (i === cur) o.selected = true; sel.appendChild(o); });
+  }
+  const closePickers = (keep) => { ['cardPick', 'gamePick'].forEach((id) => { if (id !== keep) $(id).hidden = true; }); $('srcCard').setAttribute('aria-expanded', String(!$('cardPick').hidden)); $('srcGame').setAttribute('aria-expanded', String(!$('gamePick').hidden)); };
+  $('srcCard').onclick = () => { const p = $('cardPick'); p.hidden = !p.hidden; closePickers('cardPick'); if (!p.hidden) loadCards(); };
+  $('cardRefresh').onclick = loadCards;
+  $('cardUse').onclick = () => { const sel = $('cardSel'); if (sel.value === '') return; act('use_card', Number(sel.value), sel.options[sel.selectedIndex].textContent); closePickers(''); };
+  $('srcGame').onclick = () => { const p = $('gamePick'); p.hidden = !p.hidden; closePickers('gamePick'); if (!p.hidden) loadGameWins(); };
+  $('gameRefresh').onclick = loadGameWins;
+  $('gameUse').onclick = () => { const t = $('gameWin').value; if (!t) return; act('use_game', t); closePickers(''); };
   $('pv').onchange = (e) => { const a = api(); if (a) a.preview(e.target.checked); try { localStorage.setItem('pv', e.target.checked ? '1' : '0'); } catch (x) { /* fine */ } };
   document.querySelectorAll('[data-scope]').forEach((b) => b.addEventListener('click', () => { scope = b.dataset.scope; try { localStorage.setItem('scope', scope); } catch (x) { /* fine */ } draw(); }));
 
@@ -87,15 +111,15 @@
       live.className = 'live ' + (cls === 'hit' ? 'hit' : cls === 'read' ? 'read' : '');
       $('liveBig').textContent = cls === 'hit' ? 'HARVEST COUNTED' : cls === 'read' ? 'READING HARVEST' : cls === 'bad' ? 'CHECK SETUP' : 'NOW CAPTURING';
       const sk = (S.source || {}).kind;
-      $('liveSrc').textContent = sk === 'livestudio' ? 'TikTok LIVE Studio' : sk === 'camera' ? 'Capture card' : sk === 'window' ? ((S.source.title || 'A window') + ' · my own boxes') : sk ? 'Whole screen' : '';
+      $('liveSrc').textContent = sk === 'game' ? ((S.source.title || 'PC game') + ' · PC') : sk === 'camera' ? (S.source.title || 'Capture card') : sk === 'window' ? ((S.source.title || 'A window') + ' · my own boxes') : sk ? 'Whole screen' : '';
       const L0 = S.last || {};
       $('liveLast').textContent = L0.counted ? `Last: ${L0.species || 'Harvest'} · ${L0.counted}${L0.fur ? ' · ' + L0.fur : ''}` : '';
     }
     const src = S.source || {};
-    $('srcLive').setAttribute('aria-pressed', String(src.kind === 'livestudio'));
+    $('srcGame').setAttribute('aria-pressed', String(src.kind === 'game'));
     $('srcCard').setAttribute('aria-pressed', String(src.kind === 'camera'));
-    $('srcOther').setAttribute('aria-pressed', String(!!src.kind && src.kind !== 'camera' && src.kind !== 'livestudio'));
-    $('src').textContent = src.kind === 'livestudio' ? (S.live_note || 'Reading: LIVE Studio') : src.kind === 'camera' ? `Reading: capture card${S.card_res && S.card_res.length ? ` (${S.card_res[0]}×${S.card_res[1]})` : ''}` : src.kind === 'window' ? `Reading: ${src.title || 'a window'}` : src.kind ? 'Reading: whole screen' : '';
+    $('srcOther').setAttribute('aria-pressed', String(!!src.kind && src.kind !== 'camera' && src.kind !== 'game'));
+    $('src').textContent = src.kind === 'game' ? (S.live_note || `Reading: ${src.title || 'PC game'}`) : src.kind === 'camera' ? `Reading: capture card${S.card_res && S.card_res.length ? ` (${S.card_res[0]}×${S.card_res[1]})` : ''}` : src.kind === 'window' ? `Reading: ${src.title || 'a window'}` : src.kind ? 'Reading: whole screen' : '';
     const fl = $('flash');
     if (S.flash) { fl.hidden = false; fl.textContent = S.flash; const c = S.last ? S.last.cls : ''; fl.style.color = c === 'super' ? 'var(--super)' : c === 'great' ? 'var(--gold)' : c === 'diamond' ? 'var(--dia)' : 'var(--rare)'; }
     else fl.hidden = true;
